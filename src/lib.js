@@ -47,7 +47,7 @@ export async function fetchPosts() {
   return list.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''))
 }
 
-const POLL_MS = 30000 // re-check Last.fm this often for now-playing changes
+const POLL_MS = 10000 // re-check Last.fm this often for now-playing changes
 
 export async function track() {
   const tEl = $('#track-title'), aEl = $('#track-artist'), lEl = $('#track-link')
@@ -91,6 +91,8 @@ export async function track() {
   }
   await load()
   setInterval(load, POLL_MS)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load() })
+  window.addEventListener('focus', () => { load() })
 }
 
 export async function commit() {

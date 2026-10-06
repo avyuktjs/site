@@ -47,7 +47,7 @@ export async function fetchPosts() {
   return list.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''))
 }
 
-const POLL_MS = 5000 // spotify endpoint when configured, else last.fm
+const POLL_MS = 10000 // last.fm needs ~30s to learn a new track, so faster is pointless
 
 export async function track() {
   const tEl = $('#track-title'), aEl = $('#track-artist'), lEl = $('#track-link')
@@ -89,33 +89,10 @@ export async function track() {
       set({ title: manual.title, artist: manual.artist, url: manual.url, live: false })
     }
   }
-  let useSpotify = true
-  async function loadLive() {
-    if (!useSpotify) return false
-    try {
-      const c = new AbortController()
-      const to = setTimeout(() => c.abort(), 5000)
-      const r = await fetch('/api/now-playing', { signal: c.signal })
-      clearTimeout(to)
-      if (r.status === 204) { useSpotify = false; return false } // not configured → last.fm
-      if (!r.ok) return false
-      const j = await r.json()
-      if (j?.live && j.title) {
-        set({ title: j.title, artist: j.artist, url: j.url || spotifyUrl(j.title, j.artist), live: true })
-        return true
-      }
-      return false // idle — fall through to last played
-    } catch { return false }
-  }
-  async function refresh() {
-    if (document.hidden) return
-    const live = await loadLive()
-    if (!live) await load()
-  }
-  await refresh()
-  setInterval(refresh, POLL_MS)
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh() })
-  window.addEventListener('focus', () => { refresh() })
+  await load()
+  setInterval(load, POLL_MS)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load() })
+  window.addEventListener('focus', () => { load() })
 }
 
 export async function commit() {

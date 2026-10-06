@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Single-page site: routes live in the URL hash (#/blog etc),
+     which crawlers ignore, so only the root is listed.
+     TODO: replace example.com with your real domain. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc></url>
+</urlset>

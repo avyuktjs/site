@@ -1,6 +1,7 @@
 import './style.css'
 import { BASE, esc, md, stripFrontMatter, fetchPosts, track } from './lib.js'
 import { PROJECTS } from './data.js'
+import { mountActivity } from './activity-mount.jsx'
 
 const $ = (s) => document.querySelector(s)
 
@@ -175,9 +176,21 @@ function scrollFX() {
   onScroll()
 }
 
+function countUp(el, target, dur = 900) {
+  const t0 = performance.now()
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / dur)
+    const e = 1 - Math.pow(1 - p, 3)
+    el.textContent = Math.round(target * e).toLocaleString('en-IN')
+    if (p < 1) requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
+}
+
 async function contributions() {
   const grid = $('#contrib-grid')
   if (!grid) return
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
   try {
     const c = new AbortController()
     const t = setTimeout(() => c.abort(), 9000)
@@ -186,26 +199,71 @@ async function contributions() {
     if (!r.ok) throw new Error('api down')
     const j = await r.json()
     if (!j.contributions?.length) throw new Error('empty')
+    const days = j.contributions.slice().sort((a, b) => a.date.localeCompare(b.date))
+    const byDate = new Map(days.map((d) => [d.date, d.count ?? 0]))
+    // group into Sunday-start weeks
     const weeks = [[]]
-    j.contributions.forEach((d) => {
+    days.forEach((d) => {
       if (new Date(d.date + 'T00:00:00Z').getUTCDay() === 0 && weeks[weeks.length - 1].length) weeks.push([])
       weeks[weeks.length - 1].push(d)
     })
+    const todayStr = new Date().toISOString().slice(0, 10)
+    // pad first/last week to full 7 rows so Mon/Wed/Fri gutter lines up
+    const firstDow = new Date(weeks[0][0].date + 'T00:00:00Z').getUTCDay()
+    for (let i = 0; i < firstDow; i++) weeks[0].unshift(null)
+    const lastLen = weeks[weeks.length - 1].length
+    for (let i = lastLen; i < 7; i++) weeks[weeks.length - 1].push(null)
+    let i = 0
     grid.innerHTML = weeks.map((w) =>
       `<div class="contrib-week">${w.map((d) => {
+        if (!d) return `<span class="contrib-cell l0" style="opacity:.25" aria-hidden="true"></span>`
         const n = d.count ?? 0
-        return `<span class="contrib-cell l${d.level ?? 0}" data-count="${n}" data-date="${esc(d.date)}"></span>`
+        i++
+        const delay = reduceMotion ? 0 : Math.min(1200, i * 6)
+        const isToday = d.date === todayStr
+        const label = `${n} contribution${n === 1 ? '' : 's'} on ${d.date}`
+        return `<span class="contrib-cell l${d.level ?? 0}${isToday ? ' is-today' : ''}" style="--d:${delay}ms" tabindex="0" role="img" aria-label="${esc(label)}" data-count="${n}" data-date="${esc(d.date)}"></span>`
       }).join('')}</div>`
     ).join('')
-    const total = $('#contrib-total')
-    if (total && j.total?.lastYear != null) total.textContent = `${Number(j.total.lastYear).toLocaleString('en-IN')} in the last year`
+    requestAnimationFrame(() => grid.classList.add('is-live'))
+    // stats: total, streak, best
+    let cur = 0
+    for (let k = days.length - 1; k >= 0; k--) {
+      const ds = days[k].date
+      if (k === days.length - 1 && ds !== todayStr && (byDate.get(ds) ?? 0) === 0) continue // allow today empty
+      if ((byDate.get(ds) ?? 0) > 0) cur++
+      else break
+    }
+    let best = 0, run = 0
+    let bestDay = null, bestCount = 0
+    days.forEach((d) => {
+      const n = d.count ?? 0
+      if (n > bestCount) { bestCount = n; bestDay = d.date }
+      if (n > 0) { run++; best = Math.max(best, run) } else run = 0
+    })
+    const total = j.total?.lastYear ?? days.reduce((s, d) => s + (d.count ?? 0), 0)
+    const totalEl = $('#contrib-total')
+    if (totalEl) {
+      totalEl.innerHTML = `<b id="contrib-count" style="color:var(--heading);font-variant-numeric:tabular-nums">0</b>&nbsp;in the last year`
+      countUp(totalEl.querySelector('#contrib-count'), Number(total) || 0, reduceMotion ? 0 : 900)
+    }
+    const stats = $('#contrib-stats')
+    if (stats) {
+      stats.hidden = false
+      const fmtShort = (ds) => { try { return new Date(ds + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) } catch { return ds } }
+      stats.innerHTML =
+        `<span class="contrib-stat"><span class="dot"></span><b>${cur}</b><span class="sub">day streak</span></span>` +
+        `<span class="contrib-stat"><b>${best}</b><span class="sub">best streak</span></span>` +
+        (bestDay ? `<span class="contrib-stat"><b>${bestCount}</b><span class="sub">best · ${esc(fmtShort(bestDay))}</span></span>` : '')
+    }
     const monthsEl = $('#contrib-months')
     if (monthsEl) {
       const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
       let last = -1
       monthsEl.innerHTML = weeks.map((w) => {
-        if (!w.length) return '<span></span>'
-        const m = new Date(w[0].date + 'T00:00:00Z').getUTCMonth()
+        const first = w.find(Boolean)
+        if (!first) return '<span></span>'
+        const m = new Date(first.date + 'T00:00:00Z').getUTCMonth()
         if (m === last) return '<span></span>'
         last = m
         return `<span>${names[m]}</span>`
@@ -216,27 +274,89 @@ async function contributions() {
   }
 }
 
+async function reposPanel(login = 'yupskew') {
+  const panel = $('#contrib-panel'), stack = $('#contrib-stack')
+  const list = $('#contrib-list'), toggle = $('#contrib-toggle')
+  if (!panel || !stack || !list || !toggle) return
+  const render = (repos, open) => {
+    stack.innerHTML = repos.map((r) =>
+      r.owner && r.owner.toLowerCase() !== login.toLowerCase()
+        ? `<span class="contrib-avatar"><img src="https://github.com/${esc(r.owner)}.png?size=64" alt="" loading="lazy" onerror="this.remove()" /></span>`
+        : `<span class="contrib-avatar">${esc((r.name || '?').charAt(0))}</span>`
+    ).join('')
+    stack.style.display = open ? 'none' : ''
+    list.innerHTML = repos.map((r) => {
+      const avatar = r.owner && r.owner.toLowerCase() !== login.toLowerCase()
+        ? `<span class="contrib-avatar"><img src="https://github.com/${esc(r.owner)}.png?size=64" alt="" loading="lazy" onerror="this.remove()" /></span>`
+        : `<span class="contrib-avatar">${esc((r.name || '?').charAt(0))}</span>`
+      const inner = `${avatar}<span class="contrib-repo-name">${esc(r.name)}</span><span class="contrib-repo-count">${esc(String(r.count))}</span>`
+      return r.href
+        ? `<li><a class="contrib-repo" href="${esc(r.href)}" target="_blank" rel="noopener">${inner}</a></li>`
+        : `<li><div class="contrib-repo">${inner}</div></li>`
+    }).join('')
+  }
+  let repos = []
+  let open = false
+  toggle.addEventListener('click', () => {
+    open = !open
+    toggle.setAttribute('aria-expanded', String(open))
+    toggle.setAttribute('aria-label', open ? 'Hide top repositories' : 'Show top repositories')
+    list.hidden = !open
+    render(repos, open)
+  })
+  try {
+    const c = new AbortController()
+    const t = setTimeout(() => c.abort(), 9000)
+    const r = await fetch(`https://api.github.com/users/${encodeURIComponent(login)}/events/public?per_page=100`, { signal: c.signal })
+    clearTimeout(t)
+    if (!r.ok) return
+    const events = await r.json()
+    const counts = new Map()
+    for (const e of events) {
+      if (e?.type !== 'PushEvent' || !e?.repo?.name) continue
+      const commits = e?.payload?.commits?.length ?? 1
+      counts.set(e.repo.name, (counts.get(e.repo.name) ?? 0) + commits)
+    }
+    repos = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([full, count]) => {
+      const [owner, ...rest] = String(full).split('/')
+      const name = rest.join('/') || full
+      return { name, count, owner, href: `https://github.com/${full}` }
+    })
+    if (!repos.length) return
+    panel.hidden = false
+    render(repos, open)
+  } catch { /* rate-limited or offline: leave panel hidden */ }
+}
+
 function contribTip() {
   const grid = $('#contrib-grid'), tip = $('#contrib-tip')
   if (!grid || !tip) return
   const fmt = (ds) => {
-    try { return new Date(ds + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) } catch { return ds }
+    try { return new Date(ds + 'T00:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) } catch { return ds }
   }
   const show = (cell) => {
     const n = Number(cell.dataset.count || 0)
-    tip.textContent = n ? `${n} commit${n === 1 ? '' : 's'} · ${fmt(cell.dataset.date)}` : `nothing · ${fmt(cell.dataset.date)}`
+    tip.innerHTML = n
+      ? `<b>${n} contribution${n === 1 ? '' : 's'}</b> <span class="tip-date">· ${esc(fmt(cell.dataset.date))}</span>`
+      : `<b>No contributions</b> <span class="tip-date">· ${esc(fmt(cell.dataset.date))}</span>`
     tip.hidden = false
     const r = cell.getBoundingClientRect()
-    const half = tip.offsetWidth / 2 || 70
+    const half = tip.offsetWidth / 2 || 90
     tip.style.left = Math.min(Math.max(r.left + r.width / 2, half + 8), innerWidth - half - 8) + 'px'
-    tip.style.top = Math.max(4, r.top - tip.offsetHeight - 10) + 'px'
+    // tip is position:fixed so use viewport coords directly
+    tip.style.top = Math.max(4, r.top - tip.offsetHeight - 12) + 'px'
   }
   const hide = () => { tip.hidden = true }
   grid.addEventListener('pointerover', (e) => {
     const c = e.target.closest?.('.contrib-cell[data-date]')
     if (c) show(c)
   })
+  grid.addEventListener('focusin', (e) => {
+    const c = e.target.closest?.('.contrib-cell[data-date]')
+    if (c) show(c)
+  })
   grid.addEventListener('pointerout', hide)
+  grid.addEventListener('focusout', hide)
   grid.addEventListener('scroll', hide, true)
 }
 
@@ -256,7 +376,12 @@ theme()
 track()
 hoverVoice()
 scrollFX()
-contributions()
-contribTip()
+if (document.getElementById('github-activity')) {
+  mountActivity()
+} else {
+  contributions()
+  reposPanel()
+  contribTip()
+}
 liveTime()
 route()

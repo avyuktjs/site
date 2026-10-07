@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="22" fill="#111111"/>
-  <!-- 3D extrusion (logo3d vibe) -->
-  <text x="50" y="70" font-family="Inter, Arial, Helvetica, sans-serif" font-size="60" font-weight="700" text-anchor="middle" fill="#000000" opacity="0.6" transform="translate(4 4)">v</text>
-  <text x="50" y="70" font-family="Inter, Arial, Helvetica, sans-serif" font-size="60" font-weight="700" text-anchor="middle" fill="#3a3a3a" transform="translate(3 3)">v</text>
-  <text x="50" y="70" font-family="Inter, Arial, Helvetica, sans-serif" font-size="60" font-weight="700" text-anchor="middle" fill="#5c5c5c" transform="translate(1.5 1.5)">v</text>
-  <text x="50" y="70" font-family="Inter, Arial, Helvetica, sans-serif" font-size="60" font-weight="700" text-anchor="middle" fill="#ffffff">v</text>
-</svg>

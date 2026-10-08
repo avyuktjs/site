@@ -12,9 +12,12 @@
     "vite": "^6.0.0"
   },
   "dependencies": {
+    "@clerk/clerk-js": "^6.38.1",
+    "@clerk/ui": "^1.39.1",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^4.7.0",
     "clsx": "^2.1.1",
+    "firebase": "^13.0.0",
     "motion": "^14.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

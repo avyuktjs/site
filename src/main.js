@@ -3,6 +3,13 @@ import { BASE, esc, md, stripFrontMatter, fetchPosts, track } from './lib.js'
 import { PROJECTS } from './data.js'
 import { mountActivity } from './activity-mount.jsx'
 
+let gbLoaded = false
+function ensureGuestbook() {
+  if (gbLoaded) return
+  gbLoaded = true
+  import('./guestbook.js').then((m) => m.initGuestbook()).catch((err) => console.warn('[guestbook] failed to load', err))
+}
+
 const $ = (s) => document.querySelector(s)
 
 function safeHref(u) {
@@ -44,9 +51,23 @@ function groupByYear(items) {
   return [...map.entries()].sort((a, b) => b[0].localeCompare(a[0]))
 }
 
+const RECENT_PROJECT_COUNT = 4
+
 function renderProjects() {
   const box = $('#home-projects')
   if (!box) return
+  if (!PROJECTS.length) { box.innerHTML = `<p class="empty-note">nothing yet.</p>`; return }
+  const recent = PROJECTS.slice(0, RECENT_PROJECT_COUNT)
+  box.innerHTML = groupByYear(recent).map(([y, items]) =>
+    `<div class="year-group"><div class="year-label">${esc(y)}</div><div class="year-items">${items.map((p) => rowHTML(p.name, safeHref(p.href || p.live || p.github || '#'), p.date || '')).join('')}</div></div>`
+  ).join('') + (PROJECTS.length > RECENT_PROJECT_COUNT ? `<p class="empty-note"><a href="#/projects">all ${PROJECTS.length} projects →</a></p>` : '')
+}
+
+function renderAllProjects() {
+  const box = $('#all-projects')
+  if (!box) return
+  const count = $('#projects-count')
+  if (count) count.textContent = PROJECTS.length ? `${PROJECTS.length} project${PROJECTS.length === 1 ? '' : 's'} — newest first` : ''
   if (!PROJECTS.length) { box.innerHTML = `<p class="empty-note">nothing yet.</p>`; return }
   box.innerHTML = groupByYear(PROJECTS).map(([y, items]) =>
     `<div class="year-group"><div class="year-label">${esc(y)}</div><div class="year-items">${items.map((p) => rowHTML(p.name, safeHref(p.href || p.live || p.github || '#'), p.date || '')).join('')}</div></div>`
@@ -59,14 +80,33 @@ function fmtDate(iso) {
   return iso || ''
 }
 
+const RECENT_WRITING_COUNT = 5
+
+function postItems(list) {
+  return list.map((p) => ({ title: p.title || p.file, href: `#/post?file=${encodeURIComponent(p.file)}`, date: fmtDate(p.date), year: (p.date || '').slice(0, 4) || '2026' }))
+}
+
 async function renderWriting() {
   const box = $('#recent-posts')
   if (!box) return
   let list = []
   try { list = await fetchPosts() } catch { box.innerHTML = `<p class="empty-note">couldn't load posts.</p>`; return }
   if (!list.length) { box.innerHTML = `<p class="empty-note">nothing here yet.</p>`; return }
-  const items = list.map((p) => ({ title: p.title || p.file, href: `#/post?file=${encodeURIComponent(p.file)}`, date: fmtDate(p.date), year: (p.date || '').slice(0, 4) || '2026' }))
+  const items = postItems(list).slice(0, RECENT_WRITING_COUNT)
   box.innerHTML = groupByYear(items).map(([y, arr]) =>
+    `<div class="year-group"><div class="year-label">${esc(y)}</div><div class="year-items">${arr.map((p) => rowHTML(p.title, p.href, p.date)).join('')}</div></div>`
+  ).join('') + (list.length > RECENT_WRITING_COUNT ? `<p class="empty-note"><a href="#/writings">all ${list.length} writings →</a></p>` : '')
+}
+
+async function renderAllWriting() {
+  const box = $('#all-posts')
+  if (!box) return
+  let list = []
+  try { list = await fetchPosts() } catch { box.innerHTML = `<p class="empty-note">couldn't load posts.</p>`; return }
+  const count = $('#writings-count')
+  if (count) count.textContent = list.length ? `${list.length} post${list.length === 1 ? '' : 's'} — newest first` : ''
+  if (!list.length) { box.innerHTML = `<p class="empty-note">nothing here yet.</p>`; return }
+  box.innerHTML = groupByYear(postItems(list)).map(([y, arr]) =>
     `<div class="year-group"><div class="year-label">${esc(y)}</div><div class="year-items">${arr.map((p) => rowHTML(p.title, p.href, p.date)).join('')}</div></div>`
   ).join('')
 }
@@ -92,16 +132,56 @@ async function loadPost(file) {
   }
 }
 
+function markNav(view) {
+  document.querySelectorAll('[data-nav]').forEach((a) => {
+    const key = a.getAttribute('data-nav')
+    const active = (view === 'writings' && key === 'writings')
+      || (view === 'guestbook' && key === 'guestbook')
+      || (view === 'projects' && key === 'projects')
+    if (active) a.setAttribute('aria-current', 'page')
+    else a.removeAttribute('aria-current')
+  })
+}
+
 function route() {
   const h = window.location.hash
+  const home = $('#view-home'), post = $('#view-post'), gb = $('#view-guestbook'), wr = $('#view-writings'), pr = $('#view-projects')
+  const hero = $('#site-hero')
+  const showHome = () => {
+    if (home) home.hidden = false
+    if (post) post.hidden = true
+    if (gb) gb.hidden = true
+    if (wr) wr.hidden = true
+    if (pr) pr.hidden = true
+    if (hero) hero.hidden = false
+    document.title = 'Vishal Jadhav — Teenage Developer'
+  }
+  const showPage = (view, title, nav) => {
+    if (home) home.hidden = true
+    if (post) post.hidden = view !== post
+    if (gb) gb.hidden = view !== gb
+    if (wr) wr.hidden = view !== wr
+    if (pr) pr.hidden = view !== pr
+    if (hero) hero.hidden = true
+    document.title = title
+    markNav(nav)
+    window.scrollTo(0, 0)
+  }
+  // section anchors work from any view: show home, then scroll
+  if (h === '#projects' || h === '#writings') {
+    showHome()
+    markNav(h === '#projects' ? 'projects' : 'home')
+    requestAnimationFrame(() => document.querySelector(h)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    return
+  }
   if (h && !h.startsWith('#/')) return
   const [path, qs] = (h.replace(/^#/, '') || '/').split('?')
-  const isPost = path === '/post'
-  const home = $('#view-home'), post = $('#view-post')
-  if (home) home.hidden = isPost
-  if (post) post.hidden = !isPost
-  if (isPost) loadPost(new URLSearchParams(qs || '').get('file'))
-  else document.title = 'Vishal Jadhav — Teenage Developer'
+  if (path === '/post') { showPage(post, 'Vishal Jadhav — Teenage Developer', 'post'); loadPost(new URLSearchParams(qs || '').get('file')); return }
+  if (path === '/guestbook') { showPage(gb, 'Guestbook — Vishal Jadhav', 'guestbook'); ensureGuestbook(); return }
+  if (path === '/writings') { showPage(wr, 'Writings — Vishal Jadhav', 'writings'); return }
+  if (path === '/projects') { showPage(pr, 'Projects — Vishal Jadhav', 'projects'); return }
+  showHome()
+  markNav('home')
   window.scrollTo(0, 0)
 }
 window.addEventListener('hashchange', route)
@@ -109,17 +189,29 @@ window.addEventListener('hashchange', route)
 function theme() {
   const btn = $('#theme-btn')
   const meta = document.querySelector('meta[name="theme-color"]')
-  const apply = (dark) => {
-    if (dark) document.documentElement.dataset.theme = 'dark'
+  const mq = matchMedia('(prefers-color-scheme: dark)')
+  const MODES = ['light', 'dark', 'system']
+  const stored = () => { try { return localStorage.getItem('vj-theme') } catch { return null } }
+  const mode = () => MODES.includes(stored()) ? stored() : 'system'
+  const isDark = () => mode() === 'dark' || (mode() === 'system' && mq.matches)
+  const paint = () => {
+    const d = isDark(), m = mode()
+    document.documentElement.dataset.themeMode = m
+    if (d) document.documentElement.dataset.theme = 'dark'
     else document.documentElement.removeAttribute('data-theme')
-    if (btn) { btn.setAttribute('aria-label', dark ? 'switch to light theme' : 'switch to dark theme'); btn.setAttribute('aria-pressed', String(dark)) }
-    if (meta) meta.setAttribute('content', dark ? '#0a0a0b' : '#ffffff')
-    try { localStorage.setItem('vj-theme', dark ? 'dark' : 'light') } catch {}
+    if (btn) { btn.setAttribute('aria-label', `theme: ${m} — activate for ${MODES[(MODES.indexOf(m) + 1) % MODES.length]}`); btn.setAttribute('aria-pressed', String(d)) }
+    if (meta) meta.setAttribute('content', d ? '#0a0a0b' : '#ffffff')
   }
-  apply(document.documentElement.dataset.theme === 'dark')
-  btn?.addEventListener('click', () => apply(document.documentElement.dataset.theme !== 'dark'))
+  const cycle = () => {
+    const next = MODES[(MODES.indexOf(mode()) + 1) % MODES.length]
+    try { localStorage.setItem('vj-theme', next) } catch {}
+    paint()
+  }
+  paint()
+  mq.addEventListener?.('change', () => { if (mode() === 'system') paint() })
+  btn?.addEventListener('click', cycle)
   document.addEventListener('keydown', (e) => {
-    if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(document.activeElement?.tagName || '')) apply(document.documentElement.dataset.theme !== 'dark')
+    if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(document.activeElement?.tagName || '')) cycle()
   })
 }
 
@@ -371,7 +463,9 @@ function liveTime() {
 }
 
 renderProjects()
+renderAllProjects()
 renderWriting()
+renderAllWriting()
 theme()
 track()
 hoverVoice()

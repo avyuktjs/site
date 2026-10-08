@@ -10,9 +10,7 @@ export function mountActivity() {
       variant="white"
       months={12}
       showMonths
-      label="Top repos"
-      className="overflow-hidden rounded-[20px] border border-black/10 dark:border-white/10"
-      style={{ width: "100%" }}
+      className="w-full"
     />,
   );
 }

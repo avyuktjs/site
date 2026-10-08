@@ -2,6 +2,8 @@ import './style.css'
 import { BASE, esc, md, stripFrontMatter, fetchPosts, track } from './lib.js'
 import { PROJECTS } from './data.js'
 import { mountActivity } from './activity-mount.jsx'
+import { setSEO, articleSchema } from './seo.js'
+import { canonicalPath } from './site.js'
 
 let gbLoaded = false
 function ensureGuestbook() {
@@ -60,7 +62,7 @@ function renderProjects() {
   const recent = PROJECTS.slice(0, RECENT_PROJECT_COUNT)
   box.innerHTML = groupByYear(recent).map(([y, items]) =>
     `<div class="year-group"><div class="year-label">${esc(y)}</div><div class="year-items">${items.map((p) => rowHTML(p.name, safeHref(p.href || p.live || p.github || '#'), p.date || '')).join('')}</div></div>`
-  ).join('') + (PROJECTS.length > RECENT_PROJECT_COUNT ? `<p class="empty-note"><a href="#/projects">all ${PROJECTS.length} projects →</a></p>` : '')
+  ).join('') + (PROJECTS.length > RECENT_PROJECT_COUNT ? `<p class="empty-note"><a href="/projects">all ${PROJECTS.length} projects →</a></p>` : '')
 }
 
 function renderAllProjects() {
@@ -83,7 +85,11 @@ function fmtDate(iso) {
 const RECENT_WRITING_COUNT = 5
 
 function postItems(list) {
-  return list.map((p) => ({ title: p.title || p.file, href: `#/post?file=${encodeURIComponent(p.file)}`, date: fmtDate(p.date), year: (p.date || '').slice(0, 4) || '2026' }))
+  return list.map((p) => {
+    const file = p.file || ''
+    const slug = file.replace(/\.md$/i, '').toLowerCase()
+    return { title: p.title || file, href: `/writings/${encodeURIComponent(slug)}`, file, slug, date: fmtDate(p.date), year: (p.date || '').slice(0, 4) || '2026' }
+  })
 }
 
 async function renderWriting() {
@@ -95,7 +101,7 @@ async function renderWriting() {
   const items = postItems(list).slice(0, RECENT_WRITING_COUNT)
   box.innerHTML = groupByYear(items).map(([y, arr]) =>
     `<div class="year-group"><div class="year-label">${esc(y)}</div><div class="year-items">${arr.map((p) => rowHTML(p.title, p.href, p.date)).join('')}</div></div>`
-  ).join('') + (list.length > RECENT_WRITING_COUNT ? `<p class="empty-note"><a href="#/writings">all ${list.length} writings →</a></p>` : '')
+  ).join('') + (list.length > RECENT_WRITING_COUNT ? `<p class="empty-note"><a href="/writings">all ${list.length} writings →</a></p>` : '')
 }
 
 async function renderAllWriting() {
@@ -111,24 +117,63 @@ async function renderAllWriting() {
   ).join('')
 }
 
-async function loadPost(file) {
+function slugToFile(slug) {
+  const clean = String(slug || '').split('/').pop().toLowerCase()
+  if (!clean || !/^[a-z0-9._-]+\.md$/.test(clean + '.md')) return null
+  if (!/^[A-Za-z0-9._-]+\.md$/.test(clean + '.md')) return null
+  return clean + '.md'
+}
+
+async function loadPost(slugOrFile) {
   const titleEl = $('#post-title'), metaEl = $('#post-meta'), bodyEl = $('#post-body')
-  const clean = String(file || '').split('/').pop()
-  if (!clean || !/^[A-Za-z0-9._-]+\.md$/.test(clean)) {
+  let file = String(slugOrFile || '')
+  // accept both "my-post" slugs and legacy "my-post.md" file names
+  if (!/\.md$/i.test(file)) {
+    const mapped = slugToFile(file)
+    file = mapped || ''
+  } else {
+    file = file.split('/').pop()
+  }
+  if (!file || !/^[A-Za-z0-9._-]+\.md$/.test(file)) {
     if (titleEl) titleEl.textContent = 'no post picked'
+    setSEO({ title: 'Writings — Vishal Jadhav', description: 'Notes and essays by Vishal Jadhav.', path: '/writings' })
     return
   }
+  const slug = file.replace(/\.md$/i, '').toLowerCase()
   try {
     const list = await fetchPosts()
-    const p = list.find((x) => x.file === clean)
-    const r = await fetch(`${BASE}posts/` + encodeURIComponent(clean))
+    const p = list.find((x) => (x.file || '').toLowerCase() === file.toLowerCase())
+      || list.find((x) => (x.file || '').replace(/\.md$/i, '').toLowerCase() === slug)
+    if (!p) throw new Error('missing')
+    const r = await fetch(`${BASE}posts/` + encodeURIComponent(p.file))
     if (!r.ok) throw new Error('missing')
-    if (bodyEl) bodyEl.innerHTML = md(stripFrontMatter(await r.text()))
-    if (titleEl) titleEl.textContent = p?.title || clean
-    if (metaEl) metaEl.textContent = p ? `${p.date || ''}` : ''
-    document.title = `${p?.title || 'post'} — Vishal Jadhav`
+    // Demote body h1s to h2: the post title above is already the page h1.
+    const html = md(stripFrontMatter(await r.text()))
+      .replace(/<h1>/g, '<h2>').replace(/<\/h1>/g, '</h2>')
+    if (bodyEl) bodyEl.innerHTML = html
+    if (titleEl) titleEl.textContent = p?.title || slug
+    if (metaEl) metaEl.textContent = p ? `${p.date || ''}${p.tag ? ` · ${p.tag}` : ''}` : ''
+    setSEO({
+      title: `${p?.title || slug} — Vishal Jadhav`,
+      description: p?.blurb || p?.description || `A note by Vishal Jadhav${p?.date ? ` from ${p.date}` : ''}: ${p?.title || slug}.`,
+      path: `/writings/${slug}`,
+      type: 'article',
+      publishedTime: p?.date,
+      updatedTime: p?.updated,
+      author: 'Vishal Jadhav',
+      schema: articleSchema({
+        title: p?.title || slug,
+        description: p?.blurb || p?.description || '',
+        path: `/writings/${slug}`,
+        date: p?.date,
+        updated: p?.updated,
+      }),
+    })
   } catch {
     if (titleEl) titleEl.textContent = 'post not found'
+    if (metaEl) metaEl.textContent = ''
+    if (bodyEl) bodyEl.innerHTML = `<p class="empty-note">that post doesn't exist. <a href="/writings">all writings →</a></p>`
+    setSEO({ title: 'Post not found — Vishal Jadhav', description: 'This post does not exist.', path: '/writings', noindex: true })
   }
 }
 
@@ -143,47 +188,115 @@ function markNav(view) {
   })
 }
 
+const HOME_SEO = {
+  title: 'Vishal Jadhav — Teenage Developer from Nagpur',
+  description: 'Vishal Jadhav — teenage developer from Nagpur, India. I build with JavaScript, run Arch Linux, and run Hack Club Nagpur for teenagers who make things.',
+  path: '/',
+}
+
+function hideAll() {
+  for (const id of ['#view-home', '#view-post', '#view-guestbook', '#view-writings', '#view-projects', '#view-404']) {
+    const el = $(id)
+    if (el) el.hidden = true
+  }
+}
+
+function currentPath() {
+  // Legacy hash URLs (#/projects, #/post?file=x.md) keep working by
+  // normalizing to the clean pathname. Section anchors (#projects on the
+  // home page) are left alone.
+  const h = window.location.hash
+  if (h.startsWith('#/')) {
+    const [path, qs] = h.slice(1).split('?')
+    if (path === '/post') {
+      const file = new URLSearchParams(qs || '').get('file') || ''
+      const slug = file.replace(/\.md$/i, '').toLowerCase()
+      return slug ? `/writings/${slug}` : '/writings'
+    }
+    return canonicalPath(path || '/')
+  }
+  return canonicalPath(window.location.pathname || '/')
+}
+
 function route() {
   const h = window.location.hash
-  const home = $('#view-home'), post = $('#view-post'), gb = $('#view-guestbook'), wr = $('#view-writings'), pr = $('#view-projects')
+  const home = $('#view-home'), post = $('#view-post'), gb = $('#view-guestbook'), wr = $('#view-writings'), pr = $('#view-projects'), nf = $('#view-404')
   const hero = $('#site-hero')
-  const showHome = () => {
-    if (home) home.hidden = false
-    if (post) post.hidden = true
-    if (gb) gb.hidden = true
-    if (wr) wr.hidden = true
-    if (pr) pr.hidden = true
-    if (hero) hero.hidden = false
-    document.title = 'Vishal Jadhav — Teenage Developer'
+  // If we arrived via a legacy hash route, swap the URL to the clean
+  // pathname (no reload, back button still works).
+  if (h.startsWith('#/')) {
+    try { history.replaceState(null, '', currentPath()) } catch {}
   }
-  const showPage = (view, title, nav) => {
-    if (home) home.hidden = true
-    if (post) post.hidden = view !== post
-    if (gb) gb.hidden = view !== gb
-    if (wr) wr.hidden = view !== wr
-    if (pr) pr.hidden = view !== pr
+  const showHome = (scrollTo) => {
+    hideAll()
+    if (home) home.hidden = false
+    if (hero) hero.hidden = false
+    setSEO(HOME_SEO)
+    markNav('home')
+    if (scrollTo) requestAnimationFrame(() => document.querySelector(scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    else window.scrollTo(0, 0)
+  }
+  const showPage = (view, title, desc, path, nav) => {
+    hideAll()
+    if (view) view.hidden = false
     if (hero) hero.hidden = true
-    document.title = title
+    setSEO({ title, description: desc, path })
     markNav(nav)
+    window.scrollTo(0, 0)
+  }
+  const show404 = () => {
+    hideAll()
+    if (nf) nf.hidden = false
+    if (hero) hero.hidden = true
+    setSEO({ title: 'Page not found — Vishal Jadhav', description: 'This page does not exist.', path: window.location.pathname, noindex: true })
+    markNav('home')
     window.scrollTo(0, 0)
   }
   // section anchors work from any view: show home, then scroll
   if (h === '#projects' || h === '#writings') {
-    showHome()
+    showHome(h)
     markNav(h === '#projects' ? 'projects' : 'home')
-    requestAnimationFrame(() => document.querySelector(h)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
     return
   }
-  if (h && !h.startsWith('#/')) return
-  const [path, qs] = (h.replace(/^#/, '') || '/').split('?')
-  if (path === '/post') { showPage(post, 'Vishal Jadhav — Teenage Developer', 'post'); loadPost(new URLSearchParams(qs || '').get('file')); return }
-  if (path === '/guestbook') { showPage(gb, 'Guestbook — Vishal Jadhav', 'guestbook'); ensureGuestbook(); return }
-  if (path === '/writings') { showPage(wr, 'Writings — Vishal Jadhav', 'writings'); return }
-  if (path === '/projects') { showPage(pr, 'Projects — Vishal Jadhav', 'projects'); return }
-  showHome()
-  markNav('home')
-  window.scrollTo(0, 0)
+  const path = currentPath()
+  if (path === '/') { showHome(); return }
+  if (path === '/guestbook') { showPage(gb, 'Guestbook — Vishal Jadhav', 'Leave a note in the guestbook of Vishal Jadhav.', '/guestbook', 'guestbook'); ensureGuestbook(); return }
+  if (path === '/writings') { showPage(wr, 'Writings — Vishal Jadhav', 'Notes and short essays by Vishal Jadhav.', '/writings', 'writings'); return }
+  if (path === '/projects') { showPage(pr, 'Projects — Vishal Jadhav', 'Things built by Vishal Jadhav: JavaScript projects and Hack Club Nagpur.', '/projects', 'projects'); return }
+  const m = path.match(/^\/writings\/([a-z0-9._-]+)$/)
+  if (m) { hideAll(); if (post) post.hidden = false; if (hero) hero.hidden = true; markNav('writings'); window.scrollTo(0, 0); loadPost(m[1]); return }
+  // Back-compat: old query-style post URLs some readers may have bookmarked.
+  if (path === '/post') {
+    const qp = new URLSearchParams(window.location.search).get('file') || ''
+    const slug = qp.replace(/\.md$/i, '').toLowerCase()
+    if (slug && /^[a-z0-9._-]+$/.test(slug)) {
+      try { history.replaceState(null, '', `/writings/${slug}`) } catch {}
+      hideAll(); if (post) post.hidden = false; if (hero) hero.hidden = true; markNav('writings'); window.scrollTo(0, 0); loadPost(slug); return
+    }
+  }
+  show404()
 }
+
+// Clean internal links use real pathnames (crawlable). Intercept them so
+// navigation stays instant without a full page reload.
+document.addEventListener('click', (e) => {
+  const a = e.target?.closest?.('a[href]')
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+  const href = a.getAttribute('href') || ''
+  if (!href.startsWith('/') || href.startsWith('//')) return // external, hash, or relative asset link
+  if (a.target === '_blank' || a.hasAttribute('download')) return
+  const clean = href.split('?')[0].split('#')[0]
+  // Only app pages get SPA navigation; files like /rss.xml, /sitemap.xml,
+  // /posts.json load normally in the browser.
+  const isPage = clean === '/' || /^\/(projects|writings|guestbook)(\/[a-z0-9._-]+)?\/?$/i.test(clean)
+  if (!isPage) return
+  e.preventDefault()
+  if (href !== window.location.pathname) {
+    try { history.pushState(null, '', href) } catch { window.location.href = href; return }
+  }
+  route()
+})
+window.addEventListener('popstate', route)
 window.addEventListener('hashchange', route)
 
 function theme() {

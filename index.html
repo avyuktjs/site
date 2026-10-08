@@ -4,15 +4,42 @@
 <meta charset="utf-8" />
 <script>try{var t=localStorage.getItem('vj-theme'),m=(t==='light'||t==='dark')?t:'system';document.documentElement.dataset.themeMode=m;if(m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark';}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Vishal Jadhav — Teenage Developer</title>
-<meta name="description" content="Vishal Jadhav — teenage developer from Nagpur. JavaScript, Linux, Hack Club Nagpur." />
+<title>Vishal Jadhav — Teenage Developer from Nagpur</title>
+<meta name="description" content="Vishal Jadhav — teenage developer from Nagpur, India. I build with JavaScript, run Arch Linux, and run Hack Club Nagpur for teenagers who make things." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Vishal Jadhav" />
+<link rel="canonical" href="https://vishaljadhav.me/" />
+<!-- Google Search Console verification:
+     1. Get your code at search.google.com/search-console → add property → HTML tag.
+     2. Either paste it below (replace VERIFICATION_CODE_HERE), OR set
+        VITE_GOOGLE_SITE_VERIFICATION in `.env` and rebuild.
+     The env value wins at build time; the hardcoded value is the fallback. -->
+<meta name="google-site-verification" content="%VITE_GOOGLE_SITE_VERIFICATION%" />
+<meta property="og:title" content="Vishal Jadhav — Teenage Developer from Nagpur" />
+<meta property="og:description" content="Vishal Jadhav — teenage developer from Nagpur, India. JavaScript, Linux, and Hack Club Nagpur." />
+<meta property="og:url" content="https://vishaljadhav.me/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vishal Jadhav" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:image" content="https://vishaljadhav.me/icon-512.png" />
+<meta property="og:image:alt" content="Vishal Jadhav — personal website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@yepskew" />
+<meta name="twitter:creator" content="@yepskew" />
+<meta name="twitter:title" content="Vishal Jadhav — Teenage Developer from Nagpur" />
+<meta name="twitter:description" content="Vishal Jadhav — teenage developer from Nagpur, India. JavaScript, Linux, and Hack Club Nagpur." />
+<meta name="twitter:image" content="https://vishaljadhav.me/icon-512.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Vishal Jadhav","url":"https://vishaljadhav.me/","image":"https://vishaljadhav.me/icon-512.png","description":"Teenage developer from Nagpur, India. JavaScript, Linux, and Hack Club Nagpur.","homeLocation":{"@type":"Place","name":"Nagpur, Maharashtra, India"},"sameAs":["https://github.com/yupskew","https://x.com/yepskew","https://github.com/HackClubNagpur/"]}
+</script>
 <meta name="theme-color" content="#ffffff" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="icon" href="./favicon.ico?v=3" sizes="any" />
-<link rel="icon" href="./favicon-32.png?v=3" type="image/png" sizes="32x32" />
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" sizes="180x180" />
+<link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+<link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" sizes="180x180" />
+<link rel="manifest" href="/site.webmanifest" />
 <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -22,9 +49,9 @@
 <div class="main-content-column">
 
 <nav class="top-nav" aria-label="site">
-<a class="top-nav-name" href="#/"><img class="top-nav-logo" src="favicon-32.png" alt="" width="20" height="20" />vishal</a>
+<a class="top-nav-name" href="/"><img class="top-nav-logo" src="/favicon-32.png" alt="" width="20" height="20" />vishal</a>
 <span class="top-nav-links">
-<a href="#/projects" data-nav="projects">projects</a><a href="#/writings" data-nav="writings">writings</a><a href="#/guestbook" data-nav="guestbook">guestbook</a>
+<a href="/projects" data-nav="projects">projects</a><a href="/writings" data-nav="writings">writings</a><a href="/guestbook" data-nav="guestbook">guestbook</a>
 </span>
 
 </nav>
@@ -49,12 +76,12 @@ and <a href="https://discord.com/users/1269984634771607616" target="_blank" rel=
 </section>
 
 <section id="projects">
-<div class="section-title-row"><h2 class="section-heading">Projects</h2><a class="section-link" href="#/projects">view all →</a></div>
+<div class="section-title-row"><h2 class="section-heading">Projects</h2><a class="section-link" href="/projects">view all →</a></div>
 <div id="home-projects"><p class="empty-note">loading…</p></div>
 </section>
 
 <section id="writings">
-<div class="section-title-row"><h2 class="section-heading">Writing</h2><a class="section-link" href="#/writings">view all →</a></div>
+<div class="section-title-row"><h2 class="section-heading">Writing</h2><a class="section-link" href="/writings">view all →</a></div>
 <div id="recent-posts"><p class="empty-note">loading…</p></div>
 </section>
 
@@ -72,7 +99,7 @@ and <a href="https://discord.com/users/1269984634771607616" target="_blank" rel=
 </div>
 
 <div id="view-guestbook" hidden>
-<p class="post-back"><a class="back-link" href="#/"><span class="back-arrow">←</span><span class="back-label">home</span></a></p>
+<p class="post-back"><a class="back-link" href="/"><span class="back-arrow">←</span><span class="back-label">home</span></a></p>
 <h1 class="post-full-title">guestbook</h1>
 <div id="guestbook-auth" class="gb-auth"><p class="gb-auth-note">sign in to leave a note — everyone sees it.</p><button type="button" id="gb-google" class="gb-google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.3H12v4.5h6.5c-.1 1.1-.8 2.7-2.4 3.8l-.1.1 3.5 2.7.2.1c2.2-2 3.8-5 3.8-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.8-2.9c-1 .7-2.4 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5l-.1.1-3.6 2.8v.1C3.5 21.5 7.5 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-.1-.1-3.6-2.8-.1.1C.5 8.7 0 10.3 0 12s.5 3.3 1.4 4.7l3.8-2.3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.5 0 3.5 2.5 1.4 6.7l3.8 2.9c1-2.8 3.7-4.9 6.8-4.9z"/></svg><span>login with google</span></button></div>
 <form id="guestbook-form" class="guestbook-form">
@@ -83,29 +110,35 @@ and <a href="https://discord.com/users/1269984634771607616" target="_blank" rel=
 </div>
 
 <div id="view-projects" hidden>
-<p class="post-back"><a class="back-link" href="#/"><span class="back-arrow">←</span><span class="back-label">home</span></a></p>
+<p class="post-back"><a class="back-link" href="/"><span class="back-arrow">←</span><span class="back-label">home</span></a></p>
 <h1 class="post-full-title">projects</h1>
 <p class="empty-note"><span id="projects-count"></span></p>
 <div id="all-projects"><p class="empty-note">loading…</p></div>
 </div>
 
 <div id="view-writings" hidden>
-<p class="post-back"><a class="back-link" href="#/"><span class="back-arrow">←</span><span class="back-label">home</span></a></p>
+<p class="post-back"><a class="back-link" href="/"><span class="back-arrow">←</span><span class="back-label">home</span></a></p>
 <h1 class="post-full-title">writings</h1>
 <p class="empty-note"><span id="writings-count"></span></p>
 <div id="all-posts"><p class="empty-note">loading…</p></div>
 </div>
 
-<div id="view-post" hidden><p class="post-back"><a class="back-link" href="#/"><span class="back-arrow">←</span><span class="back-label">home</span></a></p>
+<div id="view-post" hidden><p class="post-back"><a class="back-link" href="/"><span class="back-arrow">←</span><span class="back-label">home</span></a></p>
 <p id="post-meta" class="post-meta"></p>
 <h1 id="post-title" class="post-full-title">loading…</h1>
-<div id="post-body" class="post-body"></div>
+<article id="post-body" class="post-body"></article>
+</div>
+
+<div id="view-404" hidden>
+<p class="post-back"><a class="back-link" href="/"><span class="back-arrow">←</span><span class="back-label">home</span></a></p>
+<h1 class="post-full-title">page not found</h1>
+<p class="empty-note">that url doesn't exist here. <a href="/">go home →</a></p>
 </div>
 
 <footer class="portfolio-footer">
 <div class="footer-bottom">
 <nav class="footer-nav" aria-label="footer">
-<a href="#/projects">projects</a><a href="#/writings">writings</a><a href="#/guestbook">guestbook</a><a href="https://github.com/yupskew" target="_blank" rel="noopener">github ↗</a><a href="rss.xml">rss</a>
+<a href="/projects">projects</a><a href="/writings">writings</a><a href="/guestbook">guestbook</a><a href="https://github.com/yupskew" target="_blank" rel="noopener">github ↗</a><a href="/rss.xml">rss</a>
 <button id="theme-btn" type="button" class="theme-btn" aria-label="switch to dark theme" aria-pressed="false"><span class="theme-opt theme-to-dark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>dark</span><span class="theme-opt theme-to-system" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>system</span><span class="theme-opt theme-to-light" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>light</span></button>
 </nav>
 <span class="footer-copy">© 2026 vishal jadhav</span>

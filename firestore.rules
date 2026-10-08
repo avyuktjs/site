@@ -1,13 +1,12 @@
 // Firestore rules for the shared guestbook.
 // Firebase console → Firestore Database → Rules → paste → Publish.
-// ALSO enable: Authentication → Sign-in method → Anonymous → Enable.
+// ALSO enable: Authentication → Sign-in method → Google → Enable.
 //
 // What this enforces (server-side, can't be bypassed from devtools):
 // - anyone can read entries
-// - creates need a session + valid shape, and the entry's ownerUid must
-//   equal the writer's anonymous uid (stops id spoofing)
-// - deletes need a session whose uid equals the entry's ownerUid —
-//   i.e. only the same browser that posted it can remove it
+// - creates need a Google-signed-in session + valid shape, and the entry's
+//   ownerUid/userId must equal the writer's Firebase uid (stops spoofing)
+// - deletes only by the Google account that posted (works across browsers)
 // - nobody can edit entries (updates denied)
 // - everything else in the database is fully denied
 rules_version = '2';
@@ -24,8 +23,7 @@ service cloud.firestore {
         && request.resource.data.msg.size() >= 1
         && request.resource.data.msg.size() <= 280
         && request.resource.data.userId is string
-        && request.resource.data.userId.size() >= 1
-        && request.resource.data.userId.size() <= 128
+        && request.resource.data.userId == request.auth.uid
         && request.resource.data.ownerUid is string
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.createdAt is timestamp;

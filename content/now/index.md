@@ -7,28 +7,17 @@ template = "info-page.html"
 
 ## Building
 
-- This website and its Zola theme—especially the tiny details nobody notices until they break.
-- Hack Club Nagpur, a community for teenagers who want to make strange and useful things.
-- Small web experiments that usually begin with “this should be easy.”
+- Small web projects and this website.
+- Hack Club Nagpur and its community.
 
-## Learning
+## Learning now
 
-- Better JavaScript and hand-built web design.
-- More about Linux by occasionally breaking Arch and then figuring out why.
-- How to turn unfinished ideas into things people can actually use.
+- More full-stack web development.
+- How to finish ideas and turn them into useful projects.
 
-## Playing
+## Coming up
 
-Minecraft, Honkai Impact 3rd, Hollow Knight, Silksong, Elden Ring, PUBG, osu!, GTA V,
-Far Cry 3, Red Dead Redemption 2, Cyberpunk 2077, Sekiro, and DOOM Eternal.
+I’m getting ready to start streaming: mostly games, conversations with chat, and a place
+to chill together.
 
-## Listening
-
-Whatever the live player on the [home page](/#online) catches me listening to.
-
-## Next
-
-I want to start streaming—building things, playing games, and hanging out without making
-it feel overly serious. Soon™.
-
-<small>This is a [/now page](https://nownownow.com/about), inspired by Derek Sivers.</small>
+That’s the short version. I’ll update this page when my focus changes.

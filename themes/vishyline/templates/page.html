@@ -29,7 +29,7 @@
     </div>
     {% if page.taxonomies.tags %}
     <ul class="tags inline-list">
-      {% for tag in page.taxonomies.tags %}<li><a class="tag" href="{{ get_taxonomy_url(kind='tags', term=tag) }}">#{{ tag }}</a></li>{% endfor %}
+      {% for tag in page.taxonomies.tags %}<li><a class="tag" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a></li>{% endfor %}
     </ul>
     {% endif %}
   </div>

@@ -15,7 +15,7 @@
         {% if entry.date %}<p class="article-details"><time datetime="{{ entry.date }}">{{ entry.date | date(format='%Y-%m-%d') }}</time></p>{% endif %}
         {% if entry.taxonomies.tags %}
         <ul class="tags inline-list">
-          {% for tag in entry.taxonomies.tags %}<li><a class="tag" href="{{ get_taxonomy_url(kind='tags', term=tag) }}">#{{ tag }}</a></li>{% endfor %}
+          {% for tag in entry.taxonomies.tags %}<li><a class="tag" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a></li>{% endfor %}
         </ul>
         {% endif %}
         {% if entry.description %}<p>{{ entry.description }}</p>{% elif entry.summary %}{{ entry.summary | safe }}{% endif %}

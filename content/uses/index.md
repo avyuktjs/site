@@ -5,13 +5,19 @@ updated = 2026-10-14
 template = "info-page.html"
 +++
 
-## Web stack
+Most of what I make lives somewhere between the browser and the server. This is the
+stack I reach for when I want to turn an idea into something real.
 
-- **Basics:** HTML, CSS, and JavaScript
-- **Frontend:** React and Next.js
-- **Backend:** Node.js and Express
-- **Real-time:** WebSockets and Socket.IO
-- **Data:** Databases and ORMs
+## Languages
+
+`JavaScript` · `TypeScript` · `HTML` · `CSS` · `SQL`
+
+## Frameworks & runtime
+
+- **Frontend:** `React` and `Next.js`
+- **Backend:** `Node.js` and `Express`
+- **Real-time:** `WebSockets` and `Socket.IO`
+- **Data:** SQL databases and ORMs
 
 ## Daily tools
 

@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 
 {% block structured_data %}
+{% set structured_data_image = get_url(path=config.extra.seo_image) %}
+{% if page.extra.cover is defined %}
+  {% set_global structured_data_image = page.permalink ~ page.extra.cover %}
+{% endif %}
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -10,7 +14,7 @@
   {% if page.date %}"datePublished": "{{ page.date }}",{% endif %}
   {% if page.updated %}"dateModified": "{{ page.updated }}",{% endif %}
   "author": {"@type": "Person", "name": {{ config.extra.real_name | json_encode | safe }}, "url": {{ config.base_url | json_encode | safe }}},
-  "image": {{ (page.permalink ~ page.extra.cover) | json_encode | safe if page.extra.cover is defined else get_url(path=config.extra.seo_image) | json_encode | safe }}
+  "image": {{ structured_data_image | json_encode | safe }}
 }</script>
 {% endblock structured_data %}
 

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 id="{{ taxonomy.name }}">{{ taxonomy.name | title }}</h1>
+<p>Browse everything by {{ taxonomy.name }}.</p>
+<section class="masonry"><div class="column">
+  {% for term in terms %}
+  <div class="item"><div class="article-details">
+    <h2><a class="no-hover" href="{{ term.permalink }}">#{{ term.name }}</a></h2>
+    <p>{{ term.page_count }} item{% if term.page_count != 1 %}s{% endif %}</p>
+  </div></div>
+  {% endfor %}
+</div></section>
+{% endblock content %}
+

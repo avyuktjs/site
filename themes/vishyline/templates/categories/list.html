@@ -12,6 +12,7 @@
         <h2>
           <a class="no-hover" href="{{ term.permalink }}">#{{ term.name }}</a>
         </h2>
+        <p>{{ term.pages | length }} item{% if term.pages | length == 1 %}{% else %}s{% endif %}</p>
       </div>
     </div>
     {% endfor %}

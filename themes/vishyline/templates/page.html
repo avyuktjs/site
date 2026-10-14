@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block structured_data %}
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | json_encode | safe }},
+  "description": {{ page.description | default(value=config.description) | json_encode | safe }},
+  "url": {{ page.permalink | json_encode | safe }},
+  {% if page.date %}"datePublished": "{{ page.date }}",{% endif %}
+  {% if page.updated %}"dateModified": "{{ page.updated }}",{% endif %}
+  "author": {"@type": "Person", "name": {{ config.extra.real_name | json_encode | safe }}, "url": {{ config.base_url | json_encode | safe }}},
+  "image": {{ (page.permalink ~ page.extra.cover) | json_encode | safe if page.extra.cover is defined else get_url(path=config.extra.seo_image) | json_encode | safe }}
+}</script>
+{% endblock structured_data %}
+
+{% block content %}
+<article>
+  <h1 id="{{ page.slug }}">{{ page.title }}</h1>
+  <div class="article-details">
+    <div class="article-meta-line">
+      {% if page.date %}<time datetime="{{ page.date }}">{{ page.date | date(format='%Y-%m-%d') }}</time>{% endif %}
+      {% if page.reading_time %}<span>· {{ page.reading_time }} min read</span>{% endif %}
+      {% if page.updated %}<span>· Updated <time datetime="{{ page.updated }}">{{ page.updated | date(format='%Y-%m-%d') }}</time></span>{% endif %}
+    </div>
+    {% if page.taxonomies.tags %}
+    <ul class="tags inline-list">
+      {% for tag in page.taxonomies.tags %}<li><a class="tag" href="{{ get_taxonomy_url(kind='tags', term=tag) }}">#{{ tag }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
+  {% if page.extra.cover is defined %}
+  <figure>
+    <img src="{{ page.permalink }}{{ page.extra.cover }}" alt="{{ page.extra.cover_alt | default(value=page.title) }}" loading="eager" />
+    {% if page.extra.cover_caption is defined %}<figcaption>{{ page.extra.cover_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  {% if page.toc %}
+  <details class="article-toc">
+    <summary>On this page</summary>
+    <ol>
+      {% for heading in page.toc %}
+      <li><a href="#{{ heading.id }}">{{ heading.title }}</a>
+        {% if heading.children %}<ol>{% for child in heading.children %}<li><a href="#{{ child.id }}">{{ child.title }}</a></li>{% endfor %}</ol>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+
+  {{ page.content | safe }}
+
+  {% set parent = page.components | first %}
+  {% if parent == "blog" %}
+  <nav class="post-navigation" aria-label="Blog post navigation">
+    <a class="post-navigation-back" href="/blog/">← Back to Blog</a>
+    {% if page.higher or page.lower %}
+    <div class="article-nav">
+      {% if page.higher %}
+      <a class="article-nav-item prev" href="{{ page.higher.permalink }}">
+        <span class="nav-arrow">Previous post</span>
+        <strong class="article-title">{{ page.higher.title }}</strong>
+      </a>
+      {% endif %}
+      {% if page.lower %}
+      <a class="article-nav-item next" href="{{ page.lower.permalink }}">
+        <span class="nav-arrow">Next post</span>
+        <strong class="article-title">{{ page.lower.title }}</strong>
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </nav>
+  {% else %}
+  <nav class="article-nav"><a class="article-nav-item prev" href="/{{ parent }}/">
+    <span class="nav-arrow">Back</span>
+    <strong class="article-title">{{ parent | title }}</strong>
+  </a></nav>
+  {% endif %}
+
+  {% if parent == "blog" %}
+  <dialog class="article-lightbox" id="article-lightbox" aria-label="Expanded image">
+    <button class="article-lightbox-close" type="button" aria-label="Close expanded image">×</button>
+    <img id="article-lightbox-image" alt="" />
+  </dialog>
+  {% endif %}
+</article>
+{% endblock content %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 id="{{ section.title | slugify }}">{{ section.title }}</h1>
+{% if section.description %}<p>{{ section.description }}</p>{% endif %}
+
+{% set entries = section.pages %}
+{% if paginator is defined %}{% set_global entries = paginator.pages %}{% endif %}
+<section class="masonry">
+  <div class="column">
+  {% for entry in entries %}
+    <div class="item">
+      <div class="article-details">
+        <h2><a class="no-hover" href="{{ entry.permalink }}">{{ entry.title }}</a></h2>
+        {% if entry.date %}<p class="article-details"><time datetime="{{ entry.date }}">{{ entry.date | date(format='%Y-%m-%d') }}</time></p>{% endif %}
+        {% if entry.taxonomies.tags %}
+        <ul class="tags inline-list">
+          {% for tag in entry.taxonomies.tags %}<li><a class="tag" href="{{ get_taxonomy_url(kind='tags', term=tag) }}">#{{ tag }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if entry.description %}<p>{{ entry.description }}</p>{% elif entry.summary %}{{ entry.summary | safe }}{% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="item"><p>Nothing here yet.</p></div>
+  {% endfor %}
+  </div>
+</section>
+
+{% if paginator is defined %}
+<nav class="article-nav" aria-label="Pagination"><ul>
+  {% if paginator.previous %}<li><a href="{{ paginator.previous }}">← Newer</a></li>{% endif %}
+  {% if paginator.next %}<li><a href="{{ paginator.next }}">Older →</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% endblock content %}

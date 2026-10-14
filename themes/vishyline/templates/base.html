@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+  style="--accent-light-h:270;--accent-light-s:16%;--accent-light-l:46%;
+         --accent-dark-h:284;--accent-dark-s:28%;--accent-dark-l:74%">
+<head>
+{% set seo_title = config.title %}
+{% set seo_description = config.description %}
+{% set seo_type = "website" %}
+{% set seo_image = get_url(path=config.extra.seo_image) %}
+{% if page is defined %}
+  {% set_global seo_title = page.title ~ " · " ~ config.title %}
+  {% if page.description %}{% set_global seo_description = page.description %}{% endif %}
+  {% set_global seo_type = "article" %}
+  {% if page.extra.cover is defined %}{% set_global seo_image = page.permalink ~ page.extra.cover %}{% endif %}
+{% elif section is defined and section.path != "/" %}
+  {% set_global seo_title = section.title ~ " · " ~ config.title %}
+  {% if section.description %}{% set_global seo_description = section.description %}{% endif %}
+{% elif term is defined %}
+  {% set_global seo_title = term.name ~ " · " ~ taxonomy.name | title ~ " · " ~ config.title %}
+  {% set_global seo_description = "Posts filed under " ~ term.name ~ "." %}
+{% elif taxonomy is defined %}
+  {% set_global seo_title = taxonomy.name | title ~ " · " ~ config.title %}
+{% endif %}
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ seo_title }}</title>
+<meta name="description" content="{{ seo_description }}" />
+{% if current_url is defined %}<link rel="canonical" href="{{ current_url }}" />{% endif %}
+<meta name="author" content="{{ config.extra.author }}" />
+<meta name="theme-color" content="#7c3aed" />
+<meta property="og:site_name" content="{{ config.title }}" />
+<meta property="og:type" content="{{ seo_type }}" />
+<meta property="og:title" content="{{ seo_title }}" />
+<meta property="og:description" content="{{ seo_description }}" />
+{% if current_url is defined %}<meta property="og:url" content="{{ current_url }}" />{% endif %}
+<meta property="og:image" content="{{ seo_image }}" />
+<meta property="og:image:alt" content="Vishy — teenage developer from Nagpur" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:creator" content="{{ config.extra.twitter_handle }}" />
+<meta name="twitter:title" content="{{ seo_title }}" />
+<meta name="twitter:description" content="{{ seo_description }}" />
+<meta name="twitter:image" content="{{ seo_image }}" />
+{% set feed_base = "" %}
+{% if term is defined %}
+  {% set_global feed_base = taxonomy.name ~ "/" ~ term.slug ~ "/" %}
+{% elif section is defined and section.path == "/blog/" %}
+  {% set_global feed_base = "blog/" %}
+{% endif %}
+<link rel="alternate" type="application/rss+xml" title="{{ seo_title }} RSS" href="{{ get_url(path=feed_base ~ 'rss.xml', trailing_slash=false) }}" />
+<link rel="alternate" type="application/atom+xml" title="{{ seo_title }} Atom" href="{{ get_url(path=feed_base ~ 'atom.xml', trailing_slash=false) }}" />
+<link rel="manifest" href="{{ get_url(path='site.webmanifest') }}" />
+<link rel="icon" href="{{ get_url(path='images/avatar-256.png') }}" sizes="256x256" type="image/png" />
+<link rel="apple-touch-icon" href="{{ get_url(path='images/avatar-256.png') }}" />
+<link rel="preload" href="/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/commit-mono.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="{{ get_url(path='theme.css', cachebust=true) }}" />
+<link rel="stylesheet" href="{{ get_url(path='custom.css', cachebust=true) }}" />
+<script>
+  (function() {
+    var s = localStorage.getItem("vishy-theme") || "auto";
+    var d = s === "auto"
+      ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : s;
+    document.documentElement.setAttribute("data-theme", d);
+  })();
+</script>
+<script defer src="{{ get_url(path='js/age.js', cachebust=true) }}"></script>
+<script defer src="{{ get_url(path='js/components.js', cachebust=true) }}"></script>
+<script defer src="{{ get_url(path='js/theme.js', cachebust=true) }}"></script>
+<script defer src="{{ get_url(path='js/elasticlunr.min.js', cachebust=true) }}"></script>
+<script defer src="{{ get_url(path='js/search.js', cachebust=true) }}"></script>
+{% block structured_data %}
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ config.title }}",
+  "url": "{{ config.base_url }}",
+  "description": "{{ config.description }}"
+}</script>
+{% endblock structured_data %}
+</head>
+<body>
+<span hidden id="up"></span><span hidden id="down"></span>
+<span hidden id="left"></span><span hidden id="right"></span>
+<a href="/#main-content" id="skip-to-content" tabindex="0">Skip to Main Content</a>
+
+<header class="firefox-unblur" id="site-header">
+  <ul id="site-sidebar-controls">
+    <li id="expand-sidebar-li">
+      <input class="visually-hidden" id="expand-sidebar" type="checkbox" name="expand-sidebar" autocomplete="off" />
+      <label title="Toggle Sidebar" for="expand-sidebar"><i class="icon sidebar" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C36H40A20%2C20%2C0%2C0%2C0%2C20%2C56V200a20%2C20%2C0%2C0%2C0%2C20%2C20H216a20%2C20%2C0%2C0%2C0%2C20-20V56A20%2C20%2C0%2C0%2C0%2C216%2C36ZM44%2C104H72v20H44ZM72%2C60V80H44V60ZM44%2C148H72v48H44Zm168%2C48H96V60H212Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></label>
+    </li>
+    <ul id="site-sidebar-modes" role="radiogroup">
+      <li><input class="visually-hidden" id="mode-nav" type="radio" name="mode" checked />
+        <label title="Toggle Navigation" for="mode-nav"><i class="icon compass" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M128%2C20A108%2C108%2C0%2C1%2C0%2C236%2C128%2C108.12%2C108.12%2C0%2C0%2C0%2C128%2C20Zm0%2C192a84%2C84%2C0%2C1%2C1%2C84-84A84.09%2C84.09%2C0%2C0%2C1%2C128%2C212ZM163.27%2C77l-56%2C24a12%2C12%2C0%2C0%2C0-6.3%2C6.3l-24%2C56A12%2C12%2C0%2C0%2C0%2C92.73%2C179l56-24a12%2C12%2C0%2C0%2C0%2C6.3-6.3l24-56A12%2C12%2C0%2C0%2C0%2C163.27%2C77Zm-28.41%2C57.89-24%2C10.29%2C10.29-24%2C24-10.29Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></label></li>
+      <li><input class="visually-hidden" id="mode-meta" type="radio" name="mode" />
+        <label title="Toggle Metadata" for="mode-meta"><i class="icon info" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M108%2C84a16%2C16%2C0%2C1%2C1%2C16%2C16A16%2C16%2C0%2C0%2C1%2C108%2C84Zm128%2C44A108%2C108%2C0%2C1%2C1%2C128%2C20%2C108.12%2C108.12%2C0%2C0%2C1%2C236%2C128Zm-24%2C0a84%2C84%2C0%2C1%2C0-84%2C84A84.09%2C84.09%2C0%2C0%2C0%2C212%2C128Zm-72%2C36.68V132a20%2C20%2C0%2C0%2C0-20-20%2C12%2C12%2C0%2C0%2C0-4%2C23.32V168a20%2C20%2C0%2C0%2C0%2C20%2C20%2C12%2C12%2C0%2C0%2C0%2C4-23.32Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></label></li>
+    </ul>
+  </ul>
+  <span class="title">Vishy</span>
+  <ul class="buttons">
+    <li><button id="theme-toggle" title="Toggle theme"><i class="icon compass-tool" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M218.68%2C125.46a12%2C12%2C0%2C1%2C0-21.37-10.92%2C75.15%2C75.15%2C0%2C0%2C1-27.66%2C29.64l-13.5-30.39A44%2C44%2C0%2C0%2C0%2C140%2C37.68V24a12%2C12%2C0%2C0%2C0-24%2C0V37.68a44%2C44%2C0%2C0%2C0-16.15%2C76.11L53%2C219.12A12%2C12%2C0%2C0%2C0%2C59.13%2C235%2C11.86%2C11.86%2C0%2C0%2C0%2C64%2C236a12%2C12%2C0%2C0%2C0%2C11-7.13l23.67-53.26A99.52%2C99.52%2C0%2C0%2C0%2C128%2C180a102.81%2C102.81%2C0%2C0%2C0%2C29.39-4.32L181%2C228.87A12%2C12%2C0%2C0%2C0%2C192%2C236a11.85%2C11.85%2C0%2C0%2C0%2C4.86-1A12%2C12%2C0%2C0%2C0%2C203%2C219.12l-23.51-52.9A99.39%2C99.39%2C0%2C0%2C0%2C218.68%2C125.46ZM128%2C60a20%2C20%2C0%2C1%2C1-20%2C20A20%2C20%2C0%2C0%2C1%2C128%2C60Zm0%2C96a75.8%2C75.8%2C0%2C0%2C1-19.52-2.53l13.3-29.92a43.21%2C43.21%2C0%2C0%2C0%2C12.44%2C0l13.33%2C30A79.11%2C79.11%2C0%2C0%2C1%2C128%2C156Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></button></li>
+    <li><button id="search" title="Search"><i class="icon magnifying-glass" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M232.49%2C215.51%2C185%2C168a92.12%2C92.12%2C0%2C1%2C0-17%2C17l47.53%2C47.54a12%2C12%2C0%2C0%2C0%2C17-17ZM44%2C112a68%2C68%2C0%2C1%2C1%2C68%2C68A68.07%2C68.07%2C0%2C0%2C1%2C44%2C112Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></button></li>
+  </ul>
+</header>
+
+<div id="site-sidebar">
+  <a id="site-sidebar-header" class="has-icon" href="#top">
+    <img width="36" height="36" class="transparent no-hover" src="/images/avatar.png" alt="" />
+    <div><span>{% if page is defined %}{{ page.title }}{% elif section is defined %}{{ section.title }}{% elif term is defined %}{{ term.name }}{% else %}{{ config.title }}{% endif %}</span><span>Back to Top</span></div>
+  </a>
+  <div id="site-sidebar-content">
+    <nav id="sidebar-nav" class="overshoot">
+      <ul>
+        <li><a href="/"><i class="icon house" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M222.14%2C105.85l-80-80a20%2C20%2C0%2C0%2C0-28.28%2C0l-80%2C80A19.86%2C19.86%2C0%2C0%2C0%2C28%2C120v96a12%2C12%2C0%2C0%2C0%2C12%2C12h64a12%2C12%2C0%2C0%2C0%2C12-12V164h24v52a12%2C12%2C0%2C0%2C0%2C12%2C12h64a12%2C12%2C0%2C0%2C0%2C12-12V120A19.86%2C19.86%2C0%2C0%2C0%2C222.14%2C105.85ZM204%2C204H164V152a12%2C12%2C0%2C0%2C0-12-12H104a12%2C12%2C0%2C0%2C0-12%2C12v52H52V121.65l76-76%2C76%2C76Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Vishy</a></li>
+        <li><details open><summary>Writing<div class="line"></div></summary>
+          <ul>
+            <li><a href="/blog/"><i class="icon newspaper-clipping" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C36H40A20%2C20%2C0%2C0%2C0%2C20%2C56V216a12%2C12%2C0%2C0%2C0%2C17.37%2C10.73L64%2C213.42l26.63%2C13.31a12%2C12%2C0%2C0%2C0%2C10.74%2C0L128%2C213.42l26.63%2C13.31a12%2C12%2C0%2C0%2C0%2C10.74%2C0L192%2C213.42l26.63%2C13.31A12%2C12%2C0%2C0%2C0%2C236%2C216V56A20%2C20%2C0%2C0%2C0%2C216%2C36Zm-4%2C160.58-14.63-7.31a12%2C12%2C0%2C0%2C0-10.74%2C0L160%2C202.58l-26.63-13.31a12%2C12%2C0%2C0%2C0-10.74%2C0L96%2C202.58%2C69.37%2C189.27a12%2C12%2C0%2C0%2C0-10.74%2C0L44%2C196.58V60H212ZM136%2C108a12%2C12%2C0%2C0%2C1%2C12-12h36a12%2C12%2C0%2C0%2C1%2C0%2C24H148A12%2C12%2C0%2C0%2C1%2C136%2C108Zm0%2C40a12%2C12%2C0%2C0%2C1%2C12-12h36a12%2C12%2C0%2C0%2C1%2C0%2C24H148A12%2C12%2C0%2C0%2C1%2C136%2C148ZM72%2C172h40a12%2C12%2C0%2C0%2C0%2C12-12V96a12%2C12%2C0%2C0%2C0-12-12H72A12%2C12%2C0%2C0%2C0%2C60%2C96v64A12%2C12%2C0%2C0%2C0%2C72%2C172Zm12-64h16v40H84Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Blog</a></li>
+            <li><a href="/nanolog/"><i class="icon chats" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C76H188V48a20%2C20%2C0%2C0%2C0-20-20H40A20%2C20%2C0%2C0%2C0%2C20%2C48V176a12%2C12%2C0%2C0%2C0%2C19.54%2C9.33l28.46-23V184a20%2C20%2C0%2C0%2C0%2C20%2C20h92.17l36.29%2C29.33A12%2C12%2C0%2C0%2C0%2C236%2C224V96A20%2C20%2C0%2C0%2C0%2C216%2C76ZM44%2C150.87V52H164v80H71.58A12%2C12%2C0%2C0%2C0%2C64%2C134.67Zm168%2C48-20-16.2a12%2C12%2C0%2C0%2C0-7.54-2.67H92V156h76a20%2C20%2C0%2C0%2C0%2C20-20V100h24Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Nanolog</a></li>
+          </ul></details></li>
+        <li><details open><summary>Projects<div class="line"></div></summary>
+          <ul>
+            <li><a href="/projects/"><i class="icon rectangle-dashed" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M84%2C48A12%2C12%2C0%2C0%2C1%2C72%2C60H44V72a12%2C12%2C0%2C0%2C1-24%2C0V56A20%2C20%2C0%2C0%2C1%2C40%2C36H72A12%2C12%2C0%2C0%2C1%2C84%2C48ZM32%2C156a12%2C12%2C0%2C0%2C0%2C12-12V112a12%2C12%2C0%2C0%2C0-24%2C0v32A12%2C12%2C0%2C0%2C0%2C32%2C156Zm40%2C40H44V184a12%2C12%2C0%2C0%2C0-24%2C0v16a20%2C20%2C0%2C0%2C0%2C20%2C20H72a12%2C12%2C0%2C0%2C0%2C0-24Zm72%2C0H112a12%2C12%2C0%2C0%2C0%2C0%2C24h32a12%2C12%2C0%2C0%2C0%2C0-24Zm80-24a12%2C12%2C0%2C0%2C0-12%2C12v12H184a12%2C12%2C0%2C0%2C0%2C0%2C24h32a20%2C20%2C0%2C0%2C0%2C20-20V184A12%2C12%2C0%2C0%2C0%2C224%2C172Zm0-72a12%2C12%2C0%2C0%2C0-12%2C12v32a12%2C12%2C0%2C0%2C0%2C24%2C0V112A12%2C12%2C0%2C0%2C0%2C224%2C100Zm-8-64H184a12%2C12%2C0%2C0%2C0%2C0%2C24h28V72a12%2C12%2C0%2C0%2C0%2C24%2C0V56A20%2C20%2C0%2C0%2C0%2C216%2C36Zm-72%2C0H112a12%2C12%2C0%2C0%2C0%2C0%2C24h32a12%2C12%2C0%2C0%2C0%2C0-24Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Projects</a></li>
+            <li><a class="external" href="https://github.com/yupskew"><i class="icon keyboard" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M224%2C44H32A20%2C20%2C0%2C0%2C0%2C12%2C64V192a20%2C20%2C0%2C0%2C0%2C20%2C20H224a20%2C20%2C0%2C0%2C0%2C20-20V64A20%2C20%2C0%2C0%2C0%2C224%2C44Zm-4%2C144H36V68H220ZM52%2C128a12%2C12%2C0%2C0%2C1%2C12-12H192a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C128Zm0-36A12%2C12%2C0%2C0%2C1%2C64%2C80H192a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C92Zm0%2C72a12%2C12%2C0%2C0%2C1%2C12-12h8a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C164Zm108%2C0a12%2C12%2C0%2C0%2C1-12%2C12H108a12%2C12%2C0%2C0%2C1%2C0-24h40A12%2C12%2C0%2C0%2C1%2C160%2C164Zm44%2C0a12%2C12%2C0%2C0%2C1-12%2C12h-8a12%2C12%2C0%2C0%2C1%2C0-24h8A12%2C12%2C0%2C0%2C1%2C204%2C164Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>GitHub</a></li>
+          </ul></details></li>
+        <li><details open><summary>More<div class="line"></div></summary>
+          <ul>
+            <li><a href="/now/"><i class="icon" style="--icon: var(--icon-circle)" aria-hidden="true"></i>Now</a></li>
+            <li><a href="/uses/"><i class="icon" style="--icon: var(--icon-lightbulb)" aria-hidden="true"></i>Uses</a></li>
+            <li><a href="/bookmarks/"><i class="icon" style="--icon: var(--icon-star)" aria-hidden="true"></i>Bookmarks</a></li>
+            <li><a href="/stream/"><i class="icon" style="--icon: var(--icon-speaker-high)" aria-hidden="true"></i>Streaming</a></li>
+          </ul></details></li>
+        <li><details open><summary>Extra<div class="line"></div></summary>
+          <ul>
+            <li><a href="/#about"><i class="icon info" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M108%2C84a16%2C16%2C0%2C1%2C1%2C16%2C16A16%2C16%2C0%2C0%2C1%2C108%2C84Zm128%2C44A108%2C108%2C0%2C1%2C1%2C128%2C20%2C108.12%2C108.12%2C0%2C0%2C1%2C236%2C128Zm-24%2C0a84%2C84%2C0%2C1%2C0-84%2C84A84.09%2C84.09%2C0%2C0%2C0%2C212%2C128Zm-72%2C36.68V132a20%2C20%2C0%2C0%2C0-20-20%2C12%2C12%2C0%2C0%2C0-4%2C23.32V168a20%2C20%2C0%2C0%2C0%2C20%2C20%2C12%2C12%2C0%2C0%2C0%2C4-23.32Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>About</a></li>
+            <li><a href="/#indieweb"><i class="icon note-pencil" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M232.49%2C55.51l-32-32a12%2C12%2C0%2C0%2C0-17%2C0l-96%2C96A12%2C12%2C0%2C0%2C0%2C84%2C128v32a12%2C12%2C0%2C0%2C0%2C12%2C12h32a12%2C12%2C0%2C0%2C0%2C8.49-3.51l96-96A12%2C12%2C0%2C0%2C0%2C232.49%2C55.51ZM192%2C49l15%2C15L196%2C75%2C181%2C60Zm-69%2C99H108V133l56-56%2C15%2C15Zm105-7.43V208a20%2C20%2C0%2C0%2C1-20%2C20H48a20%2C20%2C0%2C0%2C1-20-20V48A20%2C20%2C0%2C0%2C1%2C48%2C28h67.43a12%2C12%2C0%2C0%2C1%2C0%2C24H52V204H204V140.57a12%2C12%2C0%2C0%2C1%2C24%2C0Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>IndieWeb</a></li>
+            <li><a href="/#online"><i class="icon broadcast" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M128%2C84a44%2C44%2C0%2C1%2C0%2C44%2C44A44.05%2C44.05%2C0%2C0%2C0%2C128%2C84Zm0%2C64a20%2C20%2C0%2C1%2C1%2C20-20A20%2C20%2C0%2C0%2C1%2C128%2C148Zm77.39%2C12.7A83.94%2C83.94%2C0%2C0%2C1%2C190.61%2C184a12%2C12%2C0%2C0%2C1-17.89-16%2C59.92%2C59.92%2C0%2C0%2C0%2C0-80%2C12%2C12%2C0%2C0%2C1%2C17.89-16%2C84.07%2C84.07%2C0%2C0%2C1%2C14.78%2C88.7ZM83.28%2C168a12%2C12%2C0%2C0%2C1-17.89%2C16%2C83.94%2C83.94%2C0%2C0%2C1%2C0-112A12%2C12%2C0%2C0%2C1%2C83.28%2C88a59.92%2C59.92%2C0%2C0%2C0%2C0%2C80ZM252%2C128a123.63%2C123.63%2C0%2C0%2C1-35.43%2C86.78A12%2C12%2C0%2C1%2C1%2C199.43%2C198a99.88%2C99.88%2C0%2C0%2C0%2C0-140%2C12%2C12%2C0%2C0%2C1%2C17.14-16.8A123.63%2C123.63%2C0%2C0%2C1%2C252%2C128ZM56.57%2C198a12%2C12%2C0%2C0%2C1-17.14%2C16.8%2C123.89%2C123.89%2C0%2C0%2C1%2C0-173.56A12%2C12%2C0%2C0%2C1%2C56.57%2C58a99.88%2C99.88%2C0%2C0%2C0%2C0%2C140Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Online</a></li>
+            <li><a href="/404.html"><i class="icon question" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M144%2C180a16%2C16%2C0%2C1%2C1-16-16A16%2C16%2C0%2C0%2C1%2C144%2C180Zm92-52A108%2C108%2C0%2C1%2C1%2C128%2C20%2C108.12%2C108.12%2C0%2C0%2C1%2C236%2C128Zm-24%2C0a84%2C84%2C0%2C1%2C0-84%2C84A84.09%2C84.09%2C0%2C0%2C0%2C212%2C128ZM128%2C64c-24.26%2C0-44%2C17.94-44%2C40v4a12%2C12%2C0%2C0%2C0%2C24%2C0v-4c0-8.82%2C9-16%2C20-16s20%2C7.18%2C20%2C16-9%2C16-20%2C16a12%2C12%2C0%2C0%2C0-12%2C12v8a12%2C12%2C0%2C0%2C0%2C23.73%2C2.56C158.31%2C137.88%2C172%2C122.37%2C172%2C104%2C172%2C81.94%2C152.26%2C64%2C128%2C64Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Colophon</a></li>
+          </ul></details></li>
+      </ul>
+    </nav>
+    <div id="sidebar-meta" class="overshoot">
+      <div class="card toc">
+        <strong class="title">Contents</strong>
+        <div class="overshoot"><ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#indieweb">IndieWeb</a></li>
+          <li><a href="/#online">Online</a></li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+<main id="main-content">
+<span id="top"></span>
+{% block content %}{% endblock content %}
+
+<footer id="site-footer">
+  <ul class="footer-icons">
+    <li><a href="https://github.com/yupskew" rel="external" title="GitHub"><img alt="GitHub" src="/icons/github.gif" width="32" height="32" loading="lazy" /></a></li>
+    <li><a href="https://bsky.app/profile/yupskew.dino.icu" rel="external" title="Bluesky"><img alt="Bluesky" src="/icons/bluesky.gif" width="32" height="32" loading="lazy" /></a></li>
+    <li><a href="https://discord.com/users/1269984634771607616" rel="external" title="Discord"><img alt="Discord" src="/icons/discord.gif" width="32" height="32" loading="lazy" /></a></li>
+    <li><a href="https://matrix.to/#/@yupskew:nagpur.chat" rel="external" title="Matrix"><img alt="Matrix" src="/icons/matrix.gif" width="32" height="32" loading="lazy" /></a></li>
+    <li><a href="mailto:04vishal.com@gmail.com" title="Email"><img alt="Email" src="/icons/email.gif" width="32" height="32" loading="lazy" /></a></li>
+  </ul>
+  <p class="footer-line">© 2026 Vishy · Powered by Zola and Ametrine</p>
+  <p class="timestamp"><span id="footer-clock"></span></p>
+  <ul class="footer-icons">
+    <li><a href="https://github.com/yupskew" rel="external">GitHub</a></li>
+    <li><a href="https://x.com/yepskew" rel="external">X</a></li>
+    <li><a href="/rss.xml">RSS</a></li>
+  </ul>
+</footer>
+</main>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <filter id="squiggly-1">
+      <feTurbulence baseFrequency="0.1" numOctaves="3" result="n1" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" in2="n1" scale="3" result="d1"/>
+      <feTurbulence baseFrequency="0.02" numOctaves="2" result="n2" seed="1"/>
+      <feDisplacementMap in="d1" in2="n2" scale="6"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="search-modal">
+  <div id="search-modal-content">
+    <label for="search-input" class="visually-hidden">Search</label>
+    <div>
+      <input id="search-input" placeholder="Search…" autocomplete="off" type="search">
+      <div title="Shortcut: /"><i class="icon keyboard" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M224%2C44H32A20%2C20%2C0%2C0%2C0%2C12%2C64V192a20%2C20%2C0%2C0%2C0%2C20%2C20H224a20%2C20%2C0%2C0%2C0%2C20-20V64A20%2C20%2C0%2C0%2C0%2C224%2C44Zm-4%2C144H36V68H220ZM52%2C128a12%2C12%2C0%2C0%2C1%2C12-12H192a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C128Zm0-36A12%2C12%2C0%2C0%2C1%2C64%2C80H192a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C92Zm0%2C72a12%2C12%2C0%2C0%2C1%2C12-12h8a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C164Zm108%2C0a12%2C12%2C0%2C0%2C1-12%2C12H108a12%2C12%2C0%2C0%2C1%2C0-24h40A12%2C12%2C0%2C0%2C1%2C160%2C164Zm44%2C0a12%2C12%2C0%2C0%2C1-12%2C12h-8a12%2C12%2C0%2C0%2C1%2C0-24h8A12%2C12%2C0%2C0%2C1%2C204%2C164Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></div>
+    </div>
+    <div id="search-results" class="overshoot"></div>
+    <span id="more-matches-text" hidden>…</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,5 +1,3 @@
-node_modules/
-dist/
-.playwright-mcp/
-.env
-.env*.local
+/public/
+/tools/zola
+.DS_Store

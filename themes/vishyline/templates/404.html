@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="missing-page-title">
+  <p class="hero-kicker">HTTP 404 · coordinates unknown</p>
+  <h1 id="missing-page-title">This page wandered off.</h1>
+  <div class="item">
+    <p><strong>Nothing is broken on your side.</strong> The link may be old, mistyped, or hiding
+    somewhere between an unfinished project and a forgotten browser tab.</p>
+    <p>Try one of these exits:</p>
+    <div class="buttons start big">
+      <a href="/">Go home →</a>
+      <a href="/blog/">Read the blog →</a>
+      <a href="/projects/">See projects →</a>
+    </div>
+  </div>
+  <p><small>Error successfully encountered. Achievement unlocked. :)</small></p>
+</section>
+{% endblock content %}

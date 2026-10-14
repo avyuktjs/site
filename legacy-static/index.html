@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+  style="--accent-light-h:270;--accent-light-s:16%;--accent-light-l:46%;
+         --accent-dark-h:284;--accent-dark-s:28%;--accent-dark-l:74%">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vishy</title>
+<meta name="description" content="Vishal Jadhav aka Vishy - teenage developer from Nagpur, India. I build with JavaScript, run Arch Linux, and run Hack Club Nagpur for teenagers who make things." />
+<meta property="og:site_name" content="Vishy" /><meta property="og:type" content="website" />
+<meta property="og:title" content="Vishy" />
+<meta property="og:description" content="Teenage developer from Nagpur, India. I build with JavaScript, run Arch Linux, and run Hack Club Nagpur for teenagers who make things." />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:creator" content="@yepskew" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bytesized&display=swap" rel="stylesheet" />
+<link rel="preload" href="/static/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/static/fonts/commit-mono.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="static/theme.css?v=2" />
+<link rel="stylesheet" href="static/custom.css?v=15" />
+<script>
+  (function() {
+    var s = localStorage.getItem("vishy-theme") || "auto";
+    var d = s === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : s;
+    document.documentElement.setAttribute("data-theme", d);
+  })();
+</script>
+<script defer src="static/js/age.js"></script>
+<script defer src="static/js/components.js?v=10"></script>
+<script defer src="static/js/wave.js?v=5"></script>
+<script defer src="static/js/elasticlunr.min.js"></script>
+<script defer src="static/js/search.js"></script>
+</head>
+<svg class="retro-wave-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;inline-size:0;block-size:0">
+  <defs>
+    <filter id="retro-wave" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1024'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='1920' y2='0'%3E%3Cstop offset='0' stop-color='%232E1065'/%3E%3Cstop offset='1' stop-color='%23C4B5FD'/%3E%3C/linearGradient%3E%3Crect width='1920' height='1024' fill='url(%23g)'/%3E%3C/svg%3E" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="ramp" />
+      <feComponentTransfer in="ramp" result="wave">
+        <feFuncR type="table" tableValues="0.50196" />
+        <feFuncG class="retro-wave-func" type="table" tableValues="0.5000 0.5490 0.5975 0.6451 0.6913 0.7357 0.7778 0.8172 0.8536 0.8865 0.9157 0.9410 0.9619 0.9785 0.9904 0.9976 1.0000 0.9976 0.9904 0.9785 0.9619 0.9410 0.9157 0.8865 0.8536 0.8172 0.7778 0.7357 0.6913 0.6451 0.5975 0.5490 0.5000 0.4510 0.4025 0.3549 0.3087 0.2643 0.2222 0.1828 0.1464 0.1135 0.0843 0.0590 0.0381 0.0215 0.0096 0.0024 0.0000 0.0024 0.0096 0.0215 0.0381 0.0590 0.0843 0.1135 0.1464 0.1828 0.2222 0.2643 0.3087 0.3549 0.4025 0.4510 0.5000" />
+      </feComponentTransfer>
+      <feDisplacementMap in="SourceGraphic" in2="wave" scale="6" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+<body>
+<span hidden id="up"></span><span hidden id="down"></span>
+<span hidden id="left"></span><span hidden id="right"></span>
+<a href="#main-content" id="skip-to-content" tabindex="0">Skip to Main Content</a>
+
+<header class="firefox-unblur" id="site-header">
+  <ul id="site-sidebar-controls">
+    <li id="expand-sidebar-li">
+      <input class="visually-hidden" id="expand-sidebar" type="checkbox" name="expand-sidebar" autocomplete="off" />
+      <label title="Toggle Sidebar" for="expand-sidebar"><i class="icon sidebar" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C36H40A20%2C20%2C0%2C0%2C0%2C20%2C56V200a20%2C20%2C0%2C0%2C0%2C20%2C20H216a20%2C20%2C0%2C0%2C0%2C20-20V56A20%2C20%2C0%2C0%2C0%2C216%2C36ZM44%2C104H72v20H44ZM72%2C60V80H44V60ZM44%2C148H72v48H44Zm168%2C48H96V60H212Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></label>
+    </li>
+    <ul id="site-sidebar-modes" role="radiogroup">
+      <li><input class="visually-hidden" id="mode-nav" type="radio" name="mode" checked />
+        <label title="Toggle Navigation" for="mode-nav"><i class="icon compass" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M128%2C20A108%2C108%2C0%2C1%2C0%2C236%2C128%2C108.12%2C108.12%2C0%2C0%2C0%2C128%2C20Zm0%2C192a84%2C84%2C0%2C1%2C1%2C84-84A84.09%2C84.09%2C0%2C0%2C1%2C128%2C212ZM163.27%2C77l-56%2C24a12%2C12%2C0%2C0%2C0-6.3%2C6.3l-24%2C56A12%2C12%2C0%2C0%2C0%2C92.73%2C179l56-24a12%2C12%2C0%2C0%2C0%2C6.3-6.3l24-56A12%2C12%2C0%2C0%2C0%2C163.27%2C77Zm-28.41%2C57.89-24%2C10.29%2C10.29-24%2C24-10.29Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></label></li>
+      <li><input class="visually-hidden" id="mode-meta" type="radio" name="mode" />
+        <label title="Toggle Metadata" for="mode-meta"><i class="icon compass" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M108%2C84a16%2C16%2C0%2C1%2C1%2C16%2C16A16%2C16%2C0%2C0%2C1%2C108%2C84Zm128%2C44A108%2C108%2C0%2C1%2C1%2C128%2C20%2C108.12%2C108.12%2C0%2C0%2C1%2C236%2C128Zm-24%2C0a84%2C84%2C0%2C1%2C0-84%2C84A84.09%2C84.09%2C0%2C0%2C0%2C212%2C128Zm-72%2C36.68V132a20%2C20%2C0%2C0%2C0-20-20%2C12%2C12%2C0%2C0%2C0-4%2C23.32V168a20%2C20%2C0%2C0%2C0%2C20%2C20%2C12%2C12%2C0%2C0%2C0%2C4-23.32Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></label></li>
+    </ul>
+  </ul>
+  <span class="title">Vishy</span>
+  <ul class="buttons">
+    <li><button id="theme-toggle" title="Toggle theme"><i class="icon compass-tool" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M218.68%2C125.46a12%2C12%2C0%2C1%2C0-21.37-10.92%2C75.15%2C75.15%2C0%2C0%2C1-27.66%2C29.64l-13.5-30.39A44%2C44%2C0%2C0%2C0%2C140%2C37.68V24a12%2C12%2C0%2C0%2C0-24%2C0V37.68a44%2C44%2C0%2C0%2C0-16.15%2C76.11L53%2C219.12A12%2C12%2C0%2C0%2C0%2C59.13%2C235%2C11.86%2C11.86%2C0%2C0%2C0%2C64%2C236a12%2C12%2C0%2C0%2C0%2C11-7.13l23.67-53.26A99.52%2C99.52%2C0%2C0%2C0%2C128%2C180a102.81%2C102.81%2C0%2C0%2C0%2C29.39-4.32L181%2C228.87A12%2C12%2C0%2C0%2C0%2C192%2C236a11.85%2C11.85%2C0%2C0%2C0%2C4.86-1A12%2C12%2C0%2C0%2C0%2C203%2C219.12l-23.51-52.9A99.39%2C99.39%2C0%2C0%2C0%2C218.68%2C125.46ZM128%2C60a20%2C20%2C0%2C1%2C1-20%2C20A20%2C20%2C0%2C0%2C1%2C128%2C60Zm0%2C96a75.8%2C75.8%2C0%2C0%2C1-19.52-2.53l13.3-29.92a43.21%2C43.21%2C0%2C0%2C0%2C12.44%2C0l13.33%2C30A79.11%2C79.11%2C0%2C0%2C1%2C128%2C156Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></button></li>
+    <li><button id="search" title="Search"><i class="icon magnifying-glass" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M232.49%2C215.51%2C185%2C168a92.12%2C92.12%2C0%2C1%2C0-17%2C17l47.53%2C47.54a12%2C12%2C0%2C0%2C0%2C17-17ZM44%2C112a68%2C68%2C0%2C1%2C1%2C68%2C68A68.07%2C68.07%2C0%2C0%2C1%2C44%2C112Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></button></li>
+  </ul>
+</header>
+
+<div id="site-sidebar">
+  <a id="site-sidebar-header" class="has-icon" href="#top">
+    <img width="36" height="36" class="transparent no-hover" src="static/images/avatar.png" alt="" />
+    <div><span>Vishy</span><span>Back to Top</span></div>
+  </a>
+  <div id="site-sidebar-content">
+    <nav id="sidebar-nav" class="overshoot">
+      <ul>
+        <li><a href="./" aria-current="page"><i class="icon house" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M222.14%2C105.85l-80-80a20%2C20%2C0%2C0%2C0-28.28%2C0l-80%2C80A19.86%2C19.86%2C0%2C0%2C0%2C28%2C120v96a12%2C12%2C0%2C0%2C0%2C12%2C12h64a12%2C12%2C0%2C0%2C0%2C12-12V164h24v52a12%2C12%2C0%2C0%2C0%2C12%2C12h64a12%2C12%2C0%2C0%2C0%2C12-12V120A19.86%2C19.86%2C0%2C0%2C0%2C222.14%2C105.85ZM204%2C204H164V152a12%2C12%2C0%2C0%2C0-12-12H104a12%2C12%2C0%2C0%2C0-12%2C12v52H52V121.65l76-76%2C76%2C76Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Vishy</a></li>
+        <li><details open><summary>Writing<div class="line"></div></summary>
+          <ul>
+            <li><a href="blog/"><i class="icon newspaper-clipping" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C36H40A20%2C20%2C0%2C0%2C0%2C20%2C56V216a12%2C12%2C0%2C0%2C0%2C17.37%2C10.73L64%2C213.42l26.63%2C13.31a12%2C12%2C0%2C0%2C0%2C10.74%2C0L128%2C213.42l26.63%2C13.31a12%2C12%2C0%2C0%2C0%2C10.74%2C0L192%2C213.42l26.63%2C13.31A12%2C12%2C0%2C0%2C0%2C236%2C216V56A20%2C20%2C0%2C0%2C0%2C216%2C36Zm-4%2C160.58-14.63-7.31a12%2C12%2C0%2C0%2C0-10.74%2C0L160%2C202.58l-26.63-13.31a12%2C12%2C0%2C0%2C0-10.74%2C0L96%2C202.58%2C69.37%2C189.27a12%2C12%2C0%2C0%2C0-10.74%2C0L44%2C196.58V60H212ZM136%2C108a12%2C12%2C0%2C0%2C1%2C12-12h36a12%2C12%2C0%2C0%2C1%2C0%2C24H148A12%2C12%2C0%2C0%2C1%2C136%2C108Zm0%2C40a12%2C12%2C0%2C0%2C1%2C12-12h36a12%2C12%2C0%2C0%2C1%2C0%2C24H148A12%2C12%2C0%2C0%2C1%2C136%2C148ZM72%2C172h40a12%2C12%2C0%2C0%2C0%2C12-12V96a12%2C12%2C0%2C0%2C0-12-12H72A12%2C12%2C0%2C0%2C0%2C60%2C96v64A12%2C12%2C0%2C0%2C0%2C72%2C172Zm12-64h16v40H84Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Blog</a></li>
+            <li><a href="nanolog/"><i class="icon chats" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216%2C76H188V48a20%2C20%2C0%2C0%2C0-20-20H40A20%2C20%2C0%2C0%2C0%2C20%2C48V176a12%2C12%2C0%2C0%2C0%2C19.54%2C9.33l28.46-23V184a20%2C20%2C0%2C0%2C0%2C20%2C20h92.17l36.29%2C29.33A12%2C12%2C0%2C0%2C0%2C236%2C224V96A20%2C20%2C0%2C0%2C0%2C216%2C76ZM44%2C150.87V52H164v80H71.58A12%2C12%2C0%2C0%2C0%2C64%2C134.67Zm168%2C48-20-16.2a12%2C12%2C0%2C0%2C0-7.54-2.67H92V156h76a20%2C20%2C0%2C0%2C0%2C20-20V100h24Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Nanolog</a></li>
+          </ul></details></li>
+        <li><details open><summary>Projects<div class="line"></div></summary>
+          <ul>
+            <li><a href="projects/"><i class="icon rectangle-dashed" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M84%2C48A12%2C12%2C0%2C0%2C1%2C72%2C60H44V72a12%2C12%2C0%2C0%2C1-24%2C0V56A20%2C20%2C0%2C0%2C1%2C40%2C36H72A12%2C12%2C0%2C0%2C1%2C84%2C48ZM32%2C156a12%2C12%2C0%2C0%2C0%2C12-12V112a12%2C12%2C0%2C0%2C0-24%2C0v32A12%2C12%2C0%2C0%2C0%2C32%2C156Zm40%2C40H44V184a12%2C12%2C0%2C0%2C0-24%2C0v16a20%2C20%2C0%2C0%2C0%2C20%2C20H72a12%2C12%2C0%2C0%2C0%2C0-24Zm72%2C0H112a12%2C12%2C0%2C0%2C0%2C0%2C24h32a12%2C12%2C0%2C0%2C0%2C0-24Zm80-24a12%2C12%2C0%2C0%2C0-12%2C12v12H184a12%2C12%2C0%2C0%2C0%2C0%2C24h32a20%2C20%2C0%2C0%2C0%2C20-20V184A12%2C12%2C0%2C0%2C0%2C224%2C172Zm0-72a12%2C12%2C0%2C0%2C0-12%2C12v32a12%2C12%2C0%2C0%2C0%2C24%2C0V112A12%2C12%2C0%2C0%2C0%2C224%2C100Zm-8-64H184a12%2C12%2C0%2C0%2C0%2C0%2C24h28V72a12%2C12%2C0%2C0%2C0%2C24%2C0V56A20%2C20%2C0%2C0%2C0%2C216%2C36Zm-72%2C0H112a12%2C12%2C0%2C0%2C0%2C0%2C24h32a12%2C12%2C0%2C0%2C0%2C0-24Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Projects</a></li>
+            <li><a class="external" href="https://github.com/yupskew"><i class="icon keyboard" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M224%2C44H32A20%2C20%2C0%2C0%2C0%2C12%2C64V192a20%2C20%2C0%2C0%2C0%2C20%2C20H224a20%2C20%2C0%2C0%2C0%2C20-20V64A20%2C20%2C0%2C0%2C0%2C224%2C44Zm-4%2C144H36V68H220ZM52%2C128a12%2C12%2C0%2C0%2C1%2C12-12H192a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C128Zm0-36A12%2C12%2C0%2C0%2C1%2C64%2C80H192a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C92Zm0%2C72a12%2C12%2C0%2C0%2C1%2C12-12h8a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C164Zm108%2C0a12%2C12%2C0%2C0%2C1-12%2C12H108a12%2C12%2C0%2C0%2C1%2C0-24h40A12%2C12%2C0%2C0%2C1%2C160%2C164Zm44%2C0a12%2C12%2C0%2C0%2C1-12%2C12h-8a12%2C12%2C0%2C0%2C1%2C0-24h8A12%2C12%2C0%2C0%2C1%2C204%2C164Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>GitHub</a></li>
+          </ul></details></li>
+        <li><details open><summary>Extra<div class="line"></div></summary>
+          <ul>
+            <li><a href="#about"><i class="icon info" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M108%2C84a16%2C16%2C0%2C1%2C1%2C16%2C16A16%2C16%2C0%2C0%2C1%2C108%2C84Zm128%2C44A108%2C108%2C0%2C1%2C1%2C128%2C20%2C108.12%2C108.12%2C0%2C0%2C1%2C236%2C128Zm-24%2C0a84%2C84%2C0%2C1%2C0-84%2C84A84.09%2C84.09%2C0%2C0%2C0%2C212%2C128Zm-72%2C36.68V132a20%2C20%2C0%2C0%2C0-20-20%2C12%2C12%2C0%2C0%2C0-4%2C23.32V168a20%2C20%2C0%2C0%2C0%2C20%2C20%2C12%2C12%2C0%2C0%2C0%2C4-23.32Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>About</a></li>
+            <li><a href="#indieweb"><i class="icon note-pencil" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M232.49%2C55.51l-32-32a12%2C12%2C0%2C0%2C0-17%2C0l-96%2C96A12%2C12%2C0%2C0%2C0%2C84%2C128v32a12%2C12%2C0%2C0%2C0%2C12%2C12h32a12%2C12%2C0%2C0%2C0%2C8.49-3.51l96-96A12%2C12%2C0%2C0%2C0%2C232.49%2C55.51ZM192%2C49l15%2C15L196%2C75%2C181%2C60Zm-69%2C99H108V133l56-56%2C15%2C15Zm105-7.43V208a20%2C20%2C0%2C0%2C1-20%2C20H48a20%2C20%2C0%2C0%2C1-20-20V48A20%2C20%2C0%2C0%2C1%2C48%2C28h67.43a12%2C12%2C0%2C0%2C1%2C0%2C24H52V204H204V140.57a12%2C12%2C0%2C0%2C1%2C24%2C0Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>IndieWeb</a></li>
+            <li><a href="#online"><i class="icon broadcast" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M128%2C84a44%2C44%2C0%2C1%2C0%2C44%2C44A44.05%2C44.05%2C0%2C0%2C0%2C128%2C84Zm0%2C64a20%2C20%2C0%2C1%2C1%2C20-20A20%2C20%2C0%2C0%2C1%2C128%2C148Zm77.39%2C12.7A83.94%2C83.94%2C0%2C0%2C1%2C190.61%2C184a12%2C12%2C0%2C0%2C1-17.89-16%2C59.92%2C59.92%2C0%2C0%2C0%2C0-80%2C12%2C12%2C0%2C0%2C1%2C17.89-16%2C84.07%2C84.07%2C0%2C0%2C1%2C14.78%2C88.7ZM83.28%2C168a12%2C12%2C0%2C0%2C1-17.89%2C16%2C83.94%2C83.94%2C0%2C0%2C1%2C0-112A12%2C12%2C0%2C0%2C1%2C83.28%2C88a59.92%2C59.92%2C0%2C0%2C0%2C0%2C80ZM252%2C128a123.63%2C123.63%2C0%2C0%2C1-35.43%2C86.78A12%2C12%2C0%2C1%2C1%2C199.43%2C198a99.88%2C99.88%2C0%2C0%2C0%2C0-140%2C12%2C12%2C0%2C0%2C1%2C17.14-16.8A123.63%2C123.63%2C0%2C0%2C1%2C252%2C128ZM56.57%2C198a12%2C12%2C0%2C0%2C1-17.14%2C16.8%2C123.89%2C123.89%2C0%2C0%2C1%2C0-173.56A12%2C12%2C0%2C0%2C1%2C56.57%2C58a99.88%2C99.88%2C0%2C0%2C0%2C0%2C140Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>Online</a></li>
+          </ul></details></li>
+      </ul>
+    </nav>
+    <div id="sidebar-meta" class="overshoot">
+      <div class="card toc">
+        <strong class="title">Contents</strong>
+        <div class="overshoot"><ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#online">Online</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#indieweb">IndieWeb</a></li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+<main id="main-content">
+<span id="top"></span>
+<div class="hero-v2">
+  <div class="hero-main">
+    <p class="hero-kicker"><span id="online-indicator"><i class="icon" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M128%2C20A108%2C108%2C0%2C1%2C0%2C236%2C128%2C108.12%2C108.12%2C0%2C0%2C0%2C128%2C20Zm0%2C192a84%2C84%2C0%2C1%2C1%2C84-84A84.09%2C84.09%2C0%2C0%2C1%2C128%2C212Z%22/%3E%3C/svg%3E);"></i><span id="online-indicator-text">Offline</span></span> · Nagpur, India · Student · Open to collabs</p>
+    <h1 id="vishy-jadhav" data-text="Vishy">Vishy</h1>
+    <p class="hero-bio">Teenage developer from Nagpur. JavaScript, web stuff,
+      <strong>Arch Linux</strong> (and breaking it sometimes), and
+      <a href="https://github.com/HackClubNagpur/" rel="external">Hack Club Nagpur</a>.
+      You might know me as <strong>yupskew</strong>.</p>
+    <div class="buttons start big">
+      <a class="suggested" href="#about">About Me ↓</a>
+      <a href="projects/">Projects →</a>
+      <a href="blog/">Blog →</a>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div id="polaroid">
+      <div id="polaroid-shine"></div>
+      <div id="polaroid-photo">
+        <img alt="Vishy" class="full no-hover" width="144" height="144" src="static/images/avatar.png" />
+      </div>
+      <span id="polaroid-title">VISHY<br />INSTANT</span>
+      <span id="statuscafe-content"><time id="clock">--:--</time></span>
+      <a href="https://github.com/yupskew" id="statuscafe-link">
+        <span id="statuscafe-time-ago">Nagpur, IN</span> <span id="statuscafe-face">⌨</span>
+      </a>
+    </div>
+  </div>
+  <div id="scroll-down">
+    <i class="icon caret-down" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216.49%2C104.49l-80%2C80a12%2C12%2C0%2C0%2C1-17%2C0l-80-80a12%2C12%2C0%2C0%2C1%2C17-17L128%2C159l71.51-71.52a12%2C12%2C0%2C0%2C1%2C17%2C17Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>
+    <i class="icon caret-down" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M216.49%2C104.49l-80%2C80a12%2C12%2C0%2C0%2C1-17%2C0l-80-80a12%2C12%2C0%2C0%2C1%2C17-17L128%2C159l71.51-71.52a12%2C12%2C0%2C0%2C1%2C17%2C17Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>
+  </div>
+</div>
+<h2 id="about"><a class="zola-anchor" href="#about" aria-label="Anchor"><i class="icon link" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M208.49%2C191.51a12%2C12%2C0%2C0%2C1-17%2C17L128%2C145%2C64.49%2C208.49a12%2C12%2C0%2C0%2C1-17-17L111%2C128%2C47.51%2C64.49a12%2C12%2C0%2C0%2C1%2C17-17L128%2C111l63.51-63.52a12%2C12%2C0%2C0%2C1%2C17%2C17L145%2C128Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></a>About</h2>
+<p>Thing I hate doing the most; telling about myself.</p>
+<section class="masonry">
+  <div class="column">
+    <div class="item">
+      <p><strong>I’m originating from Nagpur, India,</strong> and I've always been drawn to
+      technology. I love making things like code, music, animations, and games.</p>
+      <p><strong>I'm <span id="age-plain" class="age-plain">15.27339828</span> years old.</strong></p>
+      <p>2011, what a year. July 7th, it was a Thursday. A really humid night in Nagpur… I was
+      extracted successfully, with my eyes wide open, and my first thought was "every website I
+      love was built by someone who got bored first." Then I cried a little. Wouldn’t you? u_u</p>
+    </div>
+    <div class="item">
+      <p><strong>Random things I like:</strong></p>
+      <ul class="fancy-list staircase">
+        <li>Arch Linux (btw)</li>
+        <li>Hack Club Nagpur</li>
+        <li>Pixel art</li>
+        <li>Retro(futuristic) and vintage stuff</li>
+        <li>Monokai Pro</li>
+        <li><span class="spoiler">IndieWeb hand-crafted stuff</span></li>
+        <li><span class="spoiler">Minor details and references</span></li>
+        <li><span class="spoiler">Cool personal websites</span></li>
+        <li>Streaming (soon)</li>
+      </ul>
+      <p><small>Hover the blurred ones :)</small></p>
+    </div>
+  </div>
+  <div class="column">
+    <div class="item">
+      <p><strong>👾 I build for the web.</strong></p>
+      <p>It’s like a puzzle I get to solve every day, and I love the satisfaction of seeing my
+      ideas come to life through code. :)</p>
+      <div class="github-grid">
+        <div class="total"><strong id="contrib-total">—</strong> contributions in the last year</div>
+        <div class="github-graph" id="github-grid"></div>
+      </div>
+    </div>
+    <div class="item games fancy-list">
+      <p><strong>🎮 Games I like:</strong></p>
+      <input class="visually-hidden" id="show-more" name="show-more" type="checkbox" />
+      <label for="show-more" title="Show more games">
+        <span class="more">Show More…</span><span class="less">Show Less…</span>
+      </label>
+      <ul>
+          <li><a href="https://store.steampowered.com/app/620" rel="external"><img alt="Capsule art of Portal 2." class="has-alpha no-hover" height="128" width="85" src="https://shared.steamstatic.com/store_item_assets/steam/apps/620/library_600x900.jpg" loading="lazy" /></a></li>
+          <li><a href="https://store.steampowered.com/app/1671210" rel="external"><img alt="Capsule art of DELTARUNE." class="has-alpha no-hover" height="128" width="85" src="https://shared.steamstatic.com/store_item_assets/steam/apps/1671210/library_600x900.jpg" loading="lazy" /></a></li>
+          <li><a href="https://store.steampowered.com/app/379720" rel="external"><img alt="Capsule art of DOOM." class="has-alpha no-hover" height="128" width="85" src="https://shared.steamstatic.com/store_item_assets/steam/apps/379720/library_600x900.jpg" loading="lazy" /></a></li>
+          <li><a href="https://store.steampowered.com/app/2835570" rel="external"><img alt="Capsule art of Buckshot Roulette." class="has-alpha no-hover" height="128" width="85" src="https://shared.steamstatic.com/store_item_assets/steam/apps/2835570/library_600x900.jpg" loading="lazy" /></a></li>
+          <li><a href="https://store.steampowered.com/app/391540" rel="external"><img alt="Capsule art of Undertale." class="has-alpha no-hover" height="128" width="85" src="https://shared.steamstatic.com/store_item_assets/steam/apps/391540/library_600x900.jpg" loading="lazy" /></a></li>
+          <li><a href="https://store.steampowered.com/app/504230" rel="external"><img alt="Capsule art of Celeste." class="has-alpha no-hover" height="128" width="85" src="https://shared.steamstatic.com/store_item_assets/steam/apps/504230/library_600x900.jpg" loading="lazy" /></a></li>
+          <li><a href="https://store.steampowered.com/app/367520" rel="external"><img alt="Capsule art of Hollow Knight." class="has-alpha no-hover" height="128" width="85" src="https://shared.steamstatic.com/store_item_assets/steam/apps/367520/library_600x900.jpg" loading="lazy" /></a></li>
+          <li><a href="https://store.steampowered.com/app/43110" rel="external"><img alt="Capsule art of Metro: 2033." class="has-alpha no-hover" height="128" width="85" src="https://shared.steamstatic.com/store_item_assets/steam/apps/43110/library_600x900.jpg" loading="lazy" /></a></li>
+      </ul>
+      <div class="games-extra">
+        <ul>
+          <li><a href="https://store.steampowered.com/app/1245620" rel="external"><img alt="Capsule art of ELDEN RING." class="has-alpha no-hover" height="128" width="85" src="https://shared.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg" loading="lazy" /></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="item">
+      <p><strong>🔧 I like tinkering and building custom tools.</strong> People say don't
+      reinvent the wheel, but custom tools unlock freedom and innovation. Just like every person
+      is unique, the tools they use can be too. :D</p>
+    </div>
+  </div>
+</section>
+
+<h2 id="online"><a class="zola-anchor" href="#online" aria-label="Anchor"><i class="icon link" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M208.49%2C191.51a12%2C12%2C0%2C0%2C1-17%2C17L128%2C145%2C64.49%2C208.49a12%2C12%2C0%2C0%2C1-17-17L111%2C128%2C47.51%2C64.49a12%2C12%2C0%2C0%2C1%2C17-17L128%2C111l63.51-63.52a12%2C12%2C0%2C0%2C1%2C17%2C17L145%2C128Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></a>Online</h2>
+<p>Where and when to find me online.</p>
+<section class="online-showcase" aria-label="Online presence, profiles, and contacts">
+  <div class="online-column">
+      <div class="online-card player-card player online" id="player">
+        <div id="cover-container">
+          <picture><img id="cover" width="64" height="64" class="has-alpha no-hover" src="static/images/avatar.png" alt="" /></picture>
+          <div id="cd-container">
+            <img id="cd" width="64" height="64" class="has-alpha no-hover" src="static/images/cd.svg" alt="" />
+            <div id="cd-shade"></div>
+          </div>
+        </div>
+        <div id="player-info">
+          <div id="player-status"><span id="now-playing">Now Playing</span><span id="last-played">Last Played</span></div>
+          <div id="player-title-container" class="marquee"><strong id="player-title" class="title">Loading…</strong></div>
+          <div id="player-artist-container" class="marquee"><span id="player-artist">Loading…</span></div>
+        </div>
+        <a id="player-go" href="https://www.last.fm/user/vishalOnTop" title="View on Last.fm">›</a>
+      </div>
+      <section class="online-card online-links" aria-labelledby="socials">
+        <h3 class="online-card-title" id="socials">Socials</h3>
+        <ul class="icon-list">
+          <li><a href="https://bsky.app/profile/yupskew.dino.icu" rel="external"><img alt="Pixel art Bluesky icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/bluesky.gif" loading="lazy" />Bluesky</a></li>
+          <li><a href="https://mastodon.social/@yupskew" rel="external"><img alt="Pixel art Mastodon icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/mastodon.gif" loading="lazy" />Mastodon</a></li>
+          <li><a href="https://github.com/yupskew" rel="external"><img alt="Pixel art GitHub icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/github.gif" loading="lazy" />GitHub</a></li>
+          <li><a href="https://www.youtube.com/@yupskew" rel="external"><img alt="Pixel art YouTube icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/youtube.gif" loading="lazy" />YouTube</a></li>
+          <li><a href="https://yupskew.tumblr.com" rel="external"><img alt="Pixel art Tumblr icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/tumblr.gif" loading="lazy" />Tumblr</a></li>
+          <li><a href="https://www.pinterest.com/yupskew/" rel="external"><img alt="Pixel art Pinterest icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/pinterest.gif" loading="lazy" />Pinterest</a></li>
+        </ul>
+      </section>
+      <section class="online-card online-links" aria-labelledby="forges">
+        <h3 class="online-card-title" id="forges">Forges</h3>
+        <ul class="icon-list">
+          <li><a href="https://codeberg.org/yupskew" rel="external"><img alt="Pixel art Codeberg icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/codeberg.gif" loading="lazy" />Codeberg</a></li>
+          <li><a href="https://github.com/yupskew" rel="external"><img alt="Pixel art GitHub icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/github.gif" loading="lazy" />GitHub</a></li>
+        </ul>
+      </section>
+      <section class="online-card beeper" aria-labelledby="beeper-title">
+        <div class="beeper-display" aria-live="polite">No messages were received today.<br />You can be the first!</div>
+        <div class="beeper-actions">
+          <button id="send-beep" type="button" title="Send a short local beep" aria-label="Send a short local beep">○</button>
+          <button id="send-beep-long" type="button" title="Send a long local beep" aria-label="Send a long local beep">−</button>
+          <input class="visually-hidden" id="beeper-real-time" type="checkbox" />
+          <label for="beeper-real-time" title="Toggle real-time animation" aria-label="Toggle real-time animation"></label>
+          <span id="beeper-countdown" aria-hidden="true">⌁</span>
+          <strong class="beeper-logo" id="beeper-title">Beep-o-matic 3000</strong>
+          <span class="beeper-help" title="This is a local visual demo. A real remote beeper needs a server endpoint." aria-label="About the beeper">?</span>
+        </div>
+      </section>
+  </div>
+  <div class="online-column">
+    <section class="online-card contacts-card" aria-labelledby="contacts">
+      <h3 class="online-card-title" id="contacts">Contacts</h3>
+      <p class="status-line">For me it&apos;s currently <time id="clock-2">--:--</time> <small>(UTC+5:30)</small> and I&apos;m <span id="online-indicator-2" class="presence offline"><span class="presence-dot" aria-hidden="true"></span><span id="online-indicator-text-2">Offline</span></span>.</p>
+      <p>Feel free to reach me out on any of these! Although I'm usually too shy to start the conversation, I'm happy to chat once someone messages me first.</p>
+        <ul class="icon-list">
+          <li><a href="https://discord.com/users/1269984634771607616" rel="external"><img alt="Pixel art Discord icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/discord.gif" loading="lazy" />Discord</a></li>
+          <li><a href="https://signal.org/#" rel="external"><img alt="Pixel art Signal icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/signal.gif" loading="lazy" />Signal</a></li>
+          <li><a href="https://matrix.to/#/@yupskew:nagpur.chat" rel="external"><img alt="Pixel art Matrix icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/matrix.gif" loading="lazy" />Matrix</a></li>
+          <li><a href="mailto:04vishal.com@gmail.com" rel="external"><img alt="Pixel art Email icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/email.gif" loading="lazy" />Email</a></li>
+          <li><a href="https://t.me/yupskew" rel="external"><img alt="Pixel art Telegram icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/telegram.gif" loading="lazy" />Telegram</a></li>
+          <li><span class="contact-pending" title="Add your XMPP address to activate this contact"><img alt="Pixel art XMPP icon." class="has-alpha no-hover pixels drop-shadow" height="32" width="32" src="static/icons/xmpp.gif" loading="lazy" />XMPP</span></li>
+        </ul>
+    </section>
+    <a class="online-card community-card" href="https://github.com/HackClubNagpur/" rel="external" aria-labelledby="community">
+      <span class="community-heading"><strong id="community">Hack Club Nagpur</strong><span aria-hidden="true">⚡ ↗</span></span>
+      <span class="community-copy">The community-focused community.<br />Teenagers building weird stuff together.</span>
+      <img src="static/badges/hackclub.png" width="88" height="31" alt="Hack Club Nagpur badge" class="pixels no-hover" />
+    </a>
+  </div>
+</section>
+<h2 id="works"><a class="zola-anchor" href="#works" aria-label="Anchor"><i class="icon link" style="--icon: url({ic('x')});" aria-hidden="true"></i></a></h2>
+<p>Things I've made, so far.</p>
+<div class="item works-list">
+  <a class="work-row status-live" href="https://vishy.dino.icu" rel="external">
+    <img class="work-row-icon" alt="vishy.dino.icu icon." src="static/icons/spacehey.gif" width="32" height="32" loading="lazy" />
+    <span class="work-row-main"><strong>vishy.dino.icu</strong><span>This site. Static, fast, zero bloat.</span></span>
+    <span class="work-tags"><em>web</em><em>wip</em></span>
+    <span class="work-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="work-row status-wip" href="https://github.com/HackClubNagpur/" rel="external">
+    <img class="work-row-icon" alt="Hack Club Nagpur icon." src="static/icons/codeberg.gif" width="32" height="32" loading="lazy" />
+    <span class="work-row-main"><strong>Hack Club Nagpur</strong><span>A community for teenagers who build weird stuff.</span></span>
+    <span class="work-tags"><em>community</em><em>wip</em></span>
+    <span class="work-arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="work-row status-live" href="nanolog/" rel="external">
+    <img class="work-row-icon" alt="Nanolog icon." src="static/icons/matrix.gif" width="32" height="32" loading="lazy" />
+    <span class="work-row-main"><strong>Nanolog</strong><span>Like microblog, but even smaller.</span></span>
+    <span class="work-tags"><em>web</em><em>guestbook</em></span>
+    <span class="work-arrow" aria-hidden="true">→</span>
+  </a>
+</div><h2 id="indieweb"><a class="zola-anchor" href="#indieweb" aria-label="Anchor"><i class="icon link" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M208.49%2C191.51a12%2C12%2C0%2C0%2C1-17%2C17L128%2C145%2C64.49%2C208.49a12%2C12%2C0%2C0%2C1-17-17L111%2C128%2C47.51%2C64.49a12%2C12%2C0%2C0%2C1%2C17-17L128%2C111l63.51-63.52a12%2C12%2C0%2C0%2C1%2C17%2C17L145%2C128Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></a>IndieWeb</h2>
+<p>Simply put, IndieWeb is anything on the web that is hand-crafted, feels personal and gives a
+retro feel. Cozy and nostalgic, like the early days of the internet. Since I became an adult, I
+felt this strong urge to recreate that feeling of wonder and excitement I had when I first
+explored the web as a kid. Also, I had a lot of fun making my own 88x31 button, and you should
+make one too! :)</p>
+<aside id="badges">
+  <strong class="title">Badges</strong>
+  <small> • <a href="#here">View All</a></small>
+  <p><abbr title="Also Known As">AKA</abbr> 88x31 buttons</p>
+  <input type="checkbox" id="badges-popup-expand" class="visually-hidden" autocomplete="off" />
+  <label for="badges-popup-expand" title="Link to Me">
+    <i class="icon plus" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M228%2C128a12%2C12%2C0%2C0%2C1-12%2C12H140v76a12%2C12%2C0%2C0%2C1-24%2C0V140H40a12%2C12%2C0%2C0%2C1%2C0-24h76V40a12%2C12%2C0%2C0%2C1%2C24%2C0v76h76A12%2C12%2C0%2C0%2C1%2C228%2C128Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>
+    <i class="icon link-ico" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M108%2C84a16%2C16%2C0%2C1%2C1%2C16%2C16A16%2C16%2C0%2C0%2C1%2C108%2C84Zm128%2C44A108%2C108%2C0%2C1%2C1%2C128%2C20%2C108.12%2C108.12%2C0%2C0%2C1%2C236%2C128Zm-24%2C0a84%2C84%2C0%2C1%2C0-84%2C84A84.09%2C84.09%2C0%2C0%2C0%2C212%2C128Zm-72%2C36.68V132a20%2C20%2C0%2C0%2C0-20-20%2C12%2C12%2C0%2C0%2C0-4%2C23.32V168a20%2C20%2C0%2C0%2C0%2C20%2C20%2C12%2C12%2C0%2C0%2C0%2C4-23.32Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i>
+  </label>
+  <div id="badges-popup">
+    <p>If you'd like to link to me, you can use one of the following badges:</p>
+    <ul class="badge-grid">
+      <li><a href="# vishy.dino.icu"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Vishy badge" src="static/badges/vishy.png" loading="lazy" /><span>Vishy</span></a></li>
+<li><a href="https://archlinux.org"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Arch Linux badge" src="static/badges/arch.png" loading="lazy" /><span>Arch Linux</span></a></li>
+<li><a href="https://kernel.org"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Linux badge" src="static/badges/linux.png" loading="lazy" /><span>Linux</span></a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img width="88" height="31" class="pixels has-alpha no-hover" alt="JavaScript badge" src="static/badges/js.png" loading="lazy" /><span>JavaScript</span></a></li>
+<li><a href="https://getfirefox.com"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Firefox badge" src="static/badges/firefox.png" loading="lazy" /><span>Firefox</span></a></li>
+<li><a href="https://ublockorigin.com"><img width="88" height="31" class="pixels has-alpha no-hover" alt="uBlock Origin badge" src="static/badges/ublock.png" loading="lazy" /><span>uBlock Origin</span></a></li>
+<li><a href="https://minecraft.net"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Minecraft badge" src="static/badges/minecraft.png" loading="lazy" /><span>Minecraft</span></a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Dark Mode badge" src="static/badges/darkmode.png" loading="lazy" /><span>Dark Mode</span></a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Mobile Friendly badge" src="static/badges/mobile.png" loading="lazy" /><span>Mobile Friendly</span></a></li>
+<li><a href="https://www.ifixit.com/Right-to-Repair"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Right to Repair badge" src="static/badges/repair.png" loading="lazy" /><span>Right to Repair</span></a></li>
+<li><a href="https://www.vim.org"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Vim badge" src="static/badges/vim.png" loading="lazy" /><span>Vim</span></a></li>
+<li><a href="https://discord.com/users/1269984634771607616"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Discord badge" src="static/badges/discord.png" loading="lazy" /><span>Discord</span></a></li>
+<li><a href="https://vishy.dino.icu"><img width="88" height="31" class="pixels has-alpha no-hover" alt="My Website badge" src="static/badges/globe.png" loading="lazy" /><span>My Website</span></a></li>
+<li><a href="https://vishy.dino.icu/#online"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Live badge" src="static/badges/clock.png" loading="lazy" /><span>Live</span></a></li>
+<li><a href="https://vishy.dino.icu/nanolog/"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Nanolog badge" src="static/badges/nanolog.png" loading="lazy" /><span>Nanolog</span></a></li>
+<li><a href="#"><img width="88" height="31" class="pixels has-alpha no-hover" alt="No JS Required badge" src="static/badges/nojs.png" loading="lazy" /><span>No JS Required</span></a></li>
+<li><a href="https://vishy.dino.icu/#online"><img width="88" height="31" class="pixels has-alpha no-hover" alt="No Trackers badge" src="static/badges/notrack.png" loading="lazy" /><span>No Trackers</span></a></li>
+<li><a href="https://github.com/HackClubNagpur/"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Hack Club Nagpur badge" src="static/badges/hackclub.png" loading="lazy" /><span>Hack Club Nagpur</span></a></li>
+<li><a href="https://vishy.dino.icu/"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Streaming Soon badge" src="static/badges/stream.png" loading="lazy" /><span>Streaming Soon</span></a></li>
+<li><a href="#"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Nagpur, India badge" src="static/badges/nagpur.png" loading="lazy" /><span>Nagpur, India</span></a></li>
+<li><a href="https://88x31.nl"><img width="88" height="31" class="pixels has-alpha no-hover" alt="88x31 badge" src="static/badges/88x31.png" loading="lazy" /><span>88x31</span></a></li>
+<li><a href="https://github.com/yupskew"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Source? badge" src="static/badges/source.png" loading="lazy" /><span>Source?</span></a></li>
+    <!-- 88x31 collection --><li><a href="https://developer.mozilla.org/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="anybrow 88x31 button" src="static/badges/collection/anybrow.gif" loading="lazy" /><span>anybrow</span></a></li><li><a href="https://archlinux.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="archlinux 88x31 button" src="static/badges/collection/archlinux.gif" loading="lazy" /><span>archlinux</span></a></li><li><a href="https://github.com/yupskew" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="code 88x31 button" src="static/badges/collection/code.gif" loading="lazy" /><span>code</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="css 88x31 button" src="static/badges/collection/css.gif" loading="lazy" /><span>css</span></a></li><li><a href="https://debian.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="debian-powered 88x31 button" src="static/badges/collection/debian-powered.gif" loading="lazy" /><span>debian-powered</span></a></li><li><a href="https://debian.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="debian 88x31 button" src="static/badges/collection/debian.gif" loading="lazy" /><span>debian</span></a></li><li><a href="https://discord.com/users/1269984634771607616" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="discord 88x31 button" src="static/badges/collection/discord.gif" loading="lazy" /><span>discord</span></a></li><li><a href="https://discord.com/users/1269984634771607616" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="discord3 88x31 button" src="static/badges/collection/discord3.gif" loading="lazy" /><span>discord3</span></a></li><li><a href="https://discord.com/users/1269984634771607616" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="discord_now 88x31 button" src="static/badges/collection/discord_now.gif" loading="lazy" /><span>discord_now</span></a></li><li><a href="https://gnu.org/software/emacs/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="emacs 88x31 button" src="static/badges/collection/emacs.gif" loading="lazy" /><span>emacs</span></a></li><li><a href="https://gnu.org/software/emacs/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="emacsnow 88x31 button" src="static/badges/collection/emacsnow.gif" loading="lazy" /><span>emacsnow</span></a></li><li><a href="https://duckduckgo.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="fckgoogle 88x31 button" src="static/badges/collection/fckgoogle.gif" loading="lazy" /><span>fckgoogle</span></a></li><li><a href="https://fedoraproject.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="fedora 88x31 button" src="static/badges/collection/fedora.gif" loading="lazy" /><span>fedora</span></a></li><li><a href="https://ffmpeg.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="ffmpeg 88x31 button" src="static/badges/collection/ffmpeg.gif" loading="lazy" /><span>ffmpeg</span></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="firefox 88x31 button" src="static/badges/collection/firefox.gif" loading="lazy" /><span>firefox</span></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="firefox2 88x31 button" src="static/badges/collection/firefox2.gif" loading="lazy" /><span>firefox2</span></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="firefoxnow 88x31 button" src="static/badges/collection/firefoxnow.gif" loading="lazy" /><span>firefoxnow</span></a></li><li><a href="https://gnu.org/philosophy/free-sw.html" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="free 88x31 button" src="static/badges/collection/free.gif" loading="lazy" /><span>free</span></a></li><li><a href="https://en.wikipedia.org/wiki/GeoCities" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="geocities 88x31 button" src="static/badges/collection/geocities.gif" loading="lazy" /><span>geocities</span></a></li><li><a href="https://gimp.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="gimp2 88x31 button" src="static/badges/collection/gimp2.gif" loading="lazy" /><span>gimp2</span></a></li><li><a href="https://github.com/yupskew" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="github 88x31 button" src="static/badges/collection/github.gif" loading="lazy" /><span>github</span></a></li><li><a href="https://gnu.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="gnu-linux 88x31 button" src="static/badges/collection/gnu-linux.gif" loading="lazy" /><span>gnu-linux</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="html 88x31 button" src="static/badges/collection/html.gif" loading="lazy" /><span>html</span></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="ie_sucks 88x31 button" src="static/badges/collection/ie_sucks.gif" loading="lazy" /><span>ie_sucks</span></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="javascript 88x31 button" src="static/badges/collection/javascript.gif" loading="lazy" /><span>javascript</span></a></li><li><a href="https://kernel.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="linux-p 88x31 button" src="static/badges/collection/linux-p.gif" loading="lazy" /><span>linux-p</span></a></li><li><a href="https://kernel.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="linux 88x31 button" src="static/badges/collection/linux.gif" loading="lazy" /><span>linux</span></a></li><li><a href="https://minecraft.net" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="minecraft 88x31 button" src="static/badges/collection/minecraft.gif" loading="lazy" /><span>minecraft</span></a></li><li><a href="https://kernel.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="nclinux 88x31 button" src="static/badges/collection/nclinux.gif" loading="lazy" /><span>nclinux</span></a></li><li><a href="https://neocities.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="neocities 88x31 button" src="static/badges/collection/neocities.gif" loading="lazy" /><span>neocities</span></a></li><li><a href="https://neovim.io" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="neovim 88x31 button" src="static/badges/collection/neovim.gif" loading="lazy" /><span>neovim</span></a></li><li><a href="https://notepad-plus-plus.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="notepadpp 88x31 button" src="static/badges/collection/notepadpp.gif" loading="lazy" /><span>notepadpp</span></a></li><li><a href="#" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="say-no-to-web3 88x31 button" src="static/badges/collection/say-no-to-web3.gif" loading="lazy" /><span>say-no-to-web3</span></a></li><li><a href="https://validator.w3.org/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="valid-html5 88x31 button" src="static/badges/collection/valid-html5.gif" loading="lazy" /><span>valid-html5</span></a></li><li><a href="https://www.vim.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="vim 88x31 button" src="static/badges/collection/vim.gif" loading="lazy" /><span>vim</span></a></li><li><a href="#" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="web3no 88x31 button" src="static/badges/collection/web3no.gif" loading="lazy" /><span>web3no</span></a></li></ul>
+  </div>
+  <div id="here"></div>
+  <div class="badges-marquee-wrapper overshoot-row">
+    <div class="badges-marquee"><ul style="--duration: 44s"><li><a href="#"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Vishy badge" src="static/badges/vishy.png" loading="lazy" /></a></li><li><a href="https://archlinux.org"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Arch Linux badge" src="static/badges/arch.png" loading="lazy" /></a></li><li><a href="https://kernel.org"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Linux badge" src="static/badges/linux.png" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img width="88" height="31" class="pixels has-alpha no-hover" alt="JavaScript badge" src="static/badges/js.png" loading="lazy" /></a></li><li><a href="https://getfirefox.com"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Firefox badge" src="static/badges/firefox.png" loading="lazy" /></a></li><li><a href="https://ublockorigin.com"><img width="88" height="31" class="pixels has-alpha no-hover" alt="uBlock Origin badge" src="static/badges/ublock.png" loading="lazy" /></a></li><li><a href="https://minecraft.net"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Minecraft badge" src="static/badges/minecraft.png" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Dark Mode badge" src="static/badges/darkmode.png" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Mobile Friendly badge" src="static/badges/mobile.png" loading="lazy" /></a></li><li><a href="https://www.ifixit.com/Right-to-Repair"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Right to Repair badge" src="static/badges/repair.png" loading="lazy" /></a></li><li><a href="https://www.vim.org"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Vim badge" src="static/badges/vim.png" loading="lazy" /></a></li><li><a href="https://discord.com/users/1269984634771607616"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Discord badge" src="static/badges/discord.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu"><img width="88" height="31" class="pixels has-alpha no-hover" alt="My Website badge" src="static/badges/globe.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu/#online"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Live badge" src="static/badges/clock.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu/nanolog/"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Nanolog badge" src="static/badges/nanolog.png" loading="lazy" /></a></li><li><a href="#"><img width="88" height="31" class="pixels has-alpha no-hover" alt="No JS Required badge" src="static/badges/nojs.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu/#online"><img width="88" height="31" class="pixels has-alpha no-hover" alt="No Trackers badge" src="static/badges/notrack.png" loading="lazy" /></a></li><li><a href="https://github.com/HackClubNagpur/"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Hack Club Nagpur badge" src="static/badges/hackclub.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu/"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Streaming Soon badge" src="static/badges/stream.png" loading="lazy" /></a></li><li><a href="#"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Nagpur, India badge" src="static/badges/nagpur.png" loading="lazy" /></a></li><li><a href="https://88x31.nl"><img width="88" height="31" class="pixels has-alpha no-hover" alt="88x31 badge" src="static/badges/88x31.png" loading="lazy" /></a></li><li><a href="https://github.com/yupskew"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Source? badge" src="static/badges/source.png" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="anybrow 88x31 button" src="static/badges/collection/anybrow.gif" loading="lazy" /></a></li><li><a href="https://archlinux.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="archlinux 88x31 button" src="static/badges/collection/archlinux.gif" loading="lazy" /></a></li><li><a href="https://github.com/yupskew" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="code 88x31 button" src="static/badges/collection/code.gif" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="css 88x31 button" src="static/badges/collection/css.gif" loading="lazy" /></a></li><li><a href="https://debian.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="debian-powered 88x31 button" src="static/badges/collection/debian-powered.gif" loading="lazy" /></a></li><li><a href="https://debian.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="debian 88x31 button" src="static/badges/collection/debian.gif" loading="lazy" /></a></li><li><a href="https://discord.com/users/1269984634771607616" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="discord 88x31 button" src="static/badges/collection/discord.gif" loading="lazy" /></a></li><li><a href="https://discord.com/users/1269984634771607616" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="discord3 88x31 button" src="static/badges/collection/discord3.gif" loading="lazy" /></a></li><li><a href="https://discord.com/users/1269984634771607616" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="discord_now 88x31 button" src="static/badges/collection/discord_now.gif" loading="lazy" /></a></li><li><a href="https://gnu.org/software/emacs/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="emacs 88x31 button" src="static/badges/collection/emacs.gif" loading="lazy" /></a></li><li><a href="https://gnu.org/software/emacs/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="emacsnow 88x31 button" src="static/badges/collection/emacsnow.gif" loading="lazy" /></a></li><li><a href="https://duckduckgo.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="fckgoogle 88x31 button" src="static/badges/collection/fckgoogle.gif" loading="lazy" /></a></li><li><a href="https://fedoraproject.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="fedora 88x31 button" src="static/badges/collection/fedora.gif" loading="lazy" /></a></li><li><a href="https://ffmpeg.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="ffmpeg 88x31 button" src="static/badges/collection/ffmpeg.gif" loading="lazy" /></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="firefox 88x31 button" src="static/badges/collection/firefox.gif" loading="lazy" /></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="firefox2 88x31 button" src="static/badges/collection/firefox2.gif" loading="lazy" /></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="firefoxnow 88x31 button" src="static/badges/collection/firefoxnow.gif" loading="lazy" /></a></li><li><a href="https://gnu.org/philosophy/free-sw.html" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="free 88x31 button" src="static/badges/collection/free.gif" loading="lazy" /></a></li><li><a href="https://en.wikipedia.org/wiki/GeoCities" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="geocities 88x31 button" src="static/badges/collection/geocities.gif" loading="lazy" /></a></li><li><a href="https://gimp.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="gimp2 88x31 button" src="static/badges/collection/gimp2.gif" loading="lazy" /></a></li><li><a href="https://github.com/yupskew" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="github 88x31 button" src="static/badges/collection/github.gif" loading="lazy" /></a></li><li><a href="https://gnu.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="gnu-linux 88x31 button" src="static/badges/collection/gnu-linux.gif" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="html 88x31 button" src="static/badges/collection/html.gif" loading="lazy" /></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="ie_sucks 88x31 button" src="static/badges/collection/ie_sucks.gif" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="javascript 88x31 button" src="static/badges/collection/javascript.gif" loading="lazy" /></a></li><li><a href="https://kernel.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="linux-p 88x31 button" src="static/badges/collection/linux-p.gif" loading="lazy" /></a></li><li><a href="https://kernel.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="linux 88x31 button" src="static/badges/collection/linux.gif" loading="lazy" /></a></li><li><a href="https://minecraft.net" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="minecraft 88x31 button" src="static/badges/collection/minecraft.gif" loading="lazy" /></a></li><li><a href="https://kernel.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="nclinux 88x31 button" src="static/badges/collection/nclinux.gif" loading="lazy" /></a></li><li><a href="https://neocities.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="neocities 88x31 button" src="static/badges/collection/neocities.gif" loading="lazy" /></a></li><li><a href="https://neovim.io" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="neovim 88x31 button" src="static/badges/collection/neovim.gif" loading="lazy" /></a></li><li><a href="https://notepad-plus-plus.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="notepadpp 88x31 button" src="static/badges/collection/notepadpp.gif" loading="lazy" /></a></li><li><a href="#" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="say-no-to-web3 88x31 button" src="static/badges/collection/say-no-to-web3.gif" loading="lazy" /></a></li><li><a href="https://validator.w3.org/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="valid-html5 88x31 button" src="static/badges/collection/valid-html5.gif" loading="lazy" /></a></li><li><a href="https://www.vim.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="vim 88x31 button" src="static/badges/collection/vim.gif" loading="lazy" /></a></li><li><a href="#" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="web3no 88x31 button" src="static/badges/collection/web3no.gif" loading="lazy" /></a></li></ul><ul style="--duration: 44s"><li><a href="#"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Vishy badge" src="static/badges/vishy.png" loading="lazy" /></a></li><li><a href="https://archlinux.org"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Arch Linux badge" src="static/badges/arch.png" loading="lazy" /></a></li><li><a href="https://kernel.org"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Linux badge" src="static/badges/linux.png" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img width="88" height="31" class="pixels has-alpha no-hover" alt="JavaScript badge" src="static/badges/js.png" loading="lazy" /></a></li><li><a href="https://getfirefox.com"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Firefox badge" src="static/badges/firefox.png" loading="lazy" /></a></li><li><a href="https://ublockorigin.com"><img width="88" height="31" class="pixels has-alpha no-hover" alt="uBlock Origin badge" src="static/badges/ublock.png" loading="lazy" /></a></li><li><a href="https://minecraft.net"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Minecraft badge" src="static/badges/minecraft.png" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Dark Mode badge" src="static/badges/darkmode.png" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Mobile Friendly badge" src="static/badges/mobile.png" loading="lazy" /></a></li><li><a href="https://www.ifixit.com/Right-to-Repair"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Right to Repair badge" src="static/badges/repair.png" loading="lazy" /></a></li><li><a href="https://www.vim.org"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Vim badge" src="static/badges/vim.png" loading="lazy" /></a></li><li><a href="https://discord.com/users/1269984634771607616"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Discord badge" src="static/badges/discord.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu"><img width="88" height="31" class="pixels has-alpha no-hover" alt="My Website badge" src="static/badges/globe.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu/#online"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Live badge" src="static/badges/clock.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu/nanolog/"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Nanolog badge" src="static/badges/nanolog.png" loading="lazy" /></a></li><li><a href="#"><img width="88" height="31" class="pixels has-alpha no-hover" alt="No JS Required badge" src="static/badges/nojs.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu/#online"><img width="88" height="31" class="pixels has-alpha no-hover" alt="No Trackers badge" src="static/badges/notrack.png" loading="lazy" /></a></li><li><a href="https://github.com/HackClubNagpur/"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Hack Club Nagpur badge" src="static/badges/hackclub.png" loading="lazy" /></a></li><li><a href="https://vishy.dino.icu/"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Streaming Soon badge" src="static/badges/stream.png" loading="lazy" /></a></li><li><a href="#"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Nagpur, India badge" src="static/badges/nagpur.png" loading="lazy" /></a></li><li><a href="https://88x31.nl"><img width="88" height="31" class="pixels has-alpha no-hover" alt="88x31 badge" src="static/badges/88x31.png" loading="lazy" /></a></li><li><a href="https://github.com/yupskew"><img width="88" height="31" class="pixels has-alpha no-hover" alt="Source? badge" src="static/badges/source.png" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="anybrow 88x31 button" src="static/badges/collection/anybrow.gif" loading="lazy" /></a></li><li><a href="https://archlinux.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="archlinux 88x31 button" src="static/badges/collection/archlinux.gif" loading="lazy" /></a></li><li><a href="https://github.com/yupskew" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="code 88x31 button" src="static/badges/collection/code.gif" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="css 88x31 button" src="static/badges/collection/css.gif" loading="lazy" /></a></li><li><a href="https://debian.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="debian-powered 88x31 button" src="static/badges/collection/debian-powered.gif" loading="lazy" /></a></li><li><a href="https://debian.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="debian 88x31 button" src="static/badges/collection/debian.gif" loading="lazy" /></a></li><li><a href="https://discord.com/users/1269984634771607616" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="discord 88x31 button" src="static/badges/collection/discord.gif" loading="lazy" /></a></li><li><a href="https://discord.com/users/1269984634771607616" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="discord3 88x31 button" src="static/badges/collection/discord3.gif" loading="lazy" /></a></li><li><a href="https://discord.com/users/1269984634771607616" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="discord_now 88x31 button" src="static/badges/collection/discord_now.gif" loading="lazy" /></a></li><li><a href="https://gnu.org/software/emacs/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="emacs 88x31 button" src="static/badges/collection/emacs.gif" loading="lazy" /></a></li><li><a href="https://gnu.org/software/emacs/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="emacsnow 88x31 button" src="static/badges/collection/emacsnow.gif" loading="lazy" /></a></li><li><a href="https://duckduckgo.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="fckgoogle 88x31 button" src="static/badges/collection/fckgoogle.gif" loading="lazy" /></a></li><li><a href="https://fedoraproject.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="fedora 88x31 button" src="static/badges/collection/fedora.gif" loading="lazy" /></a></li><li><a href="https://ffmpeg.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="ffmpeg 88x31 button" src="static/badges/collection/ffmpeg.gif" loading="lazy" /></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="firefox 88x31 button" src="static/badges/collection/firefox.gif" loading="lazy" /></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="firefox2 88x31 button" src="static/badges/collection/firefox2.gif" loading="lazy" /></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="firefoxnow 88x31 button" src="static/badges/collection/firefoxnow.gif" loading="lazy" /></a></li><li><a href="https://gnu.org/philosophy/free-sw.html" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="free 88x31 button" src="static/badges/collection/free.gif" loading="lazy" /></a></li><li><a href="https://en.wikipedia.org/wiki/GeoCities" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="geocities 88x31 button" src="static/badges/collection/geocities.gif" loading="lazy" /></a></li><li><a href="https://gimp.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="gimp2 88x31 button" src="static/badges/collection/gimp2.gif" loading="lazy" /></a></li><li><a href="https://github.com/yupskew" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="github 88x31 button" src="static/badges/collection/github.gif" loading="lazy" /></a></li><li><a href="https://gnu.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="gnu-linux 88x31 button" src="static/badges/collection/gnu-linux.gif" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="html 88x31 button" src="static/badges/collection/html.gif" loading="lazy" /></a></li><li><a href="https://getfirefox.com" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="ie_sucks 88x31 button" src="static/badges/collection/ie_sucks.gif" loading="lazy" /></a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="javascript 88x31 button" src="static/badges/collection/javascript.gif" loading="lazy" /></a></li><li><a href="https://kernel.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="linux-p 88x31 button" src="static/badges/collection/linux-p.gif" loading="lazy" /></a></li><li><a href="https://kernel.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="linux 88x31 button" src="static/badges/collection/linux.gif" loading="lazy" /></a></li><li><a href="https://minecraft.net" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="minecraft 88x31 button" src="static/badges/collection/minecraft.gif" loading="lazy" /></a></li><li><a href="https://kernel.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="nclinux 88x31 button" src="static/badges/collection/nclinux.gif" loading="lazy" /></a></li><li><a href="https://neocities.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="neocities 88x31 button" src="static/badges/collection/neocities.gif" loading="lazy" /></a></li><li><a href="https://neovim.io" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="neovim 88x31 button" src="static/badges/collection/neovim.gif" loading="lazy" /></a></li><li><a href="https://notepad-plus-plus.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="notepadpp 88x31 button" src="static/badges/collection/notepadpp.gif" loading="lazy" /></a></li><li><a href="#" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="say-no-to-web3 88x31 button" src="static/badges/collection/say-no-to-web3.gif" loading="lazy" /></a></li><li><a href="https://validator.w3.org/" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="valid-html5 88x31 button" src="static/badges/collection/valid-html5.gif" loading="lazy" /></a></li><li><a href="https://www.vim.org" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="vim 88x31 button" src="static/badges/collection/vim.gif" loading="lazy" /></a></li><li><a href="#" rel="external"><img width="88" height="31" class="pixels has-alpha no-hover" alt="web3no 88x31 button" src="static/badges/collection/web3no.gif" loading="lazy" /></a></li></ul></div>
+  </div>
+</aside>
+<footer id="site-footer">
+  <ul class="footer-icons">
+    <li><a href="https://github.com/yupskew" rel="external" title="GitHub"><img alt="GitHub" src="static/icons/github.gif" width="32" height="32" loading="lazy" /></a></li>
+    <li><a href="https://bsky.app/profile/yupskew.dino.icu" rel="external" title="Bluesky"><img alt="Bluesky" src="static/icons/bluesky.gif" width="32" height="32" loading="lazy" /></a></li>
+    <li><a href="https://discord.com/users/1269984634771607616" rel="external" title="Discord"><img alt="Discord" src="static/icons/discord.gif" width="32" height="32" loading="lazy" /></a></li>
+    <li><a href="https://matrix.to/#/@yupskew:nagpur.chat" rel="external" title="Matrix"><img alt="Matrix" src="static/icons/matrix.gif" width="32" height="32" loading="lazy" /></a></li>
+    <li><a href="mailto:04vishal.com@gmail.com" title="Email"><img alt="Email" src="static/icons/email.gif" width="32" height="32" loading="lazy" /></a></li>
+  </ul>
+  <p class="footer-line">© 2026 Vishy · Powered by Zola and Ametrine</p>
+  <p class="timestamp"><span id="footer-clock"></span></p>
+  <ul class="footer-icons">
+    <li><a href="https://github.com/yupskew" rel="external">GitHub</a></li>
+    <li><a href="https://x.com/yepskew" rel="external">X</a></li>
+    <li><a href="rss.xml">RSS</a></li>
+  </ul>
+</footer>
+</main>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <filter id="squiggly-1">
+      <feTurbulence baseFrequency="0.1" numOctaves="3" result="n1" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" in2="n1" scale="3" result="d1"/>
+      <feTurbulence baseFrequency="0.02" numOctaves="2" result="n2" seed="1"/>
+      <feDisplacementMap in="d1" in2="n2" scale="6"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="search-modal">
+  <div id="search-modal-content">
+    <label for="search-input" class="visually-hidden">Search</label>
+    <div>
+      <input id="search-input" placeholder="Search…" autocomplete="off" type="search">
+      <div title="Shortcut: /"><i class="icon keyboard" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M224%2C44H32A20%2C20%2C0%2C0%2C0%2C12%2C64V192a20%2C20%2C0%2C0%2C0%2C20%2C20H224a20%2C20%2C0%2C0%2C0%2C20-20V64A20%2C20%2C0%2C0%2C0%2C224%2C44Zm-4%2C144H36V68H220ZM52%2C128a12%2C12%2C0%2C0%2C1%2C12-12H192a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C128Zm0-36A12%2C12%2C0%2C0%2C1%2C64%2C80H192a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C92Zm0%2C72a12%2C12%2C0%2C0%2C1%2C12-12h8a12%2C12%2C0%2C0%2C1%2C0%2C24H64A12%2C12%2C0%2C0%2C1%2C52%2C164Zm108%2C0a12%2C12%2C0%2C0%2C1-12%2C12H108a12%2C12%2C0%2C0%2C1%2C0-24h40A12%2C12%2C0%2C0%2C1%2C160%2C164Zm44%2C0a12%2C12%2C0%2C0%2C1-12%2C12h-8a12%2C12%2C0%2C0%2C1%2C0-24h8A12%2C12%2C0%2C0%2C1%2C204%2C164Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></div>
+    </div>
+    <div id="search-results" class="overshoot"></div>
+    <span id="more-matches-text" hidden>…</span>
+  </div>
+</div>
+</body>
+</html>

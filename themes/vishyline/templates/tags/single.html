@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 id="{{ term.slug }}">#{{ term.name }}</h1>
+<p>{{ term.pages | length }} item{% if term.pages | length != 1 %}s{% endif %} tagged {{ term.name }}.</p>
+<section class="masonry"><div class="column">
+  {% for entry in term.pages %}
+  <div class="item"><div class="article-details">
+    <h2><a class="no-hover" href="{{ entry.permalink }}">{{ entry.title }}</a></h2>
+    {% if entry.date %}<p class="article-details"><time datetime="{{ entry.date }}">{{ entry.date | date(format='%Y-%m-%d') }}</time></p>{% endif %}
+    {% if entry.description %}<p>{{ entry.description }}</p>{% endif %}
+  </div></div>
+  {% endfor %}
+</div></section>
+{% endblock content %}
+

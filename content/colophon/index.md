@@ -1,28 +1,27 @@
 +++
 title = "Colophon"
-description = "How this little corner of the web is made."
+description = "A few notes about how I built the site."
 updated = 2026-10-14
 template = "info-page.html"
 +++
 
-This site is my personal playground. I wanted it to feel handmade, fast, and a little
-strange—the kind of place where every small detail can have some personality.
+This site has been rebuilt more times than I can remember. This is the current version.
 
 ## Under the hood
 
 - Built with [Zola](https://www.getzola.org/) and written in `Markdown`.
 - The pages are plain static `HTML`, `CSS`, and a little `JavaScript`.
-- Hosted without a heavy frontend framework or a pile of client-side dependencies.
+- No frontend framework. Zola builds everything before it gets uploaded.
 - Source and changes are managed with `Git` and [GitHub](https://github.com/yupskew).
 
 ## Design
 
-The design mixes clean typography with retro interfaces, pixel-web details, playful
-cards, and small interactions. It is meant to feel personal instead of looking like a
-generic portfolio template.
+I like old personal sites, pixel icons, weird buttons, and interfaces with too many
+little details. Most of the design came from trying things, staring at them for a while,
+and changing them again.
 
-The main typefaces are **Golos Text** and **Commit Mono**. They are self-hosted, along
-with the site's images, icons, game covers, and 88×31 buttons.
+The fonts are **Golos Text** and **Commit Mono**. Fonts, icons, game covers, and the
+88×31 buttons are served from the site itself.
 
 ## Built to stay small
 
@@ -32,4 +31,4 @@ with the site's images, icons, game covers, and 88×31 buttons.
 - No analytics or advertising trackers
 - A live Discord presence and now-playing card when the services are available
 
-The site will keep changing as I learn new things. That is the point.
+It probably will not look exactly like this forever.

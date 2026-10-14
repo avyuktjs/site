@@ -28,3 +28,4 @@ See [BLOGGING.md](BLOGGING.md). Posts are page bundles under `content/blog/<slug
 - Last.fm uses the public read-only account configuration in `static/js/components.js`.
 - Discord presence uses Lanyard. The Discord account must join <https://discord.gg/lanyard>; until then the site truthfully displays Offline.
 - Nanolog is intentionally disabled and has no form or backend integration.
+# site

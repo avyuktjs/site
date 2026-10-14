@@ -9,6 +9,9 @@ template = "info-page.html"
 
 - [IndieWeb](https://indieweb.org/) — own your identity and your writing instead of borrowing both.
 - [nownownow](https://nownownow.com/) — the idea behind `/now` pages.
+- [512KB Club](https://512kb.club/) — a showcase of fast, lightweight websites that respect your browser.
+- [Wiby](https://wiby.org/) — a search engine for finding the smaller, stranger side of the web.
+- [Neocities](https://neocities.org/browse) — a huge neighborhood of handmade personal websites to wander through.
 
 ## Building
 

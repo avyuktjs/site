@@ -10,26 +10,32 @@ stack I reach for when I want to turn an idea into something real.
 
 ## Languages
 
-`JavaScript` · `TypeScript` · `HTML` · `CSS` · `SQL`
+`JavaScript` · `TypeScript` · `Python` · `Bash` · `SQL`
+
+## Web & data
+
+`HTML` · `CSS` · `Markdown` · `JSON` · `TOML` · `YAML`
 
 ## Frameworks & runtime
 
 - **Frontend:** `React` and `Next.js`
-- **Backend:** `Node.js` and `Express`
+- **Backend:** `Node.js`, `Express`, and REST APIs
 - **Real-time:** `WebSockets` and `Socket.IO`
 - **Data:** SQL databases and ORMs
+- **Version control:** `Git` and `GitHub`
 
-## Daily tools
+## Desktop
 
-- **Operating system:** Arch Linux, because apparently I enjoy knowing exactly what broke.
-- **Theme:** Monokai Pro whenever an app lets me use it.
-- **Browser:** Firefox.
-- **Version control:** Git and GitHub.
+- **Operating system:** `Arch Linux`, because apparently I enjoy knowing exactly what broke.
+- **Compositor:** `Hyprland`—fast, minimal, and mine to arrange exactly how I want.
+- **Browser:** `Helium`
+- **Theme:** `Monokai Pro` whenever an app lets me use it.
 
 ## Website
 
 - **Generator:** [Zola](https://www.getzola.org/)
-- **Writing:** Markdown
+- **Writing:** `Markdown`
 - **Hosting target:** a completely static site—fast pages, RSS, and very little machinery.
 
-I’ll add the exact database, ORM, editor, and hardware details when my setup settles down.
+The setup keeps changing, which is half the fun. I’ll add exact database, ORM, editor,
+and hardware details when they settle down.

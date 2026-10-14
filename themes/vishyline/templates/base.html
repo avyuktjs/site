@@ -16,10 +16,10 @@
   {% set_global seo_title = section.title ~ " · " ~ config.title %}
   {% if section.description %}{% set_global seo_description = section.description %}{% endif %}
 {% elif term is defined %}
-  {% set_global seo_title = term.name ~ " · " ~ taxonomy.name | title ~ " · " ~ config.title %}
+  {% set_global seo_title = term.name ~ " · " ~ (taxonomy.name | title) ~ " · " ~ config.title %}
   {% set_global seo_description = "Posts filed under " ~ term.name ~ "." %}
 {% elif taxonomy is defined %}
-  {% set_global seo_title = taxonomy.name | title ~ " · " ~ config.title %}
+  {% set_global seo_title = (taxonomy.name | title) ~ " · " ~ config.title %}
 {% endif %}
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />

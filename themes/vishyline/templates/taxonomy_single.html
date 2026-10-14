@@ -2,7 +2,7 @@
 
 {% block content %}
 <h1 id="{{ term.slug }}">#{{ term.name }}</h1>
-<p>{{ term.pages | length }} item{% if term.pages | length != 1 %}s{% endif %} tagged {{ term.name }}.</p>
+<p>{{ term.pages | length }} item{% if term.pages | length == 1 %}{% else %}s{% endif %} tagged {{ term.name }}.</p>
 <section class="masonry"><div class="column">
   {% for entry in term.pages %}
   <div class="item"><div class="article-details">

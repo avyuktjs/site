@@ -7,7 +7,7 @@
   {% for term in terms %}
   <div class="item"><div class="article-details">
     <h2><a class="no-hover" href="{{ term.permalink }}">#{{ term.name }}</a></h2>
-    <p>{{ term.page_count }} item{% if term.page_count != 1 %}s{% endif %}</p>
+    <p>{{ term.pages | length }} item{% if (term.pages | length) != 1 %}s{% endif %}</p>
   </div></div>
   {% endfor %}
 </div></section>

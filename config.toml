@@ -1,0 +1,49 @@
+base_url = "https://vishy.dino.icu"
+title = "Vishy"
+description = "Vishal Jadhav aka Vishy — teenage developer from Nagpur, India. JavaScript, Arch Linux, Hack Club Nagpur, and weird web projects."
+default_language = "en"
+theme = "vishyline"
+compile_sass = false
+build_search_index = true
+generate_feeds = true
+feed_filenames = ["rss.xml", "atom.xml"]
+generate_sitemap = true
+generate_robots_txt = true
+taxonomies = [
+  { name = "tags", feed = true },
+  { name = "categories", feed = true },
+]
+
+[markdown]
+external_links_target_blank = true
+external_links_no_follow = false
+external_links_no_referrer = true
+smart_punctuation = true
+
+[search]
+index_format = "elasticlunr_json"
+include_title = true
+include_description = true
+include_date = true
+include_path = true
+include_content = true
+
+[link_checker]
+# Unsplash rate-limits automated HEAD requests; the credited links remain visible.
+skip_prefixes = ["https://unsplash.com/"]
+
+[extra]
+alias = "Vishy"
+real_name = "Vishal Jadhav"
+author = "Vishal Jadhav"
+dob = "2011-07-07T00:00:00+05:30"
+location = "Nagpur, India"
+twitter_handle = "@yepskew"
+seo_image = "/images/og.png"
+accent_h = 265
+accent_s = "85%"
+accent_l = "55%"
+github = "https://github.com/yupskew"
+x = "https://x.com/yepskew"
+discord = "https://discord.com/users/1269984634771607616"
+email = "04vishal.com@gmail.com"

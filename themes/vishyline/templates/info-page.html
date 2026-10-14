@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="info-page">
+  <h1 id="{{ page.slug }}">{{ page.title }}</h1>
+  {% if page.description %}<p class="info-page-intro">{{ page.description }}</p>{% endif %}
+  {% if page.updated %}<p class="article-details">Last updated <time datetime="{{ page.updated }}">{{ page.updated | date(format='%Y-%m-%d') }}</time></p>{% endif %}
+  {{ page.content | safe }}
+  <nav class="article-nav"><a class="article-nav-item prev" href="/">
+    <span class="nav-arrow">Back</span>
+    <strong class="article-title">Home</strong>
+  </a></nav>
+</article>
+{% endblock content %}

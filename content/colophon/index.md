@@ -17,10 +17,9 @@ strange—the kind of place where every small detail can have some personality.
 
 ## Design
 
-The visual foundation comes from the open-source
-[Ametrine](https://codeberg.org/daudix/ametrine) theme by Daudix, released under the MIT
-license. I adapted it heavily for this site with my own layout, content, components,
-colors, interactions, and tiny pixel-web details.
+The design mixes clean typography with retro interfaces, pixel-web details, playful
+cards, and small interactions. It is meant to feel personal instead of looking like a
+generic portfolio template.
 
 The main typefaces are **Golos Text** and **Commit Mono**. They are self-hosted, along
 with the site's images, icons, game covers, and 88×31 buttons.

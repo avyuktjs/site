@@ -1,23 +1,23 @@
 +++
 title = "Now"
-description = "What I’m spending my time on lately."
+description = "What I’m doing these days."
 updated = 2026-10-14
 template = "info-page.html"
 +++
 
 ## Building
 
-- Small web projects and this website.
-- Hack Club Nagpur and its community.
+- Fixing this website whenever I notice one more tiny thing that bothers me.
+- Trying to get Hack Club Nagpur properly going.
 
 ## Learning now
 
-- More full-stack web development.
-- How to finish ideas and turn them into useful projects.
+- TypeScript, backend stuff, and real-time apps.
+- Finishing one idea before starting five more. Still working on this one.
 
 ## Coming up
 
-I’m getting ready to start streaming: mostly games, conversations with chat, and a place
-to chill together.
+I still want to start streaming. It’ll mostly be games and talking to chat. No serious
+schedule yet.
 
-That’s the short version. I’ll update this page when my focus changes.
+I’ll change this page when any of that changes.

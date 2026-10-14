@@ -1,12 +1,11 @@
 +++
 title = "Uses"
-description = "The languages, frameworks, and tools I use to make things."
+description = "What I code with and what runs on my computer."
 updated = 2026-10-14
 template = "info-page.html"
 +++
 
-Most of what I make lives somewhere between the browser and the server. This is the
-stack I reach for when I want to turn an idea into something real.
+My setup changes a lot. This is what I’m using right now.
 
 ## Languages
 
@@ -27,7 +26,7 @@ stack I reach for when I want to turn an idea into something real.
 ## Desktop
 
 - **Operating system:** `Arch Linux`, because apparently I enjoy knowing exactly what broke.
-- **Compositor:** `Hyprland`—fast, minimal, and mine to arrange exactly how I want.
+- **Compositor:** `Hyprland`
 - **Browser:** `Helium`
 - **Theme:** `Monokai Pro` whenever an app lets me use it.
 
@@ -35,7 +34,6 @@ stack I reach for when I want to turn an idea into something real.
 
 - **Generator:** [Zola](https://www.getzola.org/)
 - **Writing:** `Markdown`
-- **Hosting target:** a completely static site—fast pages, RSS, and very little machinery.
+- **Hosting target:** static HTML with RSS and Atom feeds
 
-The setup keeps changing, which is half the fun. I’ll add exact database, ORM, editor,
-and hardware details when they settle down.
+I haven’t listed hardware yet. I’ll add it when there’s anything interesting to say.

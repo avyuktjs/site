@@ -1,24 +1,21 @@
 +++
 title = "Streaming"
-description = "Games, chat, and a comfortable place to hang out."
+description = "I want to stream games and hang out with chat."
 updated = 2026-10-14
 template = "info-page.html"
 +++
 
 ## Soon™
 
-I love the idea of streaming because it feels like hanging out together instead of just
-watching someone through a screen. Nothing too serious—just games, random conversations,
-and chilling with chat.
+I’ve wanted to stream for a while. Mostly games, random conversations, and whatever chat
+turns the stream into that day.
 
 When I begin, expect a mix of:
 
-- Whatever game I feel like playing that day.
-- Talking with chat and getting distracted together.
-- Funny, quiet, chaotic, and completely unplanned moments.
-- A relaxed stream where nobody has to pretend to be productive.
+- Whatever I’m playing at the time
+- Talking to chat (and probably getting distracted by it)
+- No productivity theme and no pretending I know what I’m doing
 
-I do not have a public schedule or channel link yet. When that changes, this page will
-be the permanent place for the schedule, live status, recordings, and platform links.
+I don’t have a channel or schedule to post yet. When I do, I’ll put everything here.
 
-Until then, the status is simple: **getting ready to go live**.
+Current status: **not live yet**.

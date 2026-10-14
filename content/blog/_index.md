@@ -1,6 +1,6 @@
 +++
 title = "Blog"
-description = "Occasional writing about code, Linux, projects, and whatever broke this week."
+description = "Stuff I write when a project, game, or Linux problem stays in my head too long."
 sort_by = "date"
 paginate_by = 10
 page_template = "page.html"

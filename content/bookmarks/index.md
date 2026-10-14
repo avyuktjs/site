@@ -7,7 +7,6 @@ template = "info-page.html"
 
 ## Personal web
 
-- [Daudix](https://daudix.one/) — the kind of thoughtful, playful personal site that rewards exploring.
 - [IndieWeb](https://indieweb.org/) — own your identity and your writing instead of borrowing both.
 - [nownownow](https://nownownow.com/) — the idea behind `/now` pages.
 

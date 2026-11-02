@@ -23,6 +23,5 @@ template = "info-page.html"
 ## Communities
 
 - [Hack Club](https://hackclub.com/) — teenagers making things because making things is fun.
-- [Hack Club Nagpur](https://github.com/HackClubNagpur/) — the local community I’m helping build.
 
 I add things here whenever I catch myself looking for the same link twice.

@@ -1,6 +1,6 @@
 base_url = "https://vishy.dino.icu"
-title = "Vishy"
-description = "Vishal Jadhav aka Vishy — teenage developer from Nagpur, India. JavaScript, Arch Linux, Hack Club Nagpur, and weird web projects."
+title = "Avyukt"
+description = "Avyukt Sehgal — teenage developer from Nagpur, India. JavaScript, Arch Linux, and weird web projects."
 default_language = "en"
 theme = "vishyline"
 compile_sass = false
@@ -33,9 +33,9 @@ include_content = true
 skip_prefixes = ["https://unsplash.com/"]
 
 [extra]
-alias = "Vishy"
-real_name = "Vishal Jadhav"
-author = "Vishal Jadhav"
+alias = "Avyukt"
+real_name = "Avyukt Sehgal"
+author = "Avyukt Sehgal"
 dob = "2011-07-07T00:00:00+05:30"
 location = "Nagpur, India"
 twitter_handle = "@yepskew"
@@ -43,7 +43,8 @@ seo_image = "/images/og.png"
 accent_h = 265
 accent_s = "85%"
 accent_l = "55%"
-github = "https://github.com/yupskew"
+github = "https://github.com/avyuktjs"
+codeberg = "https://codeberg.org/avyuktjs"
 x = "https://x.com/yepskew"
 discord = "https://discord.com/users/1269984634771607616"
 email = "04vishal.com@gmail.com"

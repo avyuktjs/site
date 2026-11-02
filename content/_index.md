@@ -1,5 +1,5 @@
 +++
-title = "Vishy"
+title = "Avyukt"
 template = "index.html"
-description = "Vishal Jadhav aka Vishy — teenage developer from Nagpur, India."
+description = "Avyukt Sehgal — teenage developer from Nagpur, India."
 +++

@@ -1,6 +1,6 @@
 // theme-toggle: auto / light / dark / frutiger (Axenide-style, rebuilt)
 (function(){
-  const KEY='vishy-theme'; const root=document.documentElement;
+  const KEY='avyukt-theme'; const root=document.documentElement;
   const saved=localStorage.getItem(KEY)||'auto';
   function apply(v){
     const sys=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';

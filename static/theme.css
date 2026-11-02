@@ -5797,7 +5797,7 @@ body > div:last-child > div:last-child[style]:not([class]):not([id]) > pre[style
   }
 }
 
-#vishy-jadhav {
+#avyukt-jadhav {
   --shift: 0.1875rem;
   filter: url("#squiggly-1");
   animation: squiggly 0.3s step-end infinite;
@@ -5812,26 +5812,26 @@ body > div:last-child > div:last-child[style]:not([class]):not([id]) > pre[style
   user-select: none;
   text-decoration: none;
 }
-#vishy-jadhav:hover, #vishy-jadhav:active {
+#avyukt-jadhav:hover, #avyukt-jadhav:active {
   color: #9bdbf5;
 }
-#vishy-jadhav:hover {
+#avyukt-jadhav:hover {
   transform: translate(calc(var(--shift) * 3), calc(var(--shift) * -1 * 3));
   text-shadow: calc(var(--shift) * -1) var(--shift) #1b98d1, calc(var(--shift) * -1 * 2) calc(var(--shift) * 2) #fde85f, calc(var(--shift) * -1 * 3) calc(var(--shift) * 3) #ec4141;
 }
-#vishy-jadhav:active {
+#avyukt-jadhav:active {
   --shift: -0.1875rem;
   transform: translate(calc(var(--shift) * 3), calc(var(--shift) * -1 * 3));
 }
 @media only screen and (max-width: 960px) {
-  #vishy-jadhav {
+  #avyukt-jadhav {
     margin-inline: auto;
     margin-block-end: 2rem;
     text-align: center;
   }
 }
 @media only screen and (max-width: 480px) {
-  #vishy-jadhav {
+  #avyukt-jadhav {
     font-size: 3.375rem;
   }
 }

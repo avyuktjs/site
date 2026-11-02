@@ -1,11 +1,11 @@
-/* custom.css — Vishy tweaks over the Ametrine theme */
+/* custom.css — Avyukt tweaks over the Ametrine theme */
 
 /* Hide the native disclosure marker (renders as tofu in the theme font) */
 #sidebar-nav details summary::marker { content: ""; }
 #sidebar-nav details summary::-webkit-details-marker { display: none; }
 /* Section chevrons: pure theme styling (light caret that flips on toggle) */
 
-/* ---------- Components the theme doesn't ship (Vishy additions) ---------- */
+/* ---------- Components the theme doesn't ship (Avyukt additions) ---------- */
 
 /* GitHub contributions grid */
 .github-grid .total { color: var(--accent-color); font-weight: 700; }
@@ -311,7 +311,7 @@ article img[data-lightbox] { cursor: zoom-in; }
 .article-details h2 a:hover { text-decoration-color: currentColor; }
 
 /* ============================================================
-   Vishy — hero v2 (custom composition, Ametrine/daudix components)
+   Avyukt — hero v2 (custom composition, Ametrine/daudix components)
    ============================================================ */
 .hero-v2 {
   position: relative;
@@ -413,7 +413,7 @@ article img[data-lightbox] { cursor: zoom-in; }
 /* ============================================================
    Hero name — retro-wave pixel treatment (axeni-style)
    ============================================================ */
-#vishy-jadhav {
+#avyukt-jadhav {
   position: relative;
   display: inline-block;
   font-family: "Bytesized", ui-monospace, monospace;
@@ -431,10 +431,10 @@ article img[data-lightbox] { cursor: zoom-in; }
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   text-shadow: none;
 }
-#vishy-jadhav:hover { transform: scale(1.06); }
+#avyukt-jadhav:hover { transform: scale(1.06); }
 
 /* black comic outline + long drop shadow (em-based so it scales) */
-#vishy-jadhav::before {
+#avyukt-jadhav::before {
   content: attr(data-text);
   position: absolute;
   inset-block-start: 0.1em;
@@ -449,7 +449,7 @@ article img[data-lightbox] { cursor: zoom-in; }
 }
 
 /* violet gradient fill */
-#vishy-jadhav::after {
+#avyukt-jadhav::after {
   content: attr(data-text);
   position: absolute;
   inset-block-start: 0.1em;
@@ -470,9 +470,9 @@ article img[data-lightbox] { cursor: zoom-in; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #vishy-jadhav { filter: none; }
-  #vishy-jadhav::before { display: none; }
-  #vishy-jadhav { color: var(--accent-color); }
+  #avyukt-jadhav { filter: none; }
+  #avyukt-jadhav::before { display: none; }
+  #avyukt-jadhav { color: var(--accent-color); }
 }
 
 /* Keep the hero kicker on one line */
@@ -1446,7 +1446,7 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
 }
 
 /* ============================================================
-   Vishy polish pass — hero-matched hovers, cool player, flat footer
+   Avyukt polish pass — hero-matched hovers, cool player, flat footer
    (single source of truth: beats all earlier competing blocks)
    ============================================================ */
 

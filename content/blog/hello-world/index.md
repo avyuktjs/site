@@ -78,7 +78,7 @@ show my Discord status or move some badges across the screen.
 
 ## What I’ll put here
 
-Probably project notes, Linux problems I caused myself, games, Hack Club Nagpur, and
+Probably project notes, Linux problems I caused myself, games, and
 whatever else I feel like writing about. I’m not promising a posting schedule because I
 know exactly how that would go.
 

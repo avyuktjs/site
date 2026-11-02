@@ -12,7 +12,7 @@ This site has been rebuilt more times than I can remember. This is the current v
 - Built with [Zola](https://www.getzola.org/) and written in `Markdown`.
 - The pages are plain static `HTML`, `CSS`, and a little `JavaScript`.
 - No frontend framework. Zola builds everything before it gets uploaded.
-- Source and changes are managed with `Git` and [GitHub](https://github.com/yupskew).
+- Source and changes are managed with `Git` and [GitHub](https://github.com/avyuktjs).
 
 ## Design
 

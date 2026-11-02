@@ -12,4 +12,4 @@ My website, blog, status page, game shelf, button collection, and testing ground
 whatever web idea I have next. Zola builds it from Markdown and a growing mess of HTML,
 CSS, and JavaScript.
 
-[View the source on GitHub](https://github.com/yupskew).
+[View the source on GitHub](https://github.com/avyuktjs).

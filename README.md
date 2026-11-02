@@ -1,4 +1,4 @@
-# Vishy
+# Avyukt
 
 The source for [vishy.dino.icu](https://vishy.dino.icu), built with Zola 0.23.6 and the local `Vishyline` theme.
 

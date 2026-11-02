@@ -8,7 +8,6 @@ template = "info-page.html"
 ## Building
 
 - Fixing this website whenever I notice one more tiny thing that bothers me.
-- Trying to get Hack Club Nagpur properly going.
 
 ## Learning now
 

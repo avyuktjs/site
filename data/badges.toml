@@ -2,7 +2,7 @@
 # focused on recognizable browser, software, platform, and community badges.
 
 [[badges]]
-name = "Vishy"
+name = "Avyukt"
 src = "/badges/vishy.png"
 href = "https://vishy.dino.icu/"
 
@@ -45,11 +45,6 @@ href = "https://www.minecraft.net/"
 name = "Vim"
 src = "/badges/vim.png"
 href = "https://www.vim.org/"
-
-[[badges]]
-name = "Hack Club Nagpur"
-src = "/badges/hackclub.png"
-href = "https://github.com/HackClubNagpur/"
 
 [[badges]]
 name = "Arch Linux classic"
@@ -124,7 +119,7 @@ href = "https://www.gimp.org/"
 [[badges]]
 name = "GitHub"
 src = "/badges/collection/github.gif"
-href = "https://github.com/yupskew"
+href = "https://github.com/avyuktjs"
 
 [[badges]]
 name = "GNU/Linux"

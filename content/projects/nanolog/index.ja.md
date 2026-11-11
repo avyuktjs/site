@@ -6,6 +6,12 @@ date = 2026-08-20
 [taxonomies]
 tags = ["ウェブ", "wip"]
 categories = ["プロジェクト"]
+    
+[extra]
+status = "wip"
+icon = "/icons/tumblr.gif"
+source = "https://github.com/avyuktjs/site"
 +++
+
 
 Nanologはいまお休み中です。その部分は自分で作りたいので、ちゃんと作り終えるまではページも無効のままにしておきます。

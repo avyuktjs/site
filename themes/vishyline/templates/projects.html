@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 id="{{ section.title | slugify }}">{{ section.title }}</h1>
+{% if section.description %}<p>{{ section.description }}</p>{% endif %}
+
+<section class="projects-section" aria-label="{{ trans(key="nav_projects", lang=current_lang) }}">
+  <div class="media-grid">
+    {% for page in section.pages %}
+    <a class="grid-item" href="{{ page.permalink }}">
+      <img class="grid-item-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %}" alt="{{ page.title }} icon" src="{{ page.extra.icon | default(value="/images/avatar.png") }}" width="104" height="104" loading="lazy" />
+      <small>{{ page.title }}</small>
+    </a>
+    {% else %}
+    <p>{{ trans(key="nothing_here", lang=current_lang) }}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock content %}

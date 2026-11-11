@@ -18,7 +18,7 @@
   > Right now I'm getting **Hack Club Nagpur** off the ground — a community for teenagers who want to build weird stuff together.
 - **Links (exact):**
   - X: `https://x.com/yepskew`
-  - GitHub: `https://github.com/yupskew`
+  - GitHub: `https://github.com/avyuktjs`
   - Discord: `https://discord.com/users/1269984634771607616` (also invite if you make a server — Axenide has AxLab Discord card)
   - Email: `04vishal.com@gmail.com`
   - Hack Club Nagpur: `https://github.com/HackClubNagpur/`
@@ -71,7 +71,7 @@
    - Bottom `.scroll-indicator`: axie creature SVG + `Pssst… There's more.` handwritten (Pangolin) + animated curved arrow (`arrow-note` → absolute SVG `#arrow-layer`, boil filter `feTurbulence+feDisplacementMap`, 4 frames @120ms, Firefox variants)
 4. **About `#about` `.masonry (columns auto 16rem, gap .5rem)`:**
    - Card Intro: banner `space.webp` 128px cover + `⚡ I am a polymath` → yours: `⚡ Teenage dev + future streamer` + Nagpur line + live age + birth story (7 July 2011, Nagpur monsoon) + Hyperfixations fancy-list (JS, Arch, Anime, Streaming, Pixel Art, Hack Club) + instrument/piano iframe → yours: **stream-deck / soundboard embed** or keep piano if you play
-   - Card Code: tile game iframe (`/tile/`) + `👾 I study...` → yours: `👾 I build for the web` + GitHub grid (your `yupskew` contributions, 7×N green levels, Less/More legend) + tinkering paragraph + `Procrastination Kit` Steam grid → yours: `Stream Kit`: games you play on stream (capsule art from SteamGridDB/Steam)
+   - Card Code: tile game iframe (`/tile/`) + `👾 I study...` → yours: `👾 I build for the web` + GitHub grid (your `avyuktjs` contributions, 7×N green levels, Less/More legend) + tinkering paragraph + `Procrastination Kit` Steam grid → yours: `Stream Kit`: games you play on stream (capsule art from SteamGridDB/Steam)
    - Card Stack: reuse your Stack groups as `fancy-list` with devicon imgs
    - Card Hack Club Nagpur: like AxLab Discord card (server icon + member count + join)
 5. **IndieWeb `#indieweb`:**
@@ -80,7 +80,7 @@
 6. **Online `#online`:**
    - Now Playing card (home/image-loading.svg + media-optical.svg, Now/Last Played, track link) — wire to your Last.fm/Spotify like your current `last played` JS
    - Socials (YouTube/Twitch/X/Instagram/Reddit/Bluesky) → yours: X, GitHub, Discord, YouTube/Twitch (future streamer placeholders)
-   - Code: GitHub yupskew
+   - Code: GitHub avyuktjs
    - Contacts: local time `Asia/Kolkata` + Online/Offline dot + Discord + Email
    - Footer: Sans easter egg (`/home/sans.webp` + `sans.js` jumpscare) → yours: pick mascot (e.g. Dino from dino.icu?) + `© 2026 Vishy / Powered by Zola + Vishyline / OCTOBER 14 2026 UTC live clock`
 7. **Blog/Projects listing:** `h1 + Filter by category/tag links + N posts + cards (title, date DD Mon YYYY, tags, cover processed_images/*.webp)` — seed with 3 writings + 3 projects from your GitHub (pull later).

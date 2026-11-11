@@ -1,5 +1,5 @@
 # The first entry is the site's official link badge. The marquee then stays
-# focused on recognizable browser, software, platform, and community badges.
+# focused on the best-looking, recognizable 88x31 buttons — no plain text-only ones.
 
 [[badges]]
 name = "Avyukt"
@@ -7,44 +7,59 @@ src = "/badges/vishy.png"
 href = "https://vishy.dino.icu/"
 
 [[badges]]
-name = "Firefox"
-src = "/badges/firefox.png"
+name = "built listening to Winamp"
+src = "/badges/collection2/winamp.gif"
+href = "https://www.last.fm/user/vishalOnTop"
+
+[[badges]]
+name = "Artix"
+src = "/badges/collection2/artix.png"
+href = "https://forum.artixlinux.org/"
+
+[[badges]]
+name = "Firefox pixel"
+src = "/badges/collection/firefox2.gif"
 href = "https://www.mozilla.org/firefox/"
 
 [[badges]]
-name = "Discord"
-src = "/badges/discord.png"
-href = "https://discord.com/users/1269984634771607616"
+name = "Debian"
+src = "/badges/collection/debian.gif"
+href = "https://www.debian.org/"
 
 [[badges]]
-name = "Arch Linux"
-src = "/badges/arch.png"
-href = "https://archlinux.org/"
+name = "Godot"
+src = "/badges/collection2/godot.png"
+href = "https://godotengine.org/"
 
 [[badges]]
-name = "Linux"
-src = "/badges/linux.png"
-href = "https://kernel.org/"
+name = "check out my github!"
+src = "/badges/collection2/github-check.png"
+href = "https://github.com/avyuktjs"
 
 [[badges]]
-name = "JavaScript"
-src = "/badges/js.png"
-href = "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+name = "Firefox classic"
+src = "/badges/collection/firefox.gif"
+href = "https://www.mozilla.org/firefox/"
 
 [[badges]]
-name = "uBlock Origin"
-src = "/badges/ublock.png"
-href = "https://ublockorigin.com/"
+name = "Artix classic"
+src = "/badges/collection2/artix-classic.gif"
+href = "https://forum.artixlinux.org/"
 
 [[badges]]
-name = "Minecraft"
-src = "/badges/minecraft.png"
-href = "https://www.minecraft.net/"
+name = "GNU/Linux"
+src = "/badges/collection/gnu-linux.gif"
+href = "https://www.gnu.org/"
 
 [[badges]]
-name = "Vim"
-src = "/badges/vim.png"
-href = "https://www.vim.org/"
+name = "Yesterweb"
+src = "/badges/collection2/yesterweb.png"
+href = "https://yesterweb.org/"
+
+[[badges]]
+name = "NetBSD"
+src = "/badges/collection2/netbsd.gif"
+href = "https://www.netbsd.org/"
 
 [[badges]]
 name = "Arch Linux classic"
@@ -57,94 +72,14 @@ src = "/badges/collection/css.gif"
 href = "https://developer.mozilla.org/en-US/docs/Web/CSS"
 
 [[badges]]
-name = "Debian"
-src = "/badges/collection/debian.gif"
-href = "https://www.debian.org/"
+name = "Java"
+src = "/badges/collection2/java.gif"
+href = "https://java.com/"
 
 [[badges]]
-name = "Discord classic"
-src = "/badges/collection/discord.gif"
-href = "https://discord.com/"
-
-[[badges]]
-name = "Discord pixel"
-src = "/badges/collection/discord3.gif"
-href = "https://discord.com/"
-
-[[badges]]
-name = "Discord now"
-src = "/badges/collection/discord_now.gif"
-href = "https://discord.com/"
-
-[[badges]]
-name = "Emacs"
-src = "/badges/collection/emacs.gif"
-href = "https://www.gnu.org/software/emacs/"
-
-[[badges]]
-name = "Emacs now"
-src = "/badges/collection/emacsnow.gif"
-href = "https://www.gnu.org/software/emacs/"
-
-[[badges]]
-name = "Fedora"
-src = "/badges/collection/fedora.gif"
-href = "https://fedoraproject.org/"
-
-[[badges]]
-name = "FFmpeg"
-src = "/badges/collection/ffmpeg.gif"
-href = "https://ffmpeg.org/"
-
-[[badges]]
-name = "Firefox classic"
-src = "/badges/collection/firefox.gif"
-href = "https://www.mozilla.org/firefox/"
-
-[[badges]]
-name = "Firefox pixel"
-src = "/badges/collection/firefox2.gif"
-href = "https://www.mozilla.org/firefox/"
-
-[[badges]]
-name = "Firefox now"
-src = "/badges/collection/firefoxnow.gif"
-href = "https://www.mozilla.org/firefox/"
-
-[[badges]]
-name = "GIMP"
-src = "/badges/collection/gimp2.gif"
-href = "https://www.gimp.org/"
-
-[[badges]]
-name = "GitHub"
-src = "/badges/collection/github.gif"
-href = "https://github.com/avyuktjs"
-
-[[badges]]
-name = "GNU/Linux"
-src = "/badges/collection/gnu-linux.gif"
-href = "https://www.gnu.org/"
-
-[[badges]]
-name = "HTML"
-src = "/badges/collection/html.gif"
-href = "https://developer.mozilla.org/en-US/docs/Web/HTML"
-
-[[badges]]
-name = "JavaScript classic"
-src = "/badges/collection/javascript.gif"
-href = "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
-
-[[badges]]
-name = "Linux powered"
-src = "/badges/collection/linux-p.gif"
-href = "https://kernel.org/"
-
-[[badges]]
-name = "Linux classic"
-src = "/badges/collection/linux.gif"
-href = "https://kernel.org/"
+name = "Pouët.net"
+src = "/badges/collection2/pouet.gif"
+href = "https://pouet.net/"
 
 [[badges]]
 name = "Minecraft classic"
@@ -152,9 +87,19 @@ src = "/badges/collection/minecraft.gif"
 href = "https://www.minecraft.net/"
 
 [[badges]]
-name = "Neocities"
-src = "/badges/collection/neocities.gif"
-href = "https://neocities.org/"
+name = "Xenia"
+src = "/badges/collection2/xenia-now.gif"
+href = "https://transistorcafe.net/~voltbun/artwork.html"
+
+[[badges]]
+name = "IPFS"
+src = "/badges/collection2/ipfs.gif"
+href = "https://ipfs.io/"
+
+[[badges]]
+name = "Emacs now"
+src = "/badges/collection/emacsnow.gif"
+href = "https://www.gnu.org/software/emacs/"
 
 [[badges]]
 name = "Neovim"
@@ -162,11 +107,116 @@ src = "/badges/collection/neovim.gif"
 href = "https://neovim.io/"
 
 [[badges]]
+name = "Emacs"
+src = "/badges/collection/emacs.gif"
+href = "https://www.gnu.org/software/emacs/"
+
+[[badges]]
+name = "VS Code"
+src = "/badges/collection2/vscode.gif"
+href = "https://code.visualstudio.com/"
+
+[[badges]]
+name = "Discord now"
+src = "/badges/collection/discord_now.gif"
+href = "https://discord.com/users/1269984634771607616"
+
+[[badges]]
+name = "GIMP"
+src = "/badges/collection/gimp2.gif"
+href = "https://www.gimp.org/"
+
+[[badges]]
+name = "Linux classic"
+src = "/badges/collection/linux.gif"
+href = "https://kernel.org/"
+
+[[badges]]
+name = "Netflix"
+src = "/badges/collection2/netflix.gif"
+href = "https://www.netflix.com/"
+
+[[badges]]
+name = "Mozilla now"
+src = "/badges/collection2/mozilla.gif"
+href = "https://www.mozilla.org/"
+
+[[badges]]
+name = "Linux powered"
+src = "/badges/collection/linux-p.gif"
+href = "https://kernel.org/"
+
+[[badges]]
+name = "DokuWiki"
+src = "/badges/collection2/dokuwiki.gif"
+href = "https://www.dokuwiki.org/"
+
+[[badges]]
+name = "Discord pixel"
+src = "/badges/collection/discord3.gif"
+href = "https://discord.com/users/1269984634771607616"
+
+[[badges]]
+name = "Powered by Ruby"
+src = "/badges/collection2/ruby.gif"
+href = "https://www.ruby-lang.org/"
+
+[[badges]]
+name = "Powered by wxWidgets"
+src = "/badges/collection2/wxwidgets.gif"
+href = "https://www.wxwidgets.org/"
+
+[[badges]]
+name = "Transistor Cafe"
+src = "/badges/collection2/transistor-cafe.gif"
+href = "http://transistorcafe.net/"
+
+[[badges]]
+name = "Fedora"
+src = "/badges/collection/fedora.gif"
+href = "https://fedoraproject.org/"
+
+[[badges]]
 name = "Notepad++"
 src = "/badges/collection/notepadpp.gif"
 href = "https://notepad-plus-plus.org/"
 
 [[badges]]
+name = "Telegram"
+src = "/badges/collection2/telegram.gif"
+href = "https://t.me/avyuktjs"
+
+[[badges]]
 name = "Vim classic"
 src = "/badges/collection/vim.gif"
 href = "https://www.vim.org/"
+
+[[badges]]
+name = "notepad.org"
+src = "/badges/collection2/notepad.gif"
+href = "https://notepad.org/"
+
+[[badges]]
+name = "mIRC"
+src = "/badges/collection2/mirc.gif"
+href = "https://www.mirc.com/"
+
+[[badges]]
+name = "Proxmox"
+src = "/badges/collection2/proxmox.gif"
+href = "https://www.proxmox.com/"
+
+[[badges]]
+name = "XAMPP"
+src = "/badges/collection2/xampp.gif"
+href = "https://www.apachefriends.org/"
+
+[[badges]]
+name = "Neocities"
+src = "/badges/collection/neocities.gif"
+href = "https://neocities.org/"
+
+[[badges]]
+name = "GitHub"
+src = "/badges/collection/github.gif"
+href = "https://github.com/avyuktjs"

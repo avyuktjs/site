@@ -6455,3 +6455,23 @@ body > div:last-child > div:last-child[style]:not([class]):not([id]) > pre[style
 }
 
 /*# sourceMappingURL=daudix-fonts.css.map */
+
+/* Copy-only spoiler: blurred, never reveals on hover. Select (or tap) and copy to reveal. */
+span.spoiler-copy {
+  color: transparent;
+  background-color: var(--bg-muted-2);
+  border-radius: var(--rounded-corner-small);
+  padding: 0 0.35rem;
+  user-select: all;
+  cursor: text;
+  transition: color var(--transition), background-color var(--transition);
+}
+span.spoiler-copy::selection {
+  color: var(--fg-color);
+  background-color: var(--accent-color);
+}
+span.spoiler-copy:focus {
+  color: var(--fg-color);
+  background-color: transparent;
+  outline: none;
+}

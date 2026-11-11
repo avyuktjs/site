@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="project-page">
+  <header class="project-hero">
+    <img class="project-hero-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %}" alt="{{ page.title }} icon" src="{{ page.extra.icon | default(value="/images/avatar.png") }}" width="96" height="96" />
+    <h1 id="{{ page.slug }}">{{ page.title }}</h1>
+    {% if page.description %}<p class="project-hero-desc">{{ page.description }}</p>{% endif %}
+    <div class="project-hero-meta">
+      {% if page.date %}<time datetime="{{ page.date }}">{{ page.date | date(format="%d %B %Y") }}</time>{% endif %}
+      {% if page.taxonomies.tags %}<ul class="project-hero-tags">
+        {% for tag in page.taxonomies.tags %}<li><a href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a></li>{% endfor %}
+      </ul>{% endif %}
+    </div>
+    <div class="project-hero-actions">
+      {% if page.extra.url %}<a class="project-btn primary" href="{{ page.extra.url }}" rel="external">{{ trans(key="visit_site", lang=current_lang) }}<span aria-hidden="true">→</span></a>{% endif %}
+      {% if page.extra.source %}<a class="project-btn source" href="{{ page.extra.source }}" rel="external">{{ trans(key="view_source", lang=current_lang) }}</a>{% endif %}
+      {% if not page.extra.url and page.extra.source %}<a class="project-btn primary" href="{{ page.extra.source }}" rel="external">{{ trans(key="view_source", lang=current_lang) }}<span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+  </header>
+
+  <div class="project-body">
+    {{ page.content | safe }}
+  </div>
+
+  <nav class="article-nav"><a class="article-nav-item prev" href="/{{ lang_prefix }}projects/">
+    <span class="nav-arrow">{{ trans(key="back", lang=current_lang) }}</span>
+    <strong class="article-title">{{ trans(key="back_to_projects", lang=current_lang) }}</strong>
+  </a></nav>
+</article>
+{% endblock content %}

@@ -48,7 +48,9 @@
   }
 
   function teaser(body, term) {
+    // Zola stores a page's markdown in "path" when it has no date, and in "body" otherwise
     if (!body) return "";
+    body = body.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"");
     var lower = body.toLowerCase();
     var idx = lower.indexOf(term.toLowerCase().split(" ")[0]);
     if (idx === -1) idx = 0;
@@ -59,7 +61,8 @@
 
   function render(items, term, idx) {
     if (!items.length) {
-      results.innerHTML = '<div class="item"><span>No matches.</span></div>';
+      var noMatches = (window.__I18N && window.__I18N.no_matches) || 'No matches.';
+      results.innerHTML = '<div class="item"><span>' + noMatches + '</span></div>';
       results.style.display = "flex";
       return;
     }
@@ -72,7 +75,7 @@
         }
         doc = doc || r.doc || r;
         var title = doc.title || r.ref;
-        var body = doc.body || "";
+        var body = doc.body || doc.path || "";
         return (
           '<div class="item"><a href="' + escapeHtml(r.ref) + '">' +
           escapeHtml(title) +
@@ -100,12 +103,14 @@
           var res = idx.search(term, {
             bool: "AND",
             expand: true,
-            fields: { title: { boost: 2 }, body: { boost: 1 } },
+            fields: { title: { boost: 2 }, description: { boost: 1.5 }, body: { boost: 1 }, path: { boost: 0.5 } },
           });
           render(res.slice(0, 10), term, idx);
         })
         .catch(function () {
-          /* index not available yet */
+          var unavailable = (window.__I18N && window.__I18N.search_unavailable) || 'Search is not available yet.';
+          results.innerHTML = '<div class="item"><span>' + unavailable + '</span></div>';
+          results.style.display = "flex";
         });
     }, 140);
   });

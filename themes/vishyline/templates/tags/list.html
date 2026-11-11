@@ -2,7 +2,7 @@
 
 {% block content %}
 <h1 id="{{ taxonomy.name }}">{{ taxonomy.name | title }}</h1>
-<p>Browse everything by {{ taxonomy.name }}.</p>
+<p>{{ trans(key="browse_by", lang=current_lang) | replace(from="{}", to=taxonomy.name) }}</p>
 
 <section class="masonry">
   <div class="column">
@@ -12,7 +12,7 @@
         <h2>
           <a class="no-hover" href="{{ term.permalink }}">#{{ term.name }}</a>
         </h2>
-        <p>{{ term.pages | length }} item{% if term.pages | length == 1 %}{% else %}s{% endif %}</p>
+        <p>{{ trans(key="item_count", lang=current_lang) | replace(from="{}", to=term.pages | length ~ "") }}</p>
       </div>
     </div>
     {% endfor %}

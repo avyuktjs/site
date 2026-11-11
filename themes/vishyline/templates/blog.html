@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 id="{{ section.title | slugify }}">{{ section.title }}</h1>
+{% if section.description %}<p>{{ section.description }}</p>{% endif %}
+{% set total = section.pages | length %}
+<small>
+  <a href="/{{ lang_prefix }}tags/">{{ trans(key="filter_by_tag", lang=current_lang) }}</a><br>
+  <a href="/{{ lang_prefix }}categories/">{{ trans(key="filter_by_category", lang=current_lang) }}</a><br>
+  {{ trans(key="posts_in_total", lang=current_lang) | replace(from="{}", to=total ~ "") }}
+</small>
+
+{% set entries = section.pages %}
+{% if paginator is defined %}{% set_global entries = paginator.pages %}{% endif %}
+<div class="article-list">
+  {% for entry in entries %}
+  <article class="{% if entry.extra.cover is defined %}has-banner{% endif %}{% if entry.draft %} draft{% endif %}"{% if entry.extra.cover is defined %} style="--blurnail: url('{{ entry.permalink }}{{ entry.extra.cover }}')"{% endif %}>
+    <div>
+      <a href="{{ entry.permalink }}"><h3>{{ entry.title }}</h3></a>
+      {% if entry.description %}<div class="description"><p>{{ entry.description }}</p></div>{% endif %}
+      <div class="article-details">
+        <div class="items">
+          {% if entry.date %}<div class="item tooltip" title="{{ entry.date | date(format='%d %B %Y, %H:%M') }}"><i class="icon calendar" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M208%2C28H188V24a12%2C12%2C0%2C0%2C0-24%2C0v4H92V24a12%2C12%2C0%2C0%2C0-24%2C0v4H48A20%2C20%2C0%2C0%2C0%2C28%2C48V208a20%2C20%2C0%2C0%2C0%2C20%2C20H208a20%2C20%2C0%2C0%2C0%2C20-20V48A20%2C20%2C0%2C0%2C0%2C208%2C28ZM68%2C52a12%2C12%2C0%2C0%2C0%2C24%2C0h72a12%2C12%2C0%2C0%2C0%2C24%2C0h16V76H52V52ZM52%2C204V100H204V204Zm60-80v56a12%2C12%2C0%2C0%2C1-24%2C0V143.32a12%2C12%2C0%2C0%2C1-9.37-22l16-8A12%2C12%2C0%2C0%2C1%2C112%2C124Zm61.49%2C33.88L163.9%2C168H168a12%2C12%2C0%2C0%2C1%2C0%2C24H136a12%2C12%2C0%2C0%2C1-8.71-20.25L155.45%2C142a4%2C4%2C0%2C0%2C0%2C.55-2%2C4%2C4%2C0%2C0%2C0-7.47-2%2C12%2C12%2C0%2C0%2C1-20.78-12A28%2C28%2C0%2C0%2C1%2C180%2C140a27.77%2C27.77%2C0%2C0%2C1-5.64%2C16.86A10.63%2C10.63%2C0%2C0%2C1%2C173.49%2C157.88Z%22/%3E%3C/svg%3E)" aria-hidden="true"></i><time datetime="{{ entry.date }}">{{ entry.date | date(format='%d %B %Y') }}</time></div>{% endif %}
+          <div class="item"><i class="icon users" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M125.18%2C156.94a64%2C64%2C0%2C1%2C0-82.36%2C0%2C100.23%2C100.23%2C0%2C0%2C0-39.49%2C32%2C12%2C12%2C0%2C0%2C0%2C19.35%2C14.2%2C76%2C76%2C0%2C0%2C1%2C122.64%2C0%2C12%2C12%2C0%2C0%2C0%2C19.36-14.2A100.33%2C100.33%2C0%2C0%2C0%2C125.18%2C156.94ZM44%2C108a40%2C40%2C0%2C1%2C1%2C40%2C40A40%2C40%2C0%2C0%2C1%2C44%2C108Zm206.1%2C97.67a12%2C12%2C0%2C0%2C1-16.78-2.57A76.31%2C76.31%2C0%2C0%2C0%2C172%2C172a12%2C12%2C0%2C0%2C1%2C0-24%2C40%2C40%2C0%2C1%2C0-10.3-78.67%2C12%2C12%2C0%2C1%2C1-6.16-23.19%2C64%2C64%2C0%2C0%2C1%2C57.64%2C110.8%2C100.33%2C100.33%2C0%2C0%2C1%2C39.49%2C32A12%2C12%2C0%2C0%2C1%2C250.1%2C205.67Z%22/%3E%3C/svg%3E)" aria-hidden="true"></i><span> {{ trans(key="by_author", lang=current_lang) | replace(from="{}", to=config.extra.alias) }}</span></div>
+          {% if entry.reading_time %}<div class="item"><i class="icon clock-countdown" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M236%2C137A108.13%2C108.13%2C0%2C1%2C1%2C119%2C20%2C12%2C12%2C0%2C0%2C1%2C121%2C44%2C84.12%2C84.12%2C0%2C1%2C0%2C212%2C135%2C12%2C12%2C0%2C1%2C1%2C236%2C137ZM116%2C76v52a12%2C12%2C0%2C0%2C0%2C12%2C12h52a12%2C12%2C0%2C0%2C0%2C0-24H140V76a12%2C12%2C0%2C0%2C0-24%2C0Zm92%2C20a16%2C16%2C0%2C1%2C0-16-16A16%2C16%2C0%2C0%2C0%2C208%2C96ZM176%2C64a16%2C16%2C0%2C1%2C0-16-16A16%2C16%2C0%2C0%2C0%2C176%2C64Z%22/%3E%3C/svg%3E)" aria-hidden="true"></i><span>{{ trans(key="min_read", lang=current_lang) | replace(from="{}", to=entry.reading_time ~ "") }}</span></div>{% endif %}
+        </div>
+        {% if entry.taxonomies.tags %}
+        <ul class="tags">
+          {% for tag in entry.taxonomies.tags %}<li><a href="{{ get_taxonomy_url(kind='tags', name=tag) }}">{{ tag }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+    <a class="open-post" href="{{ entry.permalink }}" aria-label="{{ entry.title }}">
+      {% if entry.extra.cover is defined %}<img src="{{ entry.permalink }}{{ entry.extra.cover }}" alt="{{ entry.extra.cover_alt | default(value=entry.title) }}" loading="lazy" />{% endif %}
+      <i class="icon caret-right" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M184.49%2C136.49l-80%2C80a12%2C12%2C0%2C0%2C1-17-17L159%2C128%2C87.51%2C56.49a12%2C12%2C0%2C1%2C1%2C17-17l80%2C80A12%2C12%2C0%2C0%2C1%2C184.49%2C136.49Z%22/%3E%3C/svg%3E)" aria-hidden="true"></i>
+    </a>
+  </article>
+  {% else %}
+  <p>Nothing here yet.</p>
+  {% endfor %}
+</div>
+
+{% if paginator is defined %}
+{% if paginator is defined %}{% if paginator.previous or paginator.next %}
+<nav class="article-nav" aria-label="Pagination"><ul>
+  {% if paginator.previous %}<li><a href="{{ paginator.previous }}">← Newer</a></li>{% endif %}
+  {% if paginator.next %}<li><a href="{{ paginator.next }}">Older →</a></li>{% endif %}
+</ul></nav>
+{% endif %}{% endif %}
+{% endif %}
+{% endblock content %}

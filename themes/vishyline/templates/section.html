@@ -22,7 +22,7 @@
       </div>
     </div>
   {% else %}
-    <div class="item"><p>Nothing here yet.</p></div>
+    <p>{{ trans(key="nothing_here", lang=current_lang) }}</p>
   {% endfor %}
   </div>
 </section>

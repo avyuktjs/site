@@ -3,15 +3,15 @@
 {% block content %}
 <section class="error-page" aria-labelledby="missing-page-title">
   <p class="hero-kicker">HTTP 404</p>
-  <h1 id="missing-page-title">There’s nothing here.</h1>
+  <h1 id="missing-page-title">{{ trans(key="missing_title", lang=current_lang) }}</h1>
   <div class="item">
-    <p>I probably moved the page, deleted it, or typed the link wrong.</p>
+    <p>{{ trans(key="missing_body", lang=current_lang) }}</p>
     <div class="buttons start big">
-      <a href="/">Go home →</a>
-      <a href="/blog/">Read the blog →</a>
-      <a href="/projects/">See projects →</a>
+      <a href="/{{ lang_prefix }}">{{ trans(key="missing_go_home", lang=current_lang) }}</a>
+      <a href="/{{ lang_prefix }}blog/">{{ trans(key="missing_blog", lang=current_lang) }}</a>
+      <a href="/{{ lang_prefix }}projects/">{{ trans(key="missing_projects", lang=current_lang) }}</a>
     </div>
   </div>
-  <p><small>If you found a broken link on the site, tell me.</small></p>
+  <p><small>{{ trans(key="missing_small", lang=current_lang) }}</small></p>
 </section>
 {% endblock content %}

@@ -4,11 +4,11 @@
 <article class="info-page">
   <h1 id="{{ page.slug }}">{{ page.title }}</h1>
   {% if page.description %}<p class="info-page-intro">{{ page.description }}</p>{% endif %}
-  {% if page.updated %}<p class="article-details">Last updated <time datetime="{{ page.updated }}">{{ page.updated | date(format='%Y-%m-%d') }}</time></p>{% endif %}
+  {% if page.updated %}<p class="article-details">{{ trans(key="last_updated", lang=current_lang) }} <time datetime="{{ page.updated }}">{{ page.updated | date(format='%Y-%m-%d') }}</time></p>{% endif %}
   {{ page.content | safe }}
-  <nav class="article-nav"><a class="article-nav-item prev" href="/">
-    <span class="nav-arrow">Back</span>
-    <strong class="article-title">Home</strong>
+  <nav class="article-nav"><a class="article-nav-item prev" href="/{{ lang_prefix }}">
+    <span class="nav-arrow">{{ trans(key="back", lang=current_lang) }}</span>
+    <strong class="article-title">{{ trans(key="home_title", lang=current_lang) }}</strong>
   </a></nav>
 </article>
 {% endblock content %}

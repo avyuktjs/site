@@ -74,7 +74,8 @@
 
   // --- Discord presence via Lanyard (daudix-style), fallback to navigator.onLine ---
   var LANYARD_ID = "1269984634771607616";
-  var LABELS = { online: "Online", idle: "Idle", dnd: "Do Not Disturb", offline: "Offline" };
+  var I18N = window.__I18N || {};
+  var LABELS = { online: I18N.presence_online || "Online", idle: I18N.presence_idle || "Idle", dnd: I18N.presence_dnd || "Do Not Disturb", offline: I18N.presence_offline || "Offline" };
   function renderPresence(status) {
     var label = LABELS[status] || "Offline";
     ["online-indicator", "online-indicator-2"].forEach(function (id) {
@@ -83,8 +84,8 @@
       el.classList.remove("online", "idle", "dnd", "offline");
       el.classList.add(status);
       el.setAttribute("data-presence", status);
-      el.setAttribute("aria-label", "Discord status: " + label);
-      el.title = "Discord status: " + label;
+      el.setAttribute("aria-label", (I18N.discord_status || "Discord status") + ": " + label);
+      el.title = (I18N.discord_status || "Discord status") + ": " + label;
     });
     document.querySelectorAll("#online-indicator-text, #online-indicator-text-2")
       .forEach(function (el) { el.textContent = label; });
@@ -174,7 +175,7 @@
   var display = document.querySelector(".beeper-display");
   if (display) {
     var beeps = 0;
-    var idleMessage = "No messages were received today.\nYou can be the first!";
+    var idleMessage = I18N.beeper_idle || "No messages were received today.\nYou can be the first!";
     var realTime = document.getElementById("beeper-real-time");
     var countdown = document.getElementById("beeper-countdown");
     var pattern = [".", ". .", ". . .", "-", "- -", "- - -"];
@@ -233,6 +234,7 @@
 // --- Last.fm now/last played ---
 (function () {
   "use strict";
+  var I18N = window.__I18N || {};
   var KEY = "326187ec09dde7ee978ef857f2783297";
   var USER = "vishalOnTop";
   var STORAGE_KEY = "vishy-lastfm-last-observed";
@@ -257,8 +259,8 @@
 
   function normalise(track) {
     return {
-      name: track.name || "Unknown track",
-      artist: (track.artist && (track.artist["#text"] || track.artist.name)) || "Unknown artist",
+      name: track.name || I18N.unknown_track || "Unknown track",
+      artist: (track.artist && (track.artist["#text"] || track.artist.name)) || I18N.unknown_artist || "Unknown artist",
       url: track.url || "https://www.last.fm/user/" + USER,
       image: pickImage(track.image),
       scrobbledAt: Number(track.date && track.date.uts ? track.date.uts : 0) * 1000

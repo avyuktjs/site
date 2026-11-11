@@ -24,8 +24,8 @@
   <div class="article-details">
     <div class="article-meta-line">
       {% if page.date %}<time datetime="{{ page.date }}">{{ page.date | date(format='%Y-%m-%d') }}</time>{% endif %}
-      {% if page.reading_time %}<span>· {{ page.reading_time }} min read</span>{% endif %}
-      {% if page.updated %}<span>· Updated <time datetime="{{ page.updated }}">{{ page.updated | date(format='%Y-%m-%d') }}</time></span>{% endif %}
+      {% if page.reading_time %}<span>· {{ trans(key="min_read", lang=current_lang) | replace(from="{}", to=page.reading_time ~ "") }}</span>{% endif %}
+      {% if page.updated %}<span>· {{ trans(key="updated", lang=current_lang) }} <time datetime="{{ page.updated }}">{{ page.updated | date(format='%Y-%m-%d') }}</time></span>{% endif %}
     </div>
     {% if page.taxonomies.tags %}
     <ul class="tags inline-list">
@@ -59,7 +59,7 @@
   {% set parent = page.components | first %}
   {% if parent == "blog" %}
   <nav class="post-navigation" aria-label="Blog post navigation">
-    <a class="post-navigation-back" href="/blog/">← Back to Blog</a>
+    <a class="post-navigation-back" href="/{{ lang_prefix }}blog/">← {{ trans(key="back_to_blog", lang=current_lang) }}</a>
     {% if page.higher or page.lower %}
     <div class="article-nav">
       {% if page.higher %}
@@ -79,7 +79,7 @@
   </nav>
   {% else %}
   <nav class="article-nav"><a class="article-nav-item prev" href="/{{ parent }}/">
-    <span class="nav-arrow">Back</span>
+    <span class="nav-arrow">{{ trans(key="back", lang=current_lang) }}</span>
     <strong class="article-title">{{ parent | title }}</strong>
   </a></nav>
   {% endif %}

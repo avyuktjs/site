@@ -2,7 +2,8 @@
 
 {% block content %}
 <h1 id="{{ term.slug }}">#{{ term.name }}</h1>
-<p>{{ term.pages | length }} item{% if term.pages | length == 1 %}{% else %}s{% endif %} tagged {{ term.name }}.</p>
+{% set count = term.pages | length %}
+<p>{{ trans(key="items_tagged", lang=current_lang) | replace(from="{1}", to=count ~ "") | replace(from="{2}", to=term.name) }}</p>
 <section class="masonry"><div class="column">
   {% for entry in term.pages %}
   <div class="item"><div class="article-details">

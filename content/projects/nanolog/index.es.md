@@ -1,4 +1,5 @@
 +++
+weight = 30
 title = "Nanolog"
 description = "Un pequeño libro de visitas y una idea de microblog para este sitio."
 date = 2026-08-20

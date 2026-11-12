@@ -220,3 +220,18 @@ href = "https://neocities.org/"
 name = "GitHub"
 src = "/badges/collection/github.gif"
 href = "https://github.com/avyuktjs"
+
+[[badges]]
+name = "Powered by PHP"
+src = "/badges/collection2/php.gif"
+href = "https://www.php.net/"
+
+[[badges]]
+name = "I ♥ PHP"
+src = "/badges/collection2/php-heart.png"
+href = "https://www.php.net/"
+
+[[badges]]
+name = "friend me on Steam"
+src = "/badges/collection2/steam.gif"
+href = "https://store.steampowered.com/"

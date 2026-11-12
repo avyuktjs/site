@@ -1,4 +1,5 @@
 +++
+weight = 10
 title = "vishy.dino.icu"
 description = "The site you’re looking at right now."
 date = 2026-10-14

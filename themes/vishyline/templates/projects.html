@@ -7,8 +7,14 @@
 <section class="projects-section" aria-label="{{ trans(key="nav_projects", lang=current_lang) }}">
   <div class="media-grid">
     {% for page in section.pages %}
+    {% set icon = page.extra.icon | default(value="/images/avatar.png") %}
+    {% if icon is matching(pat="^/") %}
+      {% set icon_url = icon %}
+    {% else %}
+      {% set icon_url = page.permalink ~ icon %}
+    {% endif %}
     <a class="grid-item" href="{{ page.permalink }}">
-      <img class="grid-item-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %}" alt="{{ page.title }} icon" src="{{ page.extra.icon | default(value="/images/avatar.png") }}" width="104" height="104" loading="lazy" />
+      <img class="grid-item-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %}" alt="{{ page.title }} icon" src="{{ icon_url }}" width="104" height="104" loading="lazy" />
       <small>{{ page.title }}</small>
     </a>
     {% else %}

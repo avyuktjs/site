@@ -5020,12 +5020,7 @@ body > div:last-child > div:last-child[style]:not([class]):not([id]) > pre[style
 #badges .badges-marquee:hover ul {
   animation-play-state: paused;
 }
-#badges .badges-marquee:hover ul img:not(:hover),
-#badges .badges-marquee:hover ul iframe:not(:hover),
-#badges .badges-marquee:hover ul #more:not(:hover) {
-  opacity: var(--disabled-opacity);
-  filter: blur(0.125rem);
-}
+
 #badges .badges-marquee ul {
   display: flex;
   flex-shrink: 0;

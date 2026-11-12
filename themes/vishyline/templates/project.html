@@ -2,8 +2,14 @@
 
 {% block content %}
 <article class="project-page">
+  {% set icon = page.extra.icon | default(value="/images/avatar.png") %}
+  {% if icon is matching(pat="^/") %}
+    {% set icon_url = icon %}
+  {% else %}
+    {% set icon_url = page.permalink ~ icon %}
+  {% endif %}
   <header class="project-hero">
-    <img class="project-hero-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %}" alt="{{ page.title }} icon" src="{{ page.extra.icon | default(value="/images/avatar.png") }}" width="96" height="96" />
+    <img class="project-hero-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %}" alt="{{ page.title }} icon" src="{{ icon_url }}" width="96" height="96" />
     <h1 id="{{ page.slug }}">{{ page.title }}</h1>
     {% if page.description %}<p class="project-hero-desc">{{ page.description }}</p>{% endif %}
     <div class="project-hero-meta">

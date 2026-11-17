@@ -396,3 +396,25 @@
     if (event.target === dialog) dialog.close();
   });
 })();
+
+// --- Status Cafe time-ago ticker ---
+(function () {
+  "use strict";
+  var el = document.getElementById("statuscafe-time-ago");
+  if (!el) return;
+  var published = el.getAttribute("data-published");
+  var then = published ? Date.parse(published) : NaN;
+  if (isNaN(then)) return;
+  function tick() {
+    var secs = Math.floor((Date.now() - then) / 1000);
+    var text;
+    if (secs < 60) text = "just now";
+    else if (secs < 3600) { var m = Math.floor(secs / 60); text = m + (m === 1 ? " minute ago" : " minutes ago"); }
+    else if (secs < 86400) { var h = Math.floor(secs / 3600); text = h + (h === 1 ? " hour ago" : " hours ago"); }
+    else if (secs < 2592000) { var d = Math.floor(secs / 86400); text = d + (d === 1 ? " day ago" : " days ago"); }
+    else { var mo = Math.floor(secs / 2592000); text = mo + (mo === 1 ? " month ago" : " months ago"); }
+    el.textContent = text;
+  }
+  tick();
+  setInterval(tick, 30000);
+})();

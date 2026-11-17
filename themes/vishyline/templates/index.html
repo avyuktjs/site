@@ -42,7 +42,7 @@
       {{ trans(key="home_bio_known", lang=current_lang) | safe }}</p>
     <div class="buttons start big">
       <a class="suggested" href="#about">{{ trans(key="about_me", lang=current_lang) }}</a>
-      <a href="/{{ lang_prefix }}projects/">{{ trans(key="nav_projects", lang=current_lang) }} →</a>
+      <a href="/{{ lang_prefix }}projects/">{{ trans(key="see_works", lang=current_lang) }} →</a>
       <a href="/{{ lang_prefix }}blog/">{{ trans(key="nav_blog", lang=current_lang) }} →</a>
     </div>
   </div>
@@ -53,9 +53,11 @@
         <img alt="Avyukt" class="full no-hover" width="144" height="144" src="/images/avatar.png" />
       </div>
       <span id="polaroid-title">AVYUKT<br />INSTANT</span>
-      <span id="statuscafe-content"><time id="clock">--:--</time></span>
-      <a href="https://github.com/avyuktjs" id="statuscafe-link">
-        <span id="statuscafe-time-ago">Nagpur, IN</span> <span id="statuscafe-face">⌨</span>
+      {% set status_feed = load_data(url="https://status.cafe/users/avyuktjs.atom", format="xml") %}
+      {% set status_entry = status_feed.feed.entry %}
+      <span id="statuscafe-content">{{ status_entry.content["#text"] | trim }}</span>
+      <a href="https://status.cafe/users/avyuktjs" id="statuscafe-link" rel="external">
+        <span id="statuscafe-time-ago" data-published="{{ status_entry.published }}">{{ status_entry.published | date(format="%d %B %Y") }}</span> <span id="statuscafe-face">{{ (status_entry.title | split(pat=" "))[1] }}</span>
       </a>
     </div>
   </div>
@@ -201,27 +203,6 @@
   </div>
 </section>
 
-<h2 id="works"><a class="zola-anchor" href="#works" aria-label="{{ trans(key="anchor", lang=current_lang) }}"><i class="icon link" style="--icon: url({ic('x')});" aria-hidden="true"></i></a>{{ trans(key="works_title", lang=current_lang) }}</h2>
-<p>{{ trans(key="works_intro", lang=current_lang) }}</p>
-<section class="works-shelf" aria-label="{{ trans(key="nav_projects", lang=current_lang) }}">
-  <a class="works-feature" href="/{{ lang_prefix }}projects/vishy-site/">
-    <img class="works-feature-icon photo" alt="vishy.dino.icu icon" src="/images/avatar.png" width="96" height="96" loading="lazy" />
-    <span class="works-feature-info">
-      <strong>vishy.dino.icu</strong>
-      <span>{{ trans(key="work_site_desc", lang=current_lang) }}</span>
-      <span class="works-tags"><em>web</em><em>zola</em></span>
-    </span>
-    <span class="works-arrow" aria-hidden="true">↗</span>
-  </a>
-  <a class="works-second" href="/{{ lang_prefix }}projects/nanolog/">
-    <img class="works-second-icon pixels" alt="Nanolog icon" src="/icons/tumblr.gif" width="64" height="64" loading="lazy" />
-    <span class="works-second-info">
-      <strong>Nanolog</strong>
-      <span>{{ trans(key="work_nanolog_desc", lang=current_lang) }}</span>
-    </span>
-    <span class="works-arrow" aria-hidden="true">→</span>
-  </a>
-</section>
 <h2 id="indieweb"><a class="zola-anchor" href="#indieweb" aria-label="{{ trans(key="anchor", lang=current_lang) }}"><i class="icon link" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M208.49%2C191.51a12%2C12%2C0%2C0%2C1-17%2C17L128%2C145%2C64.49%2C208.49a12%2C12%2C0%2C0%2C1-17-17L111%2C128%2C47.51%2C64.49a12%2C12%2C0%2C0%2C1%2C17-17L128%2C111l63.51-63.52a12%2C12%2C0%2C0%2C1%2C17%2C17L145%2C128Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></a>{{ trans(key="nav_indieweb", lang=current_lang) }}</h2>
 <p>{{ trans(key="indieweb_body", lang=current_lang) }}</p>
 

@@ -11,6 +11,7 @@ categories = ["projects"]
 [extra]
 status = "wip"
 icon = "/icons/tumblr.gif"
+link = "nanolog"
 source = "https://github.com/avyuktjs/site"
 +++
 

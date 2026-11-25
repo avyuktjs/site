@@ -12,6 +12,7 @@ categories = ["プロジェクト"]
 status = "live"
 icon = "icon.png"
 url = "https://music.vishaljadhav.me/"
+download = "/downloads/Dapple-Music-1.3.apk"
 icon_photo = true
 +++
 **Dapple** は私が作った音楽プレイヤーです — 検索、キュー、再生を1つのきれいな場所で。[music.vishaljadhav.me](https://music.vishaljadhav.me/) で公開中。
@@ -23,4 +24,6 @@ icon_photo = true
 - **置いた場所に残る** — ライブラリ・キュー・設定はローカルストレージに保存されます。
 - **インストール可能** — Web アプリマニフェスト付き。ホーム画面に追加すればネイティブアプリのように開きます。
 - **セルフホスト** — 私のサーバー上で動くので、全部自分の管理下にあります。
+**Android アプリ** — [APK をダウンロード（4.6 MB）](/downloads/Dapple-Music-1.3.apk)（Android 7.0 以上）。
+
 React と Vite で作っています。[サイトを見る →](https://music.vishaljadhav.me/)

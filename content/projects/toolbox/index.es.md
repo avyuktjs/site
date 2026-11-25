@@ -15,7 +15,7 @@ icon_photo = true
 url = "https://toolbox.vishaljadhav.me/"
 source = "https://github.com/avyuktjs/Toolbox"
 +++
-**Toolbox** es una colección en crecimiento de 38 herramientas web gratuitas e instantáneas: sin cuentas ni registro, solo abres y usas. Está en [toolbox.vishaljadhav.me](https://toolbox.vishaljadhav.me/).
+**Toolbox** es una colección en crecimiento de 38 herramientas web gratuitas e instantáneas: abre una pestaña y úsalas. Está en [toolbox.vishaljadhav.me](https://toolbox.vishaljadhav.me/).
 
 El banco se divide en cinco estantes:
 

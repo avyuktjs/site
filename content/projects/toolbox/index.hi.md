@@ -15,7 +15,7 @@ icon_photo = true
 url = "https://toolbox.vishaljadhav.me/"
 source = "https://github.com/avyuktjs/Toolbox"
 +++
-**Toolbox** मुफ़्त और तुरंत काम करने वाले 38 वेब टूलों का बढ़ता हुआ संग्रह है — न कोई खाता, न साइन-अप, बस खोलें और इस्तेमाल करें। यह [toolbox.vishaljadhav.me](https://toolbox.vishaljadhav.me/) पर लाइव है।
+**Toolbox** मुफ़्त और तुरंत काम करने वाले 38 वेब टूलों का बढ़ता हुआ संग्रह है — बस टैब खोलें और इस्तेमाल करें। यह [toolbox.vishaljadhav.me](https://toolbox.vishaljadhav.me/) पर लाइव है।
 
 यह बेंच पाँच शेल्फ़ों में बँटा है:
 

@@ -15,7 +15,7 @@ icon_photo = true
 url = "https://toolbox.vishaljadhav.me/"
 source = "https://github.com/avyuktjs/Toolbox"
 +++
-**Toolbox** は、アカウントも登録も不要で開くだけですぐ使える、無料のWebツール38個を集めた成長中の棚です。[toolbox.vishaljadhav.me](https://toolbox.vishaljadhav.me/) で公開中です。
+**Toolbox** は、開くだけですぐ使える無料のWebツール38個を集めた成長中の棚です。[toolbox.vishaljadhav.me](https://toolbox.vishaljadhav.me/) で公開中です。
 
 ツールは5つの棚に分かれています：
 

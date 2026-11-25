@@ -17,4 +17,4 @@ source = "https://github.com/avyuktjs/avyuktjs.github.io"
 +++
 **~/blog** は、行き詰まったことについて書く場所です — 主にセキュリティ、ソフトウェア、ハードウェアについて、作ったもの・壊したもの・理解したことです。[avyuktjs.github.io](https://avyuktjs.github.io/) で公開中。
 
-ニュースレターなし、コメントなし、トラッキングなし — タグと検索付きの投稿だけを、Astro で作っています。[GitHub のソース](https://github.com/avyuktjs/avyuktjs.github.io)。
+タグと検索付きの投稿だけを、Astro で作っています。[GitHub のソース](https://github.com/avyuktjs/avyuktjs.github.io)。

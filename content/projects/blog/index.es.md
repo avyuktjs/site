@@ -17,4 +17,4 @@ source = "https://github.com/avyuktjs/avyuktjs.github.io"
 +++
 **~/blog** es donde escribo sobre lo que me atrapa — sobre todo seguridad, software y hardware que construyo, rompo y entiendo. Está en [avyuktjs.github.io](https://avyuktjs.github.io/).
 
-Sin newsletter, sin comentarios, sin seguimiento — solo publicaciones con buscador y etiquetas, hecho con Astro. [Código en GitHub](https://github.com/avyuktjs/avyuktjs.github.io).
+Solo publicaciones con buscador y etiquetas, hecho con Astro. [Código en GitHub](https://github.com/avyuktjs/avyuktjs.github.io).

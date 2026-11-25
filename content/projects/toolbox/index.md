@@ -15,7 +15,7 @@ icon_photo = true
 url = "https://toolbox.vishaljadhav.me/"
 source = "https://github.com/avyuktjs/Toolbox"
 +++
-**Toolbox** is a growing shelf of 38 free, instant web tools — no accounts, no sign-up, just open and use. It's live at [toolbox.vishaljadhav.me](https://toolbox.vishaljadhav.me/).
+**Toolbox** is a growing shelf of 38 free, instant web tools — open a tab and start using them. It's live at [toolbox.vishaljadhav.me](https://toolbox.vishaljadhav.me/).
 
 The bench is split into five shelves:
 

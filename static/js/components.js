@@ -397,24 +397,57 @@
   });
 })();
 
-// --- Status Cafe time-ago ticker ---
+// --- Status Cafe: live fetch + tick ---
 (function () {
   "use strict";
-  var el = document.getElementById("statuscafe-time-ago");
-  if (!el) return;
-  var published = el.getAttribute("data-published");
-  var then = published ? Date.parse(published) : NaN;
-  if (isNaN(then)) return;
-  function tick() {
-    var secs = Math.floor((Date.now() - then) / 1000);
+  var content = document.getElementById("statuscafe-content");
+  var timeAgo = document.getElementById("statuscafe-time-ago");
+  var face = document.getElementById("statuscafe-face");
+  if (!content || !timeAgo || !face) return;
+  var feedUrl = "https://status.cafe/users/avyuktjs.atom";
+  var published = null;
+
+  function renderAgo() {
+    if (!published) return;
+    var secs = Math.floor((Date.now() - published) / 1000);
     var text;
     if (secs < 60) text = "just now";
     else if (secs < 3600) { var m = Math.floor(secs / 60); text = m + (m === 1 ? " minute ago" : " minutes ago"); }
     else if (secs < 86400) { var h = Math.floor(secs / 3600); text = h + (h === 1 ? " hour ago" : " hours ago"); }
     else if (secs < 2592000) { var d = Math.floor(secs / 86400); text = d + (d === 1 ? " day ago" : " days ago"); }
     else { var mo = Math.floor(secs / 2592000); text = mo + (mo === 1 ? " month ago" : " months ago"); }
-    el.textContent = text;
+    timeAgo.textContent = text;
   }
-  tick();
-  setInterval(tick, 30000);
+
+  function refresh() {
+    fetch(feedUrl, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(new Error("fetch failed")); })
+      .then(function (xml) {
+        var doc = new DOMParser().parseFromString(xml, "application/xml");
+        var entry = doc.querySelector("entry");
+        if (!entry) return;
+        var c = entry.querySelector("content");
+        var t = entry.querySelector("title");
+        var p = entry.querySelector("published");
+        var body = (c && c.textContent) ? c.textContent.trim() : "";
+        var title = (t && t.textContent) ? t.textContent.trim() : "";
+        var faceToken = title.split(/\s+/)[1] || "🙂";
+        var when = p ? Date.parse(p.textContent) : NaN;
+        if (body) content.textContent = body;
+        face.textContent = faceToken;
+        if (!isNaN(when)) {
+          published = when;
+          timeAgo.setAttribute("data-published", new Date(when).toISOString());
+          renderAgo();
+        }
+      })
+      .catch(function () {
+        /* leave whatever was there (SSR content, or keep "Loading…") */
+      });
+  }
+
+  refresh();
+  setInterval(renderAgo, 30000);
+  // Poll the feed every 2 minutes so open tabs surface new statuses
+  setInterval(refresh, 120000);
 })();

@@ -53,11 +53,9 @@
         <img alt="Avyukt" class="full no-hover" width="144" height="144" src="/images/avatar.png" />
       </div>
       <span id="polaroid-title">AVYUKT<br />INSTANT</span>
-      {% set status_feed = load_data(url="https://status.cafe/users/avyuktjs.atom", format="xml") %}
-      {% set status_entry = status_feed.feed.entry %}
-      <span id="statuscafe-content">{{ status_entry.content["#text"] | trim }}</span>
+      <span id="statuscafe-content">Loading…</span>
       <a href="https://status.cafe/users/avyuktjs" id="statuscafe-link" rel="external">
-        <span id="statuscafe-time-ago" data-published="{{ status_entry.published }}">{{ status_entry.published | date(format="%d %B %Y") }}</span> <span id="statuscafe-face">{{ (status_entry.title | split(pat=" "))[1] }}</span>
+        <span id="statuscafe-time-ago" data-published="">–</span> <span id="statuscafe-face">…</span>
       </a>
     </div>
   </div>

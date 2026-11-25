@@ -13,7 +13,12 @@
     {% else %}
       {% set icon_url = page.permalink ~ icon %}
     {% endif %}
-    <a class="grid-item" href="{{ page.permalink }}">
+    {% if page.extra.link is defined %}
+      {% set item_href = "/" ~ lang_prefix ~ page.extra.link ~ "/" %}
+    {% else %}
+      {% set item_href = page.permalink %}
+    {% endif %}
+    <a class="grid-item" href="{{ item_href }}">
       <img class="grid-item-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %}" alt="{{ page.title }} icon" src="{{ icon_url }}" width="104" height="104" loading="lazy" />
       <small>{{ page.title }}</small>
     </a>

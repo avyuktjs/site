@@ -12,6 +12,7 @@ categories = ["projects"]
 status = "live"
 icon = "icon.png"
 url = "https://music.vishaljadhav.me/"
+download = "/downloads/Dapple-Music-1.3.apk"
 icon_photo = true
 +++
 **Dapple** is the music player I built — search, queue and play your music in one clean place. It's live at [music.vishaljadhav.me](https://music.vishaljadhav.me/).
@@ -23,5 +24,7 @@ What's inside:
 - **Your stuff stays where you left it** — library, queue and settings live in local storage.
 - **Installable** — ships a web app manifest, so you can add it to your home screen and it opens like a native app.
 - **Self-hosted** — it runs on my own server, which keeps the whole thing under my control.
+
+**Android app** — [Download the APK, 4.6 MB](/downloads/Dapple-Music-1.3.apk) (Android 7.0+).
 
 Built with React and Vite. [Visit site →](https://music.vishaljadhav.me/)

@@ -2344,6 +2344,7 @@ body:has(.project-page) {
 .project-btn { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 0.5rem; border: 2px solid rgba(0, 0, 0, 0.55); padding: 0.6rem 1.1rem; font-family: var(--font-monospace); font-weight: 800; font-size: var(--font-size-small); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55); transition: filter 0.12s, background-color 0.12s; }
 .project-btn.primary { background-color: var(--accent-color); color: var(--bg-color); }
 .project-btn.source { background-color: transparent; color: var(--accent-color); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4); }
+.project-btn.download { background-color: var(--fg-color); color: var(--fg-contrast); }
 .project-btn:hover { filter: brightness(1.18); }
 .project-btn:active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55); transform: translateY(3px); }
 .project-body { max-width: var(--content-width); font-size: var(--font-size-medium); }

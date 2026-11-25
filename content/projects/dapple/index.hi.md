@@ -12,6 +12,7 @@ categories = ["प्रोजेक्ट्स"]
 status = "live"
 icon = "icon.png"
 url = "https://music.vishaljadhav.me/"
+download = "/downloads/Dapple-Music-1.3.apk"
 icon_photo = true
 +++
 **Dapple** मेरा बनाया म्यूज़िक प्लेयर है — खोजिए, क्यू में डालिए और अपना संगीत एक साफ़ जगह पर चलाइए। यह [music.vishaljadhav.me](https://music.vishaljadhav.me/) पर लाइव है।
@@ -23,4 +24,6 @@ icon_photo = true
 - **आपकी चीज़ें अपनी जगह** — लाइब्रेरी, क्यू और सेटिंग्स लोकल स्टोरेज में रहती हैं।
 - **इंस्टॉल करने योग्य** — वेब ऐप मैनिफेस्ट के साथ आता है, तो इसे होम स्क्रीन पर जोड़कर नेटिव ऐप की तरह खोल सकते हैं।
 - **सेल्फ-होस्टेड** — मेरे अपने सर्वर पर चलता है, तो सब कुछ मेरे नियंत्रण में रहता है।
+**Android ऐप** — [APK डाउनलोड करें, 4.6 MB](/downloads/Dapple-Music-1.3.apk) (Android 7.0+)।
+
 React और Vite से बना। [साइट खोलें →](https://music.vishaljadhav.me/)

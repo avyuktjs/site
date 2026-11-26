@@ -1195,7 +1195,7 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
 }
 
 /* Works icons: gentle hover, no raised border */
-#works + div #icons img.no-hover:hover { transform: scale(1.1); }
+#works + div #icons img.no-hover:hover { transform: scale(1.5); }
 
 #works + div #icons img {
   border-radius: 1rem;

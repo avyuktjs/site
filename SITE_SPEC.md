@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Who this is for (from https://vishy.dino.icu/)
+## 1. Who this is for (from https://vishaljadhav.me/)
 
 - **Real name:** Vishal Jadhav
 - **Alias (Axenide-style):** `Vishy` — use everywhere as brand. e.g. `Vishy` = Axenide, `Vishal Jadhav` = Adriano Tisera.

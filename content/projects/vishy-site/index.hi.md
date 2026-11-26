@@ -1,6 +1,6 @@
 +++
 weight = 10
-title = "vishy.dino.icu"
+title = "vishaljadhav.me"
 description = "वह साइट जिसे आप अभी देख रहे हैं।"
 date = 2026-10-14
 
@@ -12,12 +12,12 @@ categories = ["प्रोजेक्ट्स"]
 status = "live"
 icon = "/images/avatar.png"
 icon_photo = true
-url = "https://vishy.dino.icu"
+url = "https://vishaljadhav.me"
 source = "https://github.com/avyuktjs/site"
 +++
 
 
-**vishy.dino.icu** मेरावेब पर घर है — वही साइट जो आप अभी देख रहे हैं। यह [vishy.dino.icu](https://vishy.dino.icu/) पर लाइव है।
+**vishaljadhav.me** मेरावेब पर घर है — वही साइट जो आप अभी देख रहे हैं। यह [vishaljadhav.me](https://vishaljadhav.me/) पर लाइव है।
 
 इसमें क्या है:
 

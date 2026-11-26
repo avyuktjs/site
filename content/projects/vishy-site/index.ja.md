@@ -1,6 +1,6 @@
 +++
 weight = 10
-title = "vishy.dino.icu"
+title = "vishaljadhav.me"
 description = "今あなたが見ているこのサイトです。"
 date = 2026-10-14
 
@@ -12,12 +12,12 @@ categories = ["プロジェクト"]
 status = "live"
 icon = "/images/avatar.png"
 icon_photo = true
-url = "https://vishy.dino.icu"
+url = "https://vishaljadhav.me"
 source = "https://github.com/avyuktjs/site"
 +++
 
 
-**vishy.dino.icu** は私のウェブ上の家 — 今まさに見ているこのサイトです。[vishy.dino.icu](https://vishy.dino.icu/) で公開中。
+**vishaljadhav.me** は私のウェブ上の家 — 今まさに見ているこのサイトです。[vishaljadhav.me](https://vishaljadhav.me/) で公開中。
 
 中身はこんな感じです:
 

@@ -2188,7 +2188,7 @@ body {
   --glass-bg-2: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.5), calc(var(--accent-l) - var(--accent-l) * 0.7), var(--dim-opacity));
 }
 @media (prefers-color-scheme: dark) {
-  .projects-section:not([data-theme="light"]) {
+  :root:not([data-theme="light"]) .projects-section {
     --accent-color: hsl(var(--accent-dark-h) var(--accent-dark-s) var(--accent-dark-l));
     --accent-h: var(--accent-dark-h);
     --accent-s: var(--accent-dark-s);
@@ -2248,8 +2248,8 @@ body:has(.project-page) {
   background-attachment: fixed;
 }
 @media (prefers-color-scheme: light) {
-  body:has(.projects-section):not([data-theme="dark"]),
-  body:has(.project-page):not([data-theme="dark"]) {
+  :root:not([data-theme="dark"]) body:has(.projects-section),
+  :root:not([data-theme="dark"]) body:has(.project-page) {
     background-color: #cfc4e3;
     background-image:
       radial-gradient(ellipse 120% 90% at 50% -15%, hsla(var(--purple-h), 70%, 70%, 0.6), transparent 65%),
@@ -2309,7 +2309,7 @@ body:has(.project-page) {
   --glass-bg-2: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.5), calc(var(--accent-l) - var(--accent-l) * 0.7), var(--dim-opacity));
 }
 @media (prefers-color-scheme: dark) {
-  .project-hero:not([data-theme="light"]) {
+  :root:not([data-theme="light"]) .project-hero {
     --accent-color: hsl(var(--accent-dark-h) var(--accent-dark-s) var(--accent-dark-l));
     --accent-h: var(--accent-dark-h);
     --accent-s: var(--accent-dark-s);

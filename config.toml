@@ -82,6 +82,35 @@ x = "https://x.com/yepskew"
 discord = "https://discord.com/users/1269984634771607616"
 email = "04vishal.com@gmail.com"
 
+# SEO / structured data
+seo_title = "Avyukt Sehgal — Teenage Developer from Nagpur"
+seo_description = "Avyukt Sehgal (avyuktjs) is a teenage developer from Nagpur, India. He builds things for the web with JavaScript and TypeScript, runs Arch Linux, and makes weird personal projects."
+job_title = "Teenage developer"
+alternate_names = ["Avyukt", "avyuktjs", "yepskew"]
+knows_about = [
+  "JavaScript",
+  "TypeScript",
+  "Web development",
+  "React",
+  "Node.js",
+  "Linux",
+  "Arch Linux",
+  "WebSockets",
+  "Self-hosting",
+]
+same_as = [
+  "https://github.com/avyuktjs",
+  "https://codeberg.org/avyuktjs",
+  "https://x.com/yepskew",
+  "https://bsky.app/profile/avyuktjs.dino.icu",
+  "https://matrix.to/#/@avyuktjs:nagpur.chat",
+  "https://status.cafe/users/avyuktjs",
+]
+# Paste the token from Search Console → Settings → Ownership verification → HTML tag.
+google_site_verification = ""
+# Optional: Bing Webmaster Tools verification token.
+bing_site_verification = ""
+
 [translations]
 skip_to_content = "Skip to Main Content"
 toggle_sidebar = "Toggle Sidebar"
@@ -155,6 +184,7 @@ home_kicker = "Nagpur, India · Student · Open to collabs"
 home_bio_1 = "Teenage developer from Nagpur. JavaScript, web stuff, and"
 home_bio_arch = "(and breaking it sometimes)."
 home_bio_known = "You might know me as <strong>avyuktjs</strong>."
+hero_full_name = "Avyukt Sehgal · also known as avyuktjs"
 about_me = "About Me ↓"
 home_about_intro = "Thing I hate doing the most; telling about myself."
 home_nagpur_lead = "I’m from Nagpur, India."
@@ -285,6 +315,7 @@ home_kicker = "Nagpur, India · Estudiante · Abierto a colaboraciones"
 home_bio_1 = "Desarrollador adolescente de Nagpur. JavaScript, la web, y"
 home_bio_arch = "(y rompiéndolo a veces)."
 home_bio_known = "Tal vez me conozcas como <strong>avyuktjs</strong>."
+hero_full_name = "Avyukt Sehgal · también conocido como avyuktjs"
 about_me = "Sobre mí ↓"
 home_about_intro = "Lo que más odio hacer; hablar de mí mismo."
 home_nagpur_lead = "Soy de Nagpur, India."
@@ -415,6 +446,7 @@ home_kicker = "नागपुर, भारत · छात्र · सहय�
 home_bio_1 = "नागपुर का किशोर डेवलपर। JavaScript, वेब और"
 home_bio_arch = "(और कभी-कभी इसे तोड़ देता हूँ)."
 home_bio_known = "आप मुझे शायद <strong>avyuktjs</strong> के नाम से जानते होंगे।"
+hero_full_name = "Avyukt Sehgal · avyuktjs के नाम से भी जाना जाता है"
 about_me = "परिचय ↓"
 home_about_intro = "जो काम सबसे ज़्यादा नापसंद है; अपने बारे में बताना।"
 home_nagpur_lead = "मैं नागपुर, भारत से हूँ।"
@@ -545,6 +577,7 @@ home_kicker = "インド・ナーグプル · 学生 · コラボ歓迎"
 home_bio_1 = "ナーグプル出身の10代開発者。JavaScriptとWebなもの、そして"
 home_bio_arch = "（ときどき壊しています）。"
 home_bio_known = "もしかすると <strong>avyuktjs</strong> としてご存知かもしれません。"
+hero_full_name = "Avyukt Sehgal · avyuktjs としても知られています"
 about_me = "私について ↓"
 home_about_intro = "一番苦手なこと。それは自分のことを話すこと。"
 home_nagpur_lead = "インドのナーグプル出身です。"

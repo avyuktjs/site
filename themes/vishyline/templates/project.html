@@ -1,5 +1,35 @@
 {% extends "base.html" %}
 
+{% block structured_data %}
+{{ super() }}
+{% set project_icon = page.extra.icon | default(value="/images/avatar.png") %}
+{% if project_icon is matching(pat="^/") %}
+  {% set_global project_image = config.base_url ~ project_icon %}
+{% else %}
+  {% set_global project_image = page.permalink ~ project_icon %}
+{% endif %}
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": "{{ page.permalink }}#project",
+  "mainEntityOfPage": {"@id": "{{ page.permalink }}#webpage"},
+  "name": {{ page.title | json_encode | safe }},
+  "description": {{ page.description | default(value=config.description) | json_encode | safe }},
+  "url": "{{ page.permalink }}",
+  "image": "{{ project_image }}",
+  "author": {"@id": "{{ config.base_url }}/#person"},
+  "creator": {"@id": "{{ config.base_url }}/#person"},
+  {% if page.date %}"dateCreated": "{{ page.date }}",{% endif %}
+  {% if page.updated %}"dateModified": "{{ page.updated }}",{% endif %}
+  "inLanguage": {{ current_lang | json_encode | safe }},
+  "isPartOf": {"@id": "{{ config.base_url }}/#website"},
+  "isAccessibleForFree": true{% if page.extra.url %},
+  "sameAs": ["{{ page.extra.url }}"]{% endif %}{% if page.extra.source %},
+  "codeRepository": "{{ page.extra.source }}"{% endif %}{% if page.taxonomies.tags %},
+  "keywords": [{% for tag in page.taxonomies.tags %}{{ tag | json_encode | safe }}{% if not loop.last %}, {% endif %}{% endfor %}]{% endif %}
+}</script>
+{% endblock structured_data %}
+
 {% block content %}
 <article class="project-page">
   {% set icon = page.extra.icon | default(value="/images/avatar.png") %}

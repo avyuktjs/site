@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Search index files are data, not pages.
+Disallow: /search_index.
+
+Sitemap: {{ get_url(path="sitemap.xml") }}

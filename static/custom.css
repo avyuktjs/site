@@ -1194,52 +1194,8 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
   margin: 0;
 }
 
-/* ============================================================
-   Works — compact home card
-   ============================================================ */
-.home-works-card {
-  background-color: var(--bg-muted-1);
-  outline: 0.0625rem solid var(--bg-muted-2);
-  border-radius: 0.75rem;
-  box-shadow: var(--edge-highlight), var(--shadow-glass);
-  padding: 1.25rem;
-}
-.home-works-desc { margin: 0 0 1rem; color: var(--fg-color); opacity: 0.85; }
-.home-works-icons {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-block-end: 1.25rem;
-}
-.home-works-icon {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.25rem;
-  border-radius: 0.5rem;
-  text-decoration: none;
-  color: var(--fg-color);
-  transition: background-color 0.15s;
-}
-.home-works-icon:hover { background-color: var(--bg-muted-2); text-decoration: none; }
-.home-works-icon img {
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  object-fit: cover;
-  border-radius: 0.75rem;
-  box-shadow: var(--edge-highlight), var(--shadow);
-}
-.home-works-icon img.pixels { image-rendering: pixelated; }
-.home-works-icon span {
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-semi-bold);
-  text-align: center;
-  line-height: 1.2;
-}
-@media (max-width: 480px) {
-  .home-works-icons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* Works icons: gentle hover, no raised border */
+#works + div #icons img.no-hover:hover { transform: scale(1.1); }
 
 /* Player: cover art fallback (theme styles the rest, daudix look) */
 #player #cover { object-fit: cover; background-color: var(--bg-muted-1); }

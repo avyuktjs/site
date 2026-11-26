@@ -19,31 +19,51 @@
   style="--accent-light-h:270;--accent-light-s:16%;--accent-light-l:46%;
          --accent-dark-h:284;--accent-dark-s:28%;--accent-dark-l:74%">
 <head>
-{% set seo_title = config.title %}
-{% set seo_description = config.description %}
+{% set_global is_home = false %}
+{% if current_url is defined and current_url == config.base_url ~ "/" ~ lang_prefix %}{% set_global is_home = true %}{% endif %}
+{% set seo_title = config.extra.seo_title %}
+{% set seo_description = config.extra.seo_description | default(value=config.description) %}
+{% set seo_image_alt = config.extra.real_name ~ " — " ~ config.extra.job_title %}
 {% set seo_type = "website" %}
 {% set seo_image = get_url(path=config.extra.seo_image) %}
-{% if page is defined %}
-  {% set_global seo_title = page.title ~ " · " ~ config.title %}
+{% set page_type = "WebPage" %}
+{% set_global has_cover = false %}
+{% if is_home %}
+  {% if section is defined and section.extra is defined and section.extra.seo_title %}{% set_global seo_title = section.extra.seo_title %}{% endif %}
+  {% if section is defined and section.description %}{% set_global seo_description = section.description %}{% endif %}
+  {% set_global page_type = "ProfilePage" %}
+{% elif page is defined %}
+  {% set_global seo_title = page.title ~ " · " ~ config.extra.real_name %}
   {% if page.description %}{% set_global seo_description = page.description %}{% endif %}
   {% set_global seo_type = "article" %}
-  {% if page.extra.cover is defined %}{% set_global seo_image = page.permalink ~ page.extra.cover %}{% endif %}
-{% elif section is defined and section.path != "/" ~ feed_prefix %}
-  {% set_global seo_title = section.title ~ " · " ~ config.title %}
+  {% if page.extra.cover is defined %}
+    {% set_global seo_image = page.permalink ~ page.extra.cover %}
+    {% set_global has_cover = true %}
+    {% if page.extra.cover_alt is defined %}{% set_global seo_image_alt = page.extra.cover_alt %}{% endif %}
+  {% endif %}
+{% elif section is defined %}
+  {% set_global seo_title = section.title ~ " · " ~ config.extra.real_name %}
   {% if section.description %}{% set_global seo_description = section.description %}{% endif %}
+  {% set_global page_type = "CollectionPage" %}
 {% elif term is defined %}
   {% set taxonomy_title = taxonomy.name | title %}
-  {% set_global seo_title = term.name ~ " · " ~ taxonomy_title ~ " · " ~ config.title %}
+  {% set_global seo_title = term.name ~ " · " ~ taxonomy_title ~ " · " ~ config.extra.real_name %}
   {% set_global seo_description = "Posts filed under " ~ term.name ~ "." %}
+  {% set_global page_type = "CollectionPage" %}
 {% elif taxonomy is defined %}
   {% set taxonomy_title = taxonomy.name | title %}
-  {% set_global seo_title = taxonomy_title ~ " · " ~ config.title %}
+  {% set_global seo_title = taxonomy_title ~ " · " ~ config.extra.real_name %}
+  {% set_global seo_description = "Browse every " ~ taxonomy.name ~ " on " ~ config.title ~ "." %}
+  {% set_global page_type = "CollectionPage" %}
 {% endif %}
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{{ seo_title }}</title>
 <meta name="description" content="{{ seo_description }}" />
+{% block robots_meta %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{% endblock robots_meta %}
 {% if current_url is defined %}<link rel="canonical" href="{{ current_url }}" />{% endif %}
+{% if config.extra.google_site_verification %}<meta name="google-site-verification" content="{{ config.extra.google_site_verification }}" />{% endif %}
+{% if config.extra.bing_site_verification %}<meta name="msvalidate.01" content="{{ config.extra.bing_site_verification }}" />{% endif %}
 {% if current_lang == "es" %}{% set og_locale = "es_ES" %}{% elif current_lang == "hi" %}{% set og_locale = "hi_IN" %}{% elif current_lang == "ja" %}{% set og_locale = "ja_JP" %}{% else %}{% set og_locale = "en_US" %}{% endif %}
 {% if lang_links | length > 0 %}
 <link rel="alternate" hreflang="en" href="{{ en_url }}" />
@@ -56,17 +76,33 @@
 <meta name="theme-color" content="#7c3aed" />
 <meta property="og:site_name" content="{{ config.title }}" />
 <meta property="og:locale" content="{{ og_locale }}" />
+{% for t in lang_links %}{% if t.lang != current_lang %}
+<meta property="og:locale:alternate" content="{% if t.lang == "es" %}es_ES{% elif t.lang == "hi" %}hi_IN{% elif t.lang == "ja" %}ja_JP{% else %}en_US{% endif %}" />
+{% endif %}{% endfor %}
 <meta property="og:type" content="{{ seo_type }}" />
 <meta property="og:title" content="{{ seo_title }}" />
 <meta property="og:description" content="{{ seo_description }}" />
 {% if current_url is defined %}<meta property="og:url" content="{{ current_url }}" />{% endif %}
 <meta property="og:image" content="{{ seo_image }}" />
-<meta property="og:image:alt" content="Avyukt — teenage developer from Nagpur" />
+<meta property="og:image:secure_url" content="{{ seo_image }}" />
+{% if not has_cover %}
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+{% endif %}
+<meta property="og:image:alt" content="{{ seo_image_alt }}" />
+{% if page is defined and page.date %}<meta property="article:published_time" content="{{ page.date }}" />
+{% endif %}{% if page is defined and page.updated %}<meta property="article:modified_time" content="{{ page.updated }}" />
+{% endif %}{% if seo_type == "article" %}<meta property="article:author" content="{{ config.base_url }}" />
+{% endif %}{% if page is defined and page.taxonomies.categories %}<meta property="article:section" content="{{ page.taxonomies.categories | first }}" />
+{% endif %}{% if page is defined and page.taxonomies.tags %}{% for tag in page.taxonomies.tags %}<meta property="article:tag" content="{{ tag }}" />
+{% endfor %}{% endif %}
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="{{ config.extra.twitter_handle }}" />
 <meta name="twitter:creator" content="{{ config.extra.twitter_handle }}" />
 <meta name="twitter:title" content="{{ seo_title }}" />
 <meta name="twitter:description" content="{{ seo_description }}" />
 <meta name="twitter:image" content="{{ seo_image }}" />
+<meta name="twitter:image:alt" content="{{ seo_image_alt }}" />
 {% set feed_base = feed_prefix %}
 {% if term is defined %}
   {% set_global feed_base = feed_prefix ~ taxonomy.name ~ "/" ~ term.slug ~ "/" %}
@@ -75,6 +111,9 @@
 {% endif %}
 <link rel="alternate" type="application/rss+xml" title="{{ seo_title }} RSS" href="{{ get_url(path=feed_base ~ 'rss.xml', trailing_slash=false) }}" />
 <link rel="alternate" type="application/atom+xml" title="{{ seo_title }} Atom" href="{{ get_url(path=feed_base ~ 'atom.xml', trailing_slash=false) }}" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="{{ get_url(path='sitemap.xml') }}" />
+{% for link in config.extra.same_as %}<link rel="me" href="{{ link }}" />
+{% endfor %}
 <link rel="manifest" href="{{ get_url(path='site.webmanifest') }}" />
 <link rel="icon" href="{{ get_url(path='images/avatar-256.png') }}" sizes="256x256" type="image/png" />
 <link rel="apple-touch-icon" href="{{ get_url(path='images/avatar-256.png') }}" />
@@ -112,11 +151,76 @@
 {% block structured_data %}
 <script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "{{ config.title }}",
-  "url": "{{ config.base_url }}",
-  "description": "{{ config.description }}"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ config.base_url }}/#person",
+      "name": {{ config.extra.real_name | json_encode | safe }},
+      "givenName": "Avyukt",
+      "familyName": "Sehgal",
+      "alternateName": [{% for name in config.extra.alternate_names %}{{ name | json_encode | safe }}{% if not loop.last %}, {% endif %}{% endfor %}],
+      "url": "{{ config.base_url }}/",
+      "image": {"@type": "ImageObject", "url": "{{ get_url(path='images/avatar-256.png') }}", "width": 256, "height": 256},
+      "description": {{ config.extra.seo_description | json_encode | safe }},
+      "jobTitle": {{ config.extra.job_title | json_encode | safe }},
+      "email": {{ config.extra.email | json_encode | safe }},
+      "address": {"@type": "PostalAddress", "addressLocality": "Nagpur", "addressRegion": "Maharashtra", "addressCountry": "IN"},
+      "homeLocation": {"@type": "Place", "name": {{ config.extra.location | json_encode | safe }}},
+      "nationality": {"@type": "Country", "name": "India"},
+      "knowsAbout": [{% for topic in config.extra.knows_about %}{{ topic | json_encode | safe }}{% if not loop.last %}, {% endif %}{% endfor %}],
+      "sameAs": [{% for link in config.extra.same_as %}{{ link | json_encode | safe }}{% if not loop.last %}, {% endif %}{% endfor %}]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ config.base_url }}/#website",
+      "url": "{{ config.base_url }}/",
+      "name": {{ config.title | json_encode | safe }},
+      "alternateName": {{ config.extra.real_name | json_encode | safe }},
+      "description": {{ config.description | json_encode | safe }},
+      "inLanguage": {{ current_lang | json_encode | safe }},
+      "publisher": {"@id": "{{ config.base_url }}/#person"},
+      "copyrightHolder": {"@id": "{{ config.base_url }}/#person"}
+    },
+    {
+      "@type": "{{ page_type }}",
+      "@id": "{% if current_url is defined %}{{ current_url }}{% else %}{{ config.base_url }}/{% endif %}#webpage",
+      "url": "{% if current_url is defined %}{{ current_url }}{% else %}{{ config.base_url }}/{% endif %}",
+      "name": {{ seo_title | json_encode | safe }},
+      "description": {{ seo_description | json_encode | safe }},
+      "isPartOf": {"@id": "{{ config.base_url }}/#website"},
+      "about": {"@id": "{{ config.base_url }}/#person"},
+      {% if is_home %}"mainEntity": {"@id": "{{ config.base_url }}/#person"},{% endif %}
+      "primaryImageOfPage": {"@type": "ImageObject", "url": "{{ seo_image }}"},
+      "inLanguage": {{ current_lang | json_encode | safe }}{% if page is defined and page.date %},
+      "datePublished": "{{ page.date }}"{% endif %}{% if page is defined and page.updated %},
+      "dateModified": "{{ page.updated }}"{% endif %}{% if not is_home and current_url is defined %},
+      "breadcrumb": {"@id": "{{ current_url }}#breadcrumb"}{% endif %}
+    }
+  ]
 }</script>
+{% if not is_home and current_url is defined %}
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "{{ current_url }}#breadcrumb",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ config.base_url }}/{{ lang_prefix }}"}
+    {% if page is defined %}
+      {% for component in page.components %}
+        {% set crumb_position = loop.index + 1 %}
+        ,{"@type": "ListItem", "position": {{ crumb_position }}, "name": {% if loop.last %}{{ page.title | json_encode | safe }}{% else %}{{ component | replace(from="-", to=" ") | title | json_encode | safe }}{% endif %}, "item": {% if loop.last %}"{{ page.permalink }}"{% else %}"{{ config.base_url }}/{{ lang_prefix }}{{ component }}/"{% endif %}}
+      {% endfor %}
+    {% elif section is defined and section.path != "/" ~ lang_prefix %}
+      ,{"@type": "ListItem", "position": 2, "name": {{ section.title | json_encode | safe }}, "item": "{{ section.permalink }}"}
+    {% elif term is defined %}
+      ,{"@type": "ListItem", "position": 2, "name": {{ taxonomy.name | title | json_encode | safe }}, "item": "{{ config.base_url }}/{{ lang_prefix }}{{ taxonomy.name }}/"}
+      ,{"@type": "ListItem", "position": 3, "name": {{ term.name | json_encode | safe }}, "item": "{{ term.permalink }}"}
+    {% elif taxonomy is defined %}
+      ,{"@type": "ListItem", "position": 2, "name": {{ taxonomy.name | title | json_encode | safe }}, "item": "{{ config.base_url }}/{{ lang_prefix }}{{ taxonomy.name }}/"}
+    {% endif %}
+  ]
+}</script>
+{% endif %}
 {% endblock structured_data %}
 </head>
 <body>

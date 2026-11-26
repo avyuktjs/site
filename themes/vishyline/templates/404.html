@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% block robots_meta %}<meta name="robots" content="noindex, follow" />{% endblock robots_meta %}
+
 {% block content %}
 <section class="error-page" aria-labelledby="missing-page-title">
   <p class="hero-kicker">HTTP 404</p>

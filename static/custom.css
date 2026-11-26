@@ -409,7 +409,7 @@ article img[data-lightbox] { cursor: zoom-in; }
 /* ============================================================
    Hero name — retro-wave pixel treatment (axeni-style)
    ============================================================ */
-#avyukt-jadhav {
+#avyukt-sehgal {
   position: relative;
   display: inline-block;
   font-family: "Bytesized", ui-monospace, monospace;
@@ -427,10 +427,10 @@ article img[data-lightbox] { cursor: zoom-in; }
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   text-shadow: none;
 }
-#avyukt-jadhav:hover { transform: scale(1.06); }
+#avyukt-sehgal:hover { transform: scale(1.06); }
 
 /* black comic outline + long drop shadow (em-based so it scales) */
-#avyukt-jadhav::before {
+#avyukt-sehgal::before {
   content: attr(data-text);
   position: absolute;
   inset-block-start: 0.1em;
@@ -445,7 +445,7 @@ article img[data-lightbox] { cursor: zoom-in; }
 }
 
 /* violet gradient fill */
-#avyukt-jadhav::after {
+#avyukt-sehgal::after {
   content: attr(data-text);
   position: absolute;
   inset-block-start: 0.1em;
@@ -466,9 +466,9 @@ article img[data-lightbox] { cursor: zoom-in; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #avyukt-jadhav { filter: none; }
-  #avyukt-jadhav::before { display: none; }
-  #avyukt-jadhav { color: var(--accent-color); }
+  #avyukt-sehgal { filter: none; }
+  #avyukt-sehgal::before { display: none; }
+  #avyukt-sehgal { color: var(--accent-color); }
 }
 
 /* Keep the hero kicker on one line */

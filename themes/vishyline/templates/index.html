@@ -4,21 +4,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bytesized&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="{{ get_url(path='images/avatar-256.png') }}" />
 <script defer src="{{ get_url(path='js/wave.js', cachebust=true) }}"></script>
 {% endblock head_extra %}
-
-{% block structured_data %}
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "{{ config.extra.real_name }}",
-  "alternateName": "{{ config.extra.alias }}",
-  "url": "{{ config.base_url }}",
-  "image": "{{ get_url(path='images/avatar-256.png') }}",
-  "homeLocation": {"@type": "Place", "name": "{{ config.extra.location }}"},
-  "sameAs": ["{{ config.extra.github }}", "{{ config.extra.codeberg }}", "{{ config.extra.x }}", "{{ config.extra.discord }}"]
-}</script>
-{% endblock structured_data %}
 
 {% block content %}
 <svg class="retro-wave-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;inline-size:0;block-size:0">
@@ -36,7 +24,8 @@
 <div class="hero-v2">
   <div class="hero-main">
     <p class="hero-kicker"><span id="online-indicator"><i class="icon" aria-hidden="true"></i><span id="online-indicator-text">{{ trans(key="presence_offline", lang=current_lang) }}</span></span> · {{ trans(key="home_kicker", lang=current_lang) }}</p>
-    <h1 id="avyukt-jadhav" data-text="Avy">Avy</h1>
+    <h1 id="avyukt-sehgal" data-text="Avyukt">Avyukt</h1>
+    <p class="hero-name-tag">{{ trans(key="hero_full_name", lang=current_lang) }}</p>
     <p class="hero-bio">{{ trans(key="home_bio_1", lang=current_lang) }}<br>
       <strong>Arch Linux</strong> {{ trans(key="home_bio_arch", lang=current_lang) }}<br>
       {{ trans(key="home_bio_known", lang=current_lang) | safe }}</p>
@@ -50,7 +39,7 @@
     <div id="polaroid">
       <div id="polaroid-shine"></div>
       <div id="polaroid-photo">
-        <img alt="Avyukt" class="full no-hover" width="144" height="144" src="/images/avatar.png" />
+        <img alt="Avyukt Sehgal" class="full no-hover" width="144" height="144" src="/images/avatar-256.png" fetchpriority="high" />
       </div>
       <span id="polaroid-title">AVYUKT<br />INSTANT</span>
       <span id="statuscafe-content">Loading…</span>
@@ -143,7 +132,7 @@
   <div class="online-column">
       <div class="online-card player-card player online" id="player">
         <div id="cover-container">
-          <picture><img id="cover" width="64" height="64" class="has-alpha no-hover" src="/images/avatar.png" alt="" /></picture>
+          <picture><img id="cover" width="64" height="64" class="has-alpha no-hover" src="/images/avatar-256.png" alt="" loading="lazy" /></picture>
         </div>
         <div id="player-info">
           <div id="player-status"><span id="now-playing">{{ trans(key="player_now_playing", lang=current_lang) }}</span><span id="last-played">{{ trans(key="player_last_played", lang=current_lang) }}</span></div>

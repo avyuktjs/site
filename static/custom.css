@@ -2151,55 +2151,73 @@ body {
 .buttons .dropdown a[aria-current="page"] { background-color: var(--bg-muted-1); font-weight: var(--font-weight-semi-bold); }
 
 /* ============================================================
-   Projects — daudix.one/design vibe: dotted tinted panel and
-   media-grid tiles (icon on top, name below), purple hues
+   Projects — always-dark violet lab, distinct from the rest of the site
    ============================================================ */
-.projects-section {
+body:has(.projects-section),
+body:has(.project-page) {
+  --fg-color: #f5f3ff;
+  --fg-contrast: #120b20;
+  --fg-muted-1: rgba(233, 226, 255, 0.62);
+  --fg-muted-2: rgba(233, 226, 255, 0.78);
+  --accent-color: #c084fc;
+  --accent-h: 270;
+  --accent-s: 95%;
+  --accent-l: 75%;
+  --bg-color: #0d0819;
+  --bg-muted-1: rgba(168, 85, 247, 0.12);
+  --bg-muted-2: rgba(168, 85, 247, 0.22);
+  --glass-bg-1: rgba(24, 12, 45, 0.6);
+  --glass-bg-2: rgba(30, 16, 54, 0.75);
+  --edge-highlight: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.08);
+  --shadow-glass: 0 1.25rem 3rem -1.25rem rgba(0, 0, 0, 0.85);
+  background-color: #0d0819;
+  background-image:
+    radial-gradient(ellipse 100% 70% at 50% -10%, rgba(168, 85, 247, 0.38), transparent 62%),
+    radial-gradient(ellipse 55% 40% at 95% 5%, rgba(236, 72, 153, 0.18), transparent 65%),
+    radial-gradient(circle, rgba(196, 181, 253, 0.14) 1px, transparent 1.3px),
+    linear-gradient(165deg, #160c2b 0%, #0d0718 55%, #07040e 100%);
+  background-size: auto, auto, 1.5rem 1.5rem, auto;
+  background-position: top center, top right, top left, top left;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+.projects-title,
+.project-hero h1.projects-title {
+  background-image: linear-gradient(100deg, #c084fc 0%, #f0abfc 55%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: rgba(0, 0, 0, 0);
+  filter: drop-shadow(0 0 1.25rem rgba(192, 132, 252, 0.35));
+}
+
+.projects-section,
+.project-hero {
   border-radius: 1.25rem 1.25rem calc(var(--rounded-corner) + 2rem) calc(var(--rounded-corner) + 2rem);
-  outline: 0.0625rem solid var(--bg-muted-2);
-  box-shadow: var(--edge-highlight), var(--shadow-glass);
-  margin-block-start: 1.75rem;
-  padding: 2rem 1.5rem;
-  background-image: radial-gradient(circle, var(--dot, var(--bg-muted-2)) 0.0625rem, rgba(0, 0, 0, 0) 0.0625rem), linear-gradient(to bottom right, var(--bg-color) 50%, var(--bg-muted-1), var(--bg-muted-2));
+  outline: 0.0625rem solid rgba(168, 85, 247, 0.28);
+  box-shadow: var(--edge-highlight), var(--shadow-glass), 0 0 3rem -1rem rgba(168, 85, 247, 0.4);
+  background-image:
+    radial-gradient(circle, rgba(196, 181, 253, 0.16) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(160deg, rgba(38, 20, 70, 0.88) 0%, rgba(16, 9, 30, 0.94) 55%, rgba(9, 5, 18, 0.96) 100%);
   background-size: 1rem 1rem, auto;
-  --accent-color: hsl(var(--accent-light-h) var(--accent-light-s) var(--accent-light-l));
-  --accent-h: var(--accent-light-h);
-  --accent-s: var(--accent-light-s);
-  --accent-l: var(--accent-light-l);
-  --bg-color: hsl(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.6), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.8));
-  --fg-muted-1: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) - var(--accent-l) * 0.85), var(--fg-muted-1-opacity));
-  --fg-muted-2: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) - var(--accent-l) * 0.85), var(--fg-muted-2-opacity));
-  --glass-bg-1: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.7), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.9), var(--dim-opacity));
-  --glass-bg-2: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.6), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.8), var(--dim-opacity));
-  --accent-highlight: hsla(var(--accent-h), var(--accent-s), var(--accent-l), var(--disabled-opacity));
-  --bg-muted-1: hsla(var(--accent-h), var(--accent-s), var(--accent-l), var(--color-opacity-1));
-  --bg-muted-2: hsla(var(--accent-h), var(--accent-s), var(--accent-l), var(--color-opacity-2));
-  --dot: var(--bg-muted-2);
+  --accent-color: #c084fc;
+  --fg-color: #f5f3ff;
+  --fg-muted-1: rgba(233, 226, 255, 0.62);
+  --fg-muted-2: rgba(233, 226, 255, 0.78);
+  --bg-muted-1: rgba(168, 85, 247, 0.12);
+  --bg-muted-2: rgba(168, 85, 247, 0.22);
 }
-[data-theme="dark"] .projects-section {
-  --accent-color: hsl(var(--accent-dark-h) var(--accent-dark-s) var(--accent-dark-l));
-  --accent-h: var(--accent-dark-h);
-  --accent-s: var(--accent-dark-s);
-  --accent-l: var(--accent-dark-l);
-  --bg-color: hsl(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.7), calc(var(--accent-l) - var(--accent-l) * 0.9));
-  --fg-muted-1: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.85), var(--fg-muted-1-opacity));
-  --fg-muted-2: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.85), var(--fg-muted-2-opacity));
-  --glass-bg-1: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.6), calc(var(--accent-l) - var(--accent-l) * 0.8), var(--dim-opacity));
-  --glass-bg-2: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.5), calc(var(--accent-l) - var(--accent-l) * 0.7), var(--dim-opacity));
+.projects-section { margin-block-start: 1.75rem; padding: 2rem 1.5rem; }
+.project-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+  margin-block-end: 1.75rem;
+  text-align: center;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .projects-section {
-    --accent-color: hsl(var(--accent-dark-h) var(--accent-dark-s) var(--accent-dark-l));
-    --accent-h: var(--accent-dark-h);
-    --accent-s: var(--accent-dark-s);
-    --accent-l: var(--accent-dark-l);
-    --bg-color: hsl(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.7), calc(var(--accent-l) - var(--accent-l) * 0.9));
-    --fg-muted-1: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.85), var(--fg-muted-1-opacity));
-    --fg-muted-2: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.85), var(--fg-muted-2-opacity));
-    --glass-bg-1: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.6), calc(var(--accent-l) - var(--accent-l) * 0.8), var(--dim-opacity));
-    --glass-bg-2: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.5), calc(var(--accent-l) - var(--accent-l) * 0.7), var(--dim-opacity));
-  }
-}
+
 .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; text-align: center; }
 .grid-item {
   display: flex;
@@ -2207,120 +2225,45 @@ body {
   align-items: center;
   gap: 0.75rem;
   border-radius: calc(var(--rounded-corner) + 1rem);
+  outline: 0.0625rem solid rgba(168, 85, 247, 0.18);
+  background-color: rgba(168, 85, 247, 0.06);
   padding: 1.75rem 1rem;
   line-height: 0;
   text-decoration: none;
   transition: background-color var(--transition), box-shadow var(--transition), transform var(--transition-bezier);
 }
-.grid-item:hover { backdrop-filter: blur(0.25rem); -webkit-backdrop-filter: blur(0.25rem); box-shadow: var(--edge-highlight); background-color: var(--bg-muted-1); text-decoration: none; }
+.grid-item:hover {
+  background-color: rgba(168, 85, 247, 0.16);
+  box-shadow: 0 0 0 0.0625rem rgba(192, 132, 252, 0.5), 0 0.75rem 2rem -0.75rem rgba(168, 85, 247, 0.5);
+  text-decoration: none;
+}
 .grid-item:active { transform: var(--active); }
-.grid-item-icon { display: inline-block; inline-size: 7rem; block-size: 7rem; object-fit: cover; border-radius: 1.5rem; box-shadow: var(--edge-highlight), var(--shadow); transition: transform var(--transition-bezier); }
+.grid-item-icon {
+  display: inline-block;
+  inline-size: 7rem;
+  block-size: 7rem;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  box-shadow: 0 0.5rem 1.5rem -0.5rem rgba(0, 0, 0, 0.85), 0 0 0 0.0625rem rgba(255, 255, 255, 0.1);
+  transition: transform var(--transition-bezier);
+}
 .grid-item-icon.pixels { image-rendering: pixelated; }
 .grid-item:hover .grid-item-icon { transform: scale(1.1); }
-.grid-item small { display: block; font-size: var(--font-size-medium); font-weight: var(--font-weight-semi-bold); line-height: 1.2; color: var(--fg-color); }
+.grid-item small {
+  display: block;
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-semi-bold);
+  line-height: 1.2;
+  color: #f5f3ff;
+  text-shadow: 0 0 0.75rem rgba(192, 132, 252, 0.4);
+}
 @media (max-width: 560px) {
   .media-grid { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
   .grid-item-icon { inline-size: 5rem; block-size: 5rem; }
 }
 
-body:has(.projects-section),
-body:has(.project-page) {
-  background-color: #191024;
-  background-image:
-    radial-gradient(ellipse 120% 90% at 50% -15%, hsla(var(--purple-h), 60%, 55%, 0.5), transparent 65%),
-    radial-gradient(circle, hsla(265, 60%, 75%, 0.09) 1px, transparent 1.3px),
-    linear-gradient(165deg, hsl(262 46% 15%) 0%, hsl(266 52% 10%) 55%, hsl(268 48% 7%) 100%);
-  background-size: auto, 1.5rem 1.5rem, auto;
-  background-position: top center, top left, top left;
-  background-repeat: no-repeat, repeat, no-repeat;
-  background-attachment: fixed;
-}
-[data-theme="light"] body:has(.projects-section),
-[data-theme="light"] body:has(.project-page) {
-  background-color: #cfc4e3;
-  background-image:
-    radial-gradient(ellipse 120% 90% at 50% -15%, hsla(var(--purple-h), 70%, 70%, 0.6), transparent 65%),
-    radial-gradient(circle, hsla(265, 60%, 20%, 0.13) 1px, transparent 1.3px),
-    linear-gradient(165deg, hsl(260 42% 82%) 0%, hsl(264 46% 74%) 55%, hsl(264 42% 66%) 100%);
-  background-size: auto, 1.5rem 1.5rem, auto;
-  background-position: top center, top left, top left;
-  background-repeat: no-repeat, repeat, no-repeat;
-  background-attachment: fixed;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) body:has(.projects-section),
-  :root:not([data-theme="dark"]) body:has(.project-page) {
-    background-color: #cfc4e3;
-    background-image:
-      radial-gradient(ellipse 120% 90% at 50% -15%, hsla(var(--purple-h), 70%, 70%, 0.6), transparent 65%),
-      radial-gradient(circle, hsla(265, 60%, 20%, 0.13) 1px, transparent 1.3px),
-      linear-gradient(165deg, hsl(260 42% 82%) 0%, hsl(264 46% 74%) 55%, hsl(264 42% 66%) 100%);
-    background-size: auto, 1.5rem 1.5rem, auto;
-    background-position: top center, top left, top left;
-    background-repeat: no-repeat, repeat, no-repeat;
-    background-attachment: fixed;
-  }
-}
-
 /* Project detail page */
 .project-breadcrumb { margin-block-end: 1rem; font-size: var(--font-size-small); }
-.project-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  border-radius: 1.25rem 1.25rem calc(var(--rounded-corner) + 2rem) calc(var(--rounded-corner) + 2rem);
-  outline: 0.0625rem solid var(--bg-muted-2);
-  box-shadow: var(--edge-highlight), var(--shadow-glass);
-  padding: 2rem 1.5rem;
-  margin-block-end: 1.75rem;
-  text-align: center;
-  background-image: radial-gradient(circle, var(--dot, var(--bg-muted-2)) 0.0625rem, rgba(0, 0, 0, 0) 0.0625rem), linear-gradient(to bottom right, var(--bg-color) 50%, var(--bg-muted-1), var(--bg-muted-2));
-  background-size: 1rem 1rem, auto;
-  --accent-color: hsl(var(--accent-light-h) var(--accent-light-s) var(--accent-light-l));
-  --accent-h: var(--accent-light-h);
-  --accent-s: var(--accent-light-s);
-  --accent-l: var(--accent-light-l);
-  --bg-color: hsl(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.6), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.8));
-  --fg-muted-1: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) - var(--accent-l) * 0.85), var(--fg-muted-1-opacity));
-  --fg-muted-2: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) - var(--accent-l) * 0.85), var(--fg-muted-2-opacity));
-  --glass-bg-1: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.7), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.9), var(--dim-opacity));
-  --glass-bg-2: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.6), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.8), var(--dim-opacity));
-  --accent-highlight: hsla(var(--accent-h), var(--accent-s), var(--accent-l), var(--disabled-opacity));
-  --bg-muted-1: hsla(var(--accent-h), var(--accent-s), var(--accent-l), var(--color-opacity-1));
-  --bg-muted-2: hsla(var(--accent-h), var(--accent-s), var(--accent-l), var(--color-opacity-2));
-  --dot: var(--bg-muted-2);
-  --accent-light-h: var(--purple-h);
-  --accent-light-s: var(--purple-s);
-  --accent-light-l: var(--purple-l);
-  --accent-dark-h: var(--purple-h);
-  --accent-dark-s: var(--purple-s);
-  --accent-dark-l: var(--purple-l);
-}
-[data-theme="dark"] .project-hero {
-  --accent-color: hsl(var(--accent-dark-h) var(--accent-dark-s) var(--accent-dark-l));
-  --accent-h: var(--accent-dark-h);
-  --accent-s: var(--accent-dark-s);
-  --accent-l: var(--accent-dark-l);
-  --bg-color: hsl(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.7), calc(var(--accent-l) - var(--accent-l) * 0.9));
-  --fg-muted-1: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.85), var(--fg-muted-1-opacity));
-  --fg-muted-2: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.85), var(--fg-muted-2-opacity));
-  --glass-bg-1: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.6), calc(var(--accent-l) - var(--accent-l) * 0.8), var(--dim-opacity));
-  --glass-bg-2: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.5), calc(var(--accent-l) - var(--accent-l) * 0.7), var(--dim-opacity));
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .project-hero {
-    --accent-color: hsl(var(--accent-dark-h) var(--accent-dark-s) var(--accent-dark-l));
-    --accent-h: var(--accent-dark-h);
-    --accent-s: var(--accent-dark-s);
-    --accent-l: var(--accent-dark-l);
-    --bg-color: hsl(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.7), calc(var(--accent-l) - var(--accent-l) * 0.9));
-    --fg-muted-1: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.85), var(--fg-muted-1-opacity));
-    --fg-muted-2: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.85), var(--fg-muted-2-opacity));
-    --glass-bg-1: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.6), calc(var(--accent-l) - var(--accent-l) * 0.8), var(--dim-opacity));
-    --glass-bg-2: hsla(var(--accent-h), calc(var(--accent-s) - var(--accent-s) * 0.5), calc(var(--accent-l) - var(--accent-l) * 0.7), var(--dim-opacity));
-  }
-}
 .project-hero-icon { inline-size: 7rem; block-size: 7rem; image-rendering: auto; object-fit: cover; border-radius: 1.5rem; flex-shrink: 0; box-shadow: var(--edge-highlight), var(--shadow); }
 .project-hero-icon.pixels { image-rendering: pixelated; }
 .project-hero-info { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; min-inline-size: 0; }

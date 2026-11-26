@@ -19,7 +19,7 @@
       {% set item_href = page.permalink %}
     {% endif %}
     <a class="grid-item" href="{{ item_href }}">
-      <img class="grid-item-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %}" alt="{{ page.title }} icon" src="{{ icon_url }}" width="104" height="104" loading="lazy" />
+      <img class="grid-item-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %} no-hover" alt="{{ page.title }} icon" src="{{ icon_url }}" width="104" height="104" loading="lazy" />
       <small>{{ page.title }}</small>
     </a>
     {% else %}

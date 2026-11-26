@@ -369,13 +369,13 @@ article img[data-lightbox] { cursor: zoom-in; }
 #age .char.digit span.true { opacity: 1; }
 #age { background-color: hsl(0, 0%, 20%); color: #fff; }
 
-/* Odometer: lock font metrics so each column shows exactly one digit */
+/* Odometer: lock font metrics so each column shows exactly one digit.
+   The column itself must stay fit-content or the roll transform collapses. */
 #age {
   font-size: 0.8rem;
   line-height: 1.5rem;
   font-family: var(--font-monospace);
 }
-#age .char.digit { height: 1.5rem; }
 #age .char.dot { width: 0.35em; line-height: 1.5rem; }
 
 /* Exact odometer column metrics */
@@ -393,17 +393,6 @@ article img[data-lightbox] { cursor: zoom-in; }
   font-family: var(--font-monospace);
   font-size: var(--font-size-x-small);
   color: var(--fg-muted-1);
-}
-
-/* Plain age pill for body copy (the flip odometer needs a flex context) */
-.age-plain {
-  display: inline-block;
-  padding: 0 0.4em;
-  border-radius: 0.35rem;
-  background-color: hsl(0, 0%, 20%);
-  color: #fff;
-  font-family: var(--font-monospace);
-  font-variant-numeric: tabular-nums;
 }
 
 /* ============================================================

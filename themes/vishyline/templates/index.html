@@ -58,7 +58,7 @@
   <div class="column">
     <div class="item">
       <p><strong>{{ trans(key="home_nagpur_lead", lang=current_lang) }}</strong> {{ trans(key="home_nagpur_body", lang=current_lang) }}</p>
-      {% set age_html %}<span id="age-plain" class="age-plain">15.27339828</span>{% endset %}
+      {% set age_html %}<span id="age">15.27339828</span>{% endset %}
       <p><strong>{{ trans(key="home_age_format", lang=current_lang) | replace(from="{}", to=age_html) | safe }}</strong></p>
       <p>{{ trans(key="home_birth_story", lang=current_lang) }}</p>
     </div>

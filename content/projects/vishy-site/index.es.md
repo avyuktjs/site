@@ -1,6 +1,6 @@
 +++
 weight = 10
-title = "vishy.dino.icu"
+title = "vishaljadhav.me"
 description = "El sitio que estás viendo ahora mismo."
 date = 2026-10-14
 
@@ -12,12 +12,12 @@ categories = ["proyectos"]
 status = "live"
 icon = "/images/avatar.png"
 icon_photo = true
-url = "https://vishy.dino.icu"
+url = "https://vishaljadhav.me"
 source = "https://github.com/avyuktjs/site"
 +++
 
 
-**vishy.dino.icu** es mi casa en la web — el sitio que estás viendo ahora mismo. Está en [vishy.dino.icu](https://vishy.dino.icu/).
+**vishaljadhav.me** es mi casa en la web — el sitio que estás viendo ahora mismo. Está en [vishaljadhav.me](https://vishaljadhav.me/).
 
 Qué hay dentro:
 

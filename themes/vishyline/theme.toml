@@ -1,12 +1,12 @@
 name = "Vishyline"
 description = "A violet, retro personal site and blog theme for Zola."
 license = "MIT"
-homepage = "https://vishy.dino.icu"
+homepage = "https://vishaljadhav.me"
 min_version = "0.23.6"
-demo = "https://vishy.dino.icu"
+demo = "https://vishaljadhav.me"
 tags = ["blog", "portfolio", "personal", "retro"]
 
 [author]
 name = "Avyukt Sehgal"
-homepage = "https://vishy.dino.icu"
+homepage = "https://vishaljadhav.me"
 

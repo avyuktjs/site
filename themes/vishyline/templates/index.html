@@ -132,11 +132,11 @@
     {% for item in works_section.pages %}{% if loop.index <= 4 %}
     {% set icon = item.extra.icon | default(value="/images/avatar.png") %}
     {% if icon is matching(pat="^/") %}{% set icon_url = icon %}{% else %}{% set icon_url = item.permalink ~ icon %}{% endif %}
-    <img class="has-alpha no-hover{% if not item.extra.icon_photo %} pixels{% endif %}" alt="{{ item.title }} icon" title="{{ item.title }}" src="{{ icon_url }}" width="64" height="64" loading="lazy" />
+    <img class="has-alpha no-hover drop-shadow{% if not item.extra.icon_photo %} pixels{% endif %}" alt="{{ item.title }} icon" title="{{ item.title }}" src="{{ icon_url }}" width="64" height="64" loading="lazy" />
     {% endif %}{% endfor %}
   </div>
   <div>
-    <p>{{ trans(key="works_card_desc", lang=current_lang) }}</p>
+    <p class="works-desc">{{ trans(key="works_card_desc", lang=current_lang) }} &mdash; <a href="https://github.com/avyuktjs" rel="external" target="_blank">GitHub</a></p>
     <div class="buttons big">
       <a href="/{{ lang_prefix }}projects/">{{ trans(key="see_works", lang=current_lang) }}</a>
     </div>

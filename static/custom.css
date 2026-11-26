@@ -1197,6 +1197,14 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
 /* Works icons: gentle hover, no raised border */
 #works + div #icons img.no-hover:hover { transform: scale(1.1); }
 
+#works + div #icons img {
+  border-radius: 1rem;
+}
+#works + div > div:nth-child(2) .works-desc {
+  font-size: var(--font-size-large);
+  line-height: 1.4;
+}
+
 /* Player: cover art fallback (theme styles the rest, daudix look) */
 #player #cover { object-fit: cover; background-color: var(--bg-muted-1); }
 #player:not(.has-cover) #cover { image-rendering: auto; }

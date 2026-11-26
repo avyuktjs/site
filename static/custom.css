@@ -2225,19 +2225,19 @@ body:has(.project-page) {
   align-items: center;
   gap: 0.75rem;
   border-radius: calc(var(--rounded-corner) + 1rem);
-  outline: 0.0625rem solid rgba(168, 85, 247, 0.18);
+  outline: none;
   background-color: rgba(168, 85, 247, 0.06);
   padding: 1.75rem 1rem;
   line-height: 0;
   text-decoration: none;
-  transition: background-color var(--transition), box-shadow var(--transition), transform var(--transition-bezier);
+  transition: background-color 0.12s, transform 0.12s;
 }
 .grid-item:hover {
-  background-color: rgba(168, 85, 247, 0.16);
-  box-shadow: 0 0 0 0.0625rem rgba(192, 132, 252, 0.5), 0 0.75rem 2rem -0.75rem rgba(168, 85, 247, 0.5);
+  background-color: rgba(168, 85, 247, 0.14);
+  transform: translate(-2px, -2px);
   text-decoration: none;
 }
-.grid-item:active { transform: var(--active); }
+.grid-item:active { transform: translate(1px, 1px); }
 .grid-item-icon {
   display: inline-block;
   inline-size: 7rem;
@@ -2245,7 +2245,6 @@ body:has(.project-page) {
   object-fit: cover;
   border-radius: 1.5rem;
   box-shadow: 0 0.5rem 1.5rem -0.5rem rgba(0, 0, 0, 0.85), 0 0 0 0.0625rem rgba(255, 255, 255, 0.1);
-  transition: transform var(--transition-bezier);
 }
 .grid-item-icon.pixels { image-rendering: pixelated; }
 .grid-item:hover .grid-item-icon { transform: scale(1.1); }
@@ -2257,6 +2256,8 @@ body:has(.project-page) {
   color: #f5f3ff;
   text-shadow: 0 0 0.75rem rgba(192, 132, 252, 0.4);
 }
+.grid-item small::after { content: " ↗"; opacity: 0; transition: opacity 0.12s; }
+.grid-item:hover small::after { opacity: 1; }
 @media (max-width: 560px) {
   .media-grid { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
   .grid-item-icon { inline-size: 5rem; block-size: 5rem; }

@@ -125,6 +125,24 @@
 </section>
 
 
+{% set works_section = get_section(path="projects/_index.md") %}
+<h2 id="works"><a class="zola-anchor" href="#about" aria-label="{{ trans(key="anchor", lang=current_lang) }}"><i class="icon link" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M208.49%2C191.51a12%2C12%2C0%2C0%2C1-17%2C17L128%2C145%2C64.49%2C208.49a12%2C12%2C0%2C0%2C1-17-17L111%2C128%2C47.51%2C64.49a12%2C12%2C0%2C0%2C1%2C17-17L128%2C111l63.51-63.52a12%2C12%2C0%2C0%2C1%2C17%2C17L145%2C128Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></a>{{ trans(key="works_title", lang=current_lang) }}</h2>
+<p>{{ trans(key="works_intro", lang=current_lang) }}</p>
+<div class="works-list">
+  {% for item in works_section.pages %}
+  {% set icon = item.extra.icon | default(value="/images/avatar.png") %}
+  {% if icon is matching(pat="^/") %}{% set icon_url = icon %}{% else %}{% set icon_url = item.permalink ~ icon %}{% endif %}
+  {% if item.extra.link is defined %}{% set item_href = "/" ~ lang_prefix ~ item.extra.link ~ "/" %}{% else %}{% set item_href = item.permalink %}{% endif %}
+  <a class="work-row{% if item.extra.status %} status-{{ item.extra.status }}{% endif %}" href="{{ item_href }}">
+    <img class="work-row-icon{% if item.extra.icon_photo %} photo{% endif %}" alt="{{ item.title }} icon" src="{{ icon_url }}" width="32" height="32" loading="lazy" />
+    <span class="work-row-main"><strong>{{ item.title }}</strong><span>{{ item.description }}</span></span>
+    <span class="work-tags">{% for tag in item.taxonomies.tags %}{% if loop.first %}<em>{{ tag }}</em>{% endif %}{% endfor %}</span>
+    <span class="work-arrow" aria-hidden="true">↗</span>
+  </a>
+  {% endfor %}
+</div>
+<p><a href="/{{ lang_prefix }}projects/">{{ trans(key="see_works", lang=current_lang) }} →</a></p>
+
 <h2 id="online"><a class="zola-anchor" href="#online" aria-label="{{ trans(key="anchor", lang=current_lang) }}"><i class="icon link" style="--icon: url(data:image/svg+xml,%3Csvg%20role%3D%22img%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22currentColor%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20d%3D%22M208.49%2C191.51a12%2C12%2C0%2C0%2C1-17%2C17L128%2C145%2C64.49%2C208.49a12%2C12%2C0%2C0%2C1-17-17L111%2C128%2C47.51%2C64.49a12%2C12%2C0%2C0%2C1%2C17-17L128%2C111l63.51-63.52a12%2C12%2C0%2C0%2C1%2C17%2C17L145%2C128Z%22/%3E%3C/svg%3E);" aria-hidden="true"></i></a>{{ trans(key="nav_online", lang=current_lang) }}</h2>
 <p>{{ trans(key="online_intro", lang=current_lang) }}</p>
 <section class="online-showcase" aria-label="{{ trans(key="home_online_aria", lang=current_lang) }}">

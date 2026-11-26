@@ -1212,7 +1212,7 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
   color: var(--fg-color);
   transition: background-color 0.18s, transform 0.18s;
 }
-.work-row + .work-row { border-top: 1px solid var(--border); }
+.work-row + .work-row { border-top: 1px solid var(--bg-muted-2); }
 .work-row:hover { background-color: var(--bg-muted-1); transform: translateX(4px); }
 .work-row-icon {
   inline-size: 2rem;
@@ -1221,13 +1221,13 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
   object-fit: cover;
   image-rendering: pixelated;
   border-radius: 0.35rem;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.15s ease;
 }
 .work-row-icon.photo { image-rendering: auto; }
-.work-row:hover .work-row-icon { transform: scale(1.15) rotate(-5deg); }
+.work-row:hover .work-row-icon { transform: scale(1.08); }
 .work-row-main { display: flex; flex-direction: column; min-inline-size: 0; flex: 1; }
 .work-row-main strong { color: var(--accent-color); font-size: 1rem; line-height: 1.25; }
-.work-row-main span { color: var(--fg-muted-1); font-size: 0.87rem; line-height: 1.35; }
+.work-row-main span { color: var(--fg-color); opacity: 0.8; font-size: 0.87rem; line-height: 1.35; }
 .work-tags { display: flex; gap: 0.3rem; flex-shrink: 0; }
 .work-tags em {
   font-style: normal;
@@ -1236,10 +1236,10 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
   padding: 0.1rem 0.45rem;
   border-radius: 9999px;
   background-color: var(--bg-muted-1);
-  color: var(--fg-muted-1);
+  color: var(--fg-color);
 }
 .work-row:hover .work-tags em { background-color: var(--bg-muted-1); color: var(--accent-color); }
-.work-arrow { color: var(--fg-muted-1); flex-shrink: 0; transition: transform 0.18s, color 0.18s; }
+.work-arrow { color: var(--fg-muted-2); flex-shrink: 0; transition: transform 0.18s, color 0.18s; }
 .work-row:hover .work-arrow { transform: translateX(3px); color: var(--accent-color); }
 @media (max-width: 560px) {
   .work-tags { display: none; }
@@ -1258,19 +1258,15 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
   inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%;
   background-color: var(--fg-muted-1); flex-shrink: 0;
 }
-.status-live .work-row-main strong::after { background-color: #22c55e; box-shadow: 0 0 0.4rem #22c55e; }
-.status-wip .work-row-main strong::after {
-  background-color: #f59e0b; box-shadow: 0 0 0.4rem #f59e0b;
-  animation: status-pulse 2s ease-in-out infinite;
-}
-@keyframes status-pulse { 50% { opacity: 0.45; } }
+.status-live .work-row-main strong::after { background-color: #2f9e61; }
+.status-wip .work-row-main strong::after { background-color: #b8801f; }
 
 /* Works section card (works-list sits outside .masonry, so it needs its own surface) */
 .works-list {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius, 0.75rem);
-  box-shadow: var(--edge-highlight), var(--shadow-raised);
+  background-color: var(--bg-muted-1);
+  outline: 0.0625rem solid var(--bg-muted-2);
+  border-radius: 0.75rem;
+  box-shadow: var(--edge-highlight), var(--shadow-glass);
   padding: 0.45rem;
 }
 
@@ -2149,6 +2145,9 @@ body {
 .buttons details.lang-switcher > summary::marker { content: ""; }
 .buttons details.lang-switcher > summary::-webkit-details-marker { display: none; }
 .buttons .dropdown a[aria-current="page"] { background-color: var(--bg-muted-1); font-weight: var(--font-weight-semi-bold); }
+
+body:has(.projects-section) h1,
+body:has(.project-page) h1 { text-decoration: none; }
 
 /* ============================================================
    Projects — daudix.one/design vibe: dotted tinted panel and

@@ -2152,7 +2152,7 @@ body {
 
 /* ============================================================
    Projects — daudix.one/design vibe: dotted tinted panel and
-   media-grid tiles (icon on top, name below), purple hues
+   media-grid tiles (icon on top, name below), mint/teal hues
    ============================================================ */
 .projects-section {
   border-radius: 1.25rem 1.25rem calc(var(--rounded-corner) + 2rem) calc(var(--rounded-corner) + 2rem);
@@ -2225,36 +2225,53 @@ body {
 
 body:has(.projects-section),
 body:has(.project-page) {
-  background-color: #191024;
+  --accent-light-h: 168;
+  --accent-light-s: 48%;
+  --accent-light-l: 38%;
+  --accent-dark-h: 174;
+  --accent-dark-s: 58%;
+  --accent-dark-l: 72%;
+  --accent-color: hsl(var(--accent-light-h) var(--accent-light-s) var(--accent-light-l));
+  background-color: #071c1b;
   background-image:
-    radial-gradient(ellipse 120% 90% at 50% -15%, hsla(var(--purple-h), 60%, 55%, 0.5), transparent 65%),
-    radial-gradient(circle, hsla(265, 60%, 75%, 0.09) 1px, transparent 1.3px),
-    linear-gradient(165deg, hsl(262 46% 15%) 0%, hsl(266 52% 10%) 55%, hsl(268 48% 7%) 100%);
+    radial-gradient(ellipse 120% 90% at 50% -15%, hsla(168, 60%, 45%, 0.35), transparent 65%),
+    radial-gradient(circle, hsla(168, 45%, 85%, 0.09) 1px, transparent 1.3px),
+    linear-gradient(165deg, hsl(174 45% 12%) 0%, hsl(176 50% 8%) 55%, hsl(178 45% 5%) 100%);
   background-size: auto, 1.5rem 1.5rem, auto;
   background-position: top center, top left, top left;
   background-repeat: no-repeat, repeat, no-repeat;
   background-attachment: fixed;
 }
+[data-theme="dark"] body:has(.projects-section),
+[data-theme="dark"] body:has(.project-page) {
+  --accent-color: hsl(var(--accent-dark-h) var(--accent-dark-s) var(--accent-dark-l));
+}
 [data-theme="light"] body:has(.projects-section),
 [data-theme="light"] body:has(.project-page) {
-  background-color: #cfc4e3;
+  background-color: #cfe9e1;
   background-image:
-    radial-gradient(ellipse 120% 90% at 50% -15%, hsla(var(--purple-h), 70%, 70%, 0.6), transparent 65%),
-    radial-gradient(circle, hsla(265, 60%, 20%, 0.13) 1px, transparent 1.3px),
-    linear-gradient(165deg, hsl(260 42% 82%) 0%, hsl(264 46% 74%) 55%, hsl(264 42% 66%) 100%);
+    radial-gradient(ellipse 120% 90% at 50% -15%, hsla(165, 55%, 60%, 0.5), transparent 65%),
+    radial-gradient(circle, hsla(175, 45%, 20%, 0.13) 1px, transparent 1.3px),
+    linear-gradient(165deg, hsl(160 38% 88%) 0%, hsl(168 42% 80%) 55%, hsl(174 40% 72%) 100%);
   background-size: auto, 1.5rem 1.5rem, auto;
   background-position: top center, top left, top left;
   background-repeat: no-repeat, repeat, no-repeat;
   background-attachment: fixed;
+}
+@media (prefers-color-scheme: dark) {
+  body:has(.projects-section):not([data-theme="light"]),
+  body:has(.project-page):not([data-theme="light"]) {
+    --accent-color: hsl(var(--accent-dark-h) var(--accent-dark-s) var(--accent-dark-l));
+  }
 }
 @media (prefers-color-scheme: light) {
   body:has(.projects-section):not([data-theme="dark"]),
   body:has(.project-page):not([data-theme="dark"]) {
-    background-color: #cfc4e3;
+    background-color: #cfe9e1;
     background-image:
-      radial-gradient(ellipse 120% 90% at 50% -15%, hsla(var(--purple-h), 70%, 70%, 0.6), transparent 65%),
-      radial-gradient(circle, hsla(265, 60%, 20%, 0.13) 1px, transparent 1.3px),
-      linear-gradient(165deg, hsl(260 42% 82%) 0%, hsl(264 46% 74%) 55%, hsl(264 42% 66%) 100%);
+      radial-gradient(ellipse 120% 90% at 50% -15%, hsla(165, 55%, 60%, 0.5), transparent 65%),
+      radial-gradient(circle, hsla(175, 45%, 20%, 0.13) 1px, transparent 1.3px),
+      linear-gradient(165deg, hsl(160 38% 88%) 0%, hsl(168 42% 80%) 55%, hsl(174 40% 72%) 100%);
     background-size: auto, 1.5rem 1.5rem, auto;
     background-position: top center, top left, top left;
     background-repeat: no-repeat, repeat, no-repeat;
@@ -2290,12 +2307,6 @@ body:has(.project-page) {
   --bg-muted-1: hsla(var(--accent-h), var(--accent-s), var(--accent-l), var(--color-opacity-1));
   --bg-muted-2: hsla(var(--accent-h), var(--accent-s), var(--accent-l), var(--color-opacity-2));
   --dot: var(--bg-muted-2);
-  --accent-light-h: var(--purple-h);
-  --accent-light-s: var(--purple-s);
-  --accent-light-l: var(--purple-l);
-  --accent-dark-h: var(--purple-h);
-  --accent-dark-s: var(--purple-s);
-  --accent-dark-l: var(--purple-l);
 }
 [data-theme="dark"] .project-hero {
   --accent-color: hsl(var(--accent-dark-h) var(--accent-dark-s) var(--accent-dark-l));

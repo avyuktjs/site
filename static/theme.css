@@ -345,7 +345,7 @@
   }
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg-overlay: linear-gradient(
       rgba(0, 0, 0, var(--dim-opacity)),
       rgba(0, 0, 0, var(--dim-opacity))
@@ -2059,7 +2059,7 @@ body {
   background-image: url("/weather/perlin.png");
 }
 @media (prefers-color-scheme: dark) {
-  #sidebar-meta .weather.cloudy {
+  :root:not([data-theme="light"]) #sidebar-meta .weather.cloudy {
     background-image: url("/weather/perlin-dark.png");
   }
 }
@@ -2068,7 +2068,7 @@ body {
   background-image: url("/weather/rain.svg");
 }
 @media (prefers-color-scheme: dark) {
-  #sidebar-meta .weather.showers {
+  :root:not([data-theme="light"]) #sidebar-meta .weather.showers {
     background-image: url("/weather/rain-dark.svg");
   }
 }
@@ -2077,7 +2077,7 @@ body {
   background-image: url("/weather/snow.svg");
 }
 @media (prefers-color-scheme: dark) {
-  #sidebar-meta .weather.snowing {
+  :root:not([data-theme="light"]) #sidebar-meta .weather.snowing {
     background-image: url("/weather/snow-dark.svg");
   }
 }
@@ -2447,7 +2447,7 @@ body {
     var(--bg-muted-2) 0 0 0.25rem, var(--accent-color) 0 0 0.75rem;
 }
 @media (prefers-color-scheme: dark) {
-  .markdown-alert-note, .markdown-alert-tip, .markdown-alert-important, .markdown-alert-warning, .markdown-alert-caution, .markdown-alert-red, .markdown-alert-orange, .markdown-alert-yellow, .markdown-alert-green, .markdown-alert-blue, .markdown-alert-purple {
+  :root:not([data-theme="light"]) .markdown-alert-note, :root:not([data-theme="light"]) .markdown-alert-tip, :root:not([data-theme="light"]) .markdown-alert-important, :root:not([data-theme="light"]) .markdown-alert-warning, :root:not([data-theme="light"]) .markdown-alert-caution, :root:not([data-theme="light"]) .markdown-alert-red, :root:not([data-theme="light"]) .markdown-alert-orange, :root:not([data-theme="light"]) .markdown-alert-yellow, :root:not([data-theme="light"]) .markdown-alert-green, :root:not([data-theme="light"]) .markdown-alert-blue, :root:not([data-theme="light"]) .markdown-alert-purple {
     --accent-color: hsl(
       var(--accent-dark-h),
       var(--accent-dark-s),
@@ -4768,7 +4768,7 @@ body > div:last-child > div:last-child[style]:not([class]):not([id]) {
   filter: none !important;
 }
 @media (prefers-color-scheme: dark) {
-  body > div:last-child > div:last-child[style]:not([class]):not([id]) {
+  :root:not([data-theme="light"]) body > div:last-child > div:last-child[style]:not([class]):not([id]) {
     background-color: hsla(var(--red-h), calc(var(--red-s) - var(--red-s) * 0.6), calc(var(--red-l) - var(--red-l) * 0.8), var(--dim-opacity)) !important;
   }
 }
@@ -5223,7 +5223,7 @@ body > div:last-child > div:last-child[style]:not([class]):not([id]) > pre[style
   white-space: pre;
 }
 @media (prefers-color-scheme: dark) {
-  .beeper-display {
+  :root:not([data-theme="light"]) .beeper-display {
     background-image: linear-gradient(to bottom, var(--bg-muted-1), var(--accent-highlight) 50%, var(--bg-muted-2) 50%, transparent);
   }
 }
@@ -6293,7 +6293,7 @@ body > div:last-child > div:last-child[style]:not([class]):not([id]) > pre[style
   text-decoration-color: hsl(var(--yellow-h), var(--yellow-s), var(--yellow-l), var(--disabled-opacity));
 }
 @media (prefers-color-scheme: dark) {
-  #window-contents {
+  :root:not([data-theme="light"]) #window-contents {
     background-color: #2d2a2e;
   }
 }

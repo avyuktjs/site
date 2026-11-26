@@ -1201,8 +1201,7 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
   border-radius: 1rem;
 }
 #works + div > div:nth-child(2) .works-desc {
-  font-size: var(--font-size-large);
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 /* Player: cover art fallback (theme styles the rest, daudix look) */

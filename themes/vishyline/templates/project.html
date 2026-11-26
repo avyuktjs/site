@@ -40,7 +40,7 @@
   {% endif %}
   <header class="project-hero">
     <img class="project-hero-icon{% if page.extra.icon_photo %} photo{% else %} pixels{% endif %}" alt="{{ page.title }} icon" src="{{ icon_url }}" width="96" height="96" />
-    <h1 id="{{ page.slug }}">{{ page.title }}</h1>
+    <h1 id="{{ page.slug }}" class="projects-title">{{ page.title }}</h1>
     {% if page.description %}<p class="project-hero-desc">{{ page.description }}</p>{% endif %}
     <div class="project-hero-meta">
       {% if page.date %}<time datetime="{{ page.date }}">{{ page.date | date(format="%d %B %Y") }}</time>{% endif %}

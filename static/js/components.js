@@ -329,11 +329,31 @@
     return value;
   }
 
+  function updateMarquee(container, el) {
+    if (!container || !el) return;
+    container.classList.remove("overshoot-row");
+    container.style.removeProperty("--text-width");
+    container.style.removeProperty("--container-width");
+    // measure after the new text has been painted
+    requestAnimationFrame(function () {
+      var textWidth = el.scrollWidth;
+      var containerWidth = container.clientWidth;
+      if (textWidth > containerWidth + 2) {
+        container.classList.add("overshoot-row");
+        container.style.setProperty("--text-width", String(textWidth));
+        container.style.setProperty("--container-width", String(containerWidth));
+      }
+    });
+  }
+
   function render(track, playing) {
     titleEl.textContent = track.name;
     artistEl.textContent = track.artist;
     card.classList.toggle("playing", playing);
     if (goEl) goEl.href = track.url;
+
+    updateMarquee(titleEl.parentElement, titleEl);
+    updateMarquee(artistEl.parentElement, artistEl);
 
     if (track.image && coverEl) {
       coverEl.onerror = function () {

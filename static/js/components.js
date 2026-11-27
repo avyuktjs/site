@@ -215,19 +215,36 @@
     draw(true);
   }
 
-  // --- github contributions grid (placeholder until API is wired) ---
+  // --- github contributions grid (real data) ---
   var grid = document.getElementById("github-grid");
   if (grid && !grid.children.length) {
-    var total = 0;
-    for (var i = 0; i < 26 * 7; i++) {
-      var d = document.createElement("div");
-      var lvl = Math.random() < 0.3 ? 0 : 1 + Math.floor(Math.random() * 4);
-      d.className = "day level-" + lvl;
-      if (lvl) total += lvl * (1 + Math.floor(Math.random() * 3));
-      grid.appendChild(d);
-    }
-    var t = document.getElementById("contrib-total");
-    if (t) t.textContent = total.toLocaleString();
+    var totalEl = document.getElementById("contrib-total");
+    fetch("https://github-contributions-api.jogruber.de/v4/avyuktjs?y=last")
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var days = (data && data.contributions) || [];
+        var total = (data && data.total && data.total.lastYear) || 0;
+        days.forEach(function (day) {
+          var d = document.createElement("div");
+          var lvl = (day && typeof day.level === "number") ? day.level : 0;
+          d.className = "day level-" + lvl;
+          var count = (day && day.count) || 0;
+          var date = (day && day.date) || "";
+          d.title = count + " contribution" + (count === 1 ? "" : "s") + " on " + date;
+          grid.appendChild(d);
+        });
+        if (totalEl) totalEl.textContent = (total || 0).toLocaleString();
+      })
+      .catch(function () {
+        // fall back to a neutral empty grid if the API is unreachable
+        for (var i = 0; i < 26 * 7; i++) {
+          var d = document.createElement("div");
+          d.className = "day level-0";
+          d.title = "no data";
+          grid.appendChild(d);
+        }
+        if (totalEl) totalEl.textContent = "—";
+      });
   }
 })();
 

@@ -18,6 +18,7 @@
   overflow-x: auto;
   margin-block: 0.5rem 0.25rem;
   padding-block-end: 0.25rem;
+  scroll-behavior: smooth;
 }
 .github-graph .day {
   inline-size: 10px;
@@ -25,10 +26,10 @@
   border-radius: 2px;
   background-color: var(--bg-muted-1);
 }
-.github-graph .level-1 { background-color: #9be9a8; }
-.github-graph .level-2 { background-color: #40c463; }
-.github-graph .level-3 { background-color: #30a14e; }
-.github-graph .level-4 { background-color: #216e39; }
+.github-graph .level-1 { background-color: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.5), 0.35); }
+.github-graph .level-2 { background-color: hsla(var(--accent-h), var(--accent-s), calc(var(--accent-l) + (100% - var(--accent-l)) * 0.25), 0.6); }
+.github-graph .level-3 { background-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); }
+.github-graph .level-4 { background-color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - var(--accent-l) * 0.25)); }
 
 /* Tech chips */
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -2293,28 +2294,6 @@ body:has(.project-page) {
   --accent-bg-2: hsla(var(--purple-h), var(--purple-s), var(--purple-l), 0.25);
 }
 
-/* ============================================================
-   Home corner pet (bottom-right, no background)
-   ============================================================ */
-.home-corner-img {
-  position: fixed;
-  bottom: 0.5rem;
-  right: 0.5rem;
-  z-index: 5;
-  pointer-events: none;
-  margin: 0;
-  padding: 0;
-  background: none;
-}
-.home-corner-img img {
-  max-inline-size: 11rem;
-  height: auto;
-  border-radius: 1rem;
-  filter: drop-shadow(0 0.5rem 1rem rgba(0, 0, 0, 0.35));
-  transform: rotate(-6deg);
-  transition: transform 0.2s ease;
-}
-.home-corner-img img:hover { transform: rotate(0deg) scale(1.05); pointer-events: auto; }
 
 /* GitHub contribution tooltip */
 .contrib-tip {

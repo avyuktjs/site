@@ -219,6 +219,21 @@
   var grid = document.getElementById("github-grid");
   if (grid && !grid.children.length) {
     var totalEl = document.getElementById("contrib-total");
+    // tooltip element (reused for every cell)
+    var tip = document.createElement("div");
+    tip.className = "contrib-tip";
+    tip.style.display = "none";
+    document.body.appendChild(tip);
+
+    function showTip(cell, text) {
+      tip.textContent = text;
+      tip.style.display = "block";
+      var r = cell.getBoundingClientRect();
+      tip.style.left = (window.scrollX + r.left + r.width / 2 - tip.offsetWidth / 2) + "px";
+      tip.style.top = (window.scrollY + r.top - tip.offsetHeight - 6) + "px";
+    }
+    function hideTip() { tip.style.display = "none"; }
+
     fetch("https://github-contributions-api.jogruber.de/v4/avyuktjs?y=last")
       .then(function (r) { return r.json(); })
       .then(function (data) {
@@ -230,13 +245,17 @@
           d.className = "day level-" + lvl;
           var count = (day && day.count) || 0;
           var date = (day && day.date) || "";
-          d.title = count + " contribution" + (count === 1 ? "" : "s") + " on " + date;
+          var label = count + " contribution" + (count === 1 ? "" : "s") + " on " + date;
+          d.title = label;
+          d.addEventListener("mouseenter", function () { showTip(d, label); });
+          d.addEventListener("mouseleave", hideTip);
           grid.appendChild(d);
         });
         if (totalEl) totalEl.textContent = (total || 0).toLocaleString();
+        // scroll so the most recent days (today) are visible
+        grid.scrollLeft = grid.scrollWidth;
       })
       .catch(function () {
-        // fall back to a neutral empty grid if the API is unreachable
         for (var i = 0; i < 26 * 7; i++) {
           var d = document.createElement("div");
           d.className = "day level-0";
@@ -244,6 +263,7 @@
           grid.appendChild(d);
         }
         if (totalEl) totalEl.textContent = "—";
+        grid.scrollLeft = grid.scrollWidth;
       });
   }
 })();

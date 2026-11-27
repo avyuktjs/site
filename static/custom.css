@@ -2293,4 +2293,39 @@ body:has(.project-page) {
   --accent-bg-2: hsla(var(--purple-h), var(--purple-s), var(--purple-l), 0.25);
 }
 
+/* ============================================================
+   Home corner pet (bottom-right, no background)
+   ============================================================ */
+.home-corner-img {
+  position: fixed;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  z-index: 5;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.home-corner-img img {
+  max-inline-size: 11rem;
+  height: auto;
+  border-radius: 1rem;
+  filter: drop-shadow(0 0.5rem 1rem rgba(0, 0, 0, 0.35));
+  transform: rotate(-6deg);
+  transition: transform 0.2s ease;
+}
+.home-corner-img img:hover { transform: rotate(0deg) scale(1.05); pointer-events: auto; }
 
+/* GitHub contribution tooltip */
+.contrib-tip {
+  position: absolute;
+  z-index: 9999;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.4rem;
+  background-color: var(--fg-color);
+  color: var(--bg-color);
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-glass);
+}

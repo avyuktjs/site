@@ -467,6 +467,17 @@ article img[data-lightbox] { cursor: zoom-in; }
   .hero-kicker { flex-wrap: wrap; white-space: normal; }
 }
 
+/* Compact mobile homepage — daudix-style density */
+@media only screen and (max-width: 640px) {
+  .hero-v2 { gap: 1.5rem; padding-block: 1.5rem 2.5rem; min-height: 0; }
+  .hero-side { gap: 0.75rem; }
+  .hero-kicker { margin-block-end: 0.6rem; font-size: var(--font-size-x-small); }
+  .hero-v2 h1 { margin-block-end: 0.75rem; font-size: clamp(2.25rem, 12vw, 3rem); }
+  .hero-bio { font-size: 1rem; margin-block-end: 1.25rem; }
+  .hero-bio br { display: none; }
+  .buttons.start.big a { font-size: 0.72rem; padding: 0.3rem 0.5rem; }
+}
+
 /* Games capsules */
 .games ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
 .games li { margin: 0; }
@@ -667,6 +678,10 @@ article img[data-lightbox] { cursor: zoom-in; }
 .staircase li:hover {
   background-color: var(--bg-muted-1);
   transform: translateX(0.35rem);
+}
+@media only screen and (max-width: 640px) {
+  .staircase li { margin-inline-start: 0; }
+  .staircase li:hover { transform: none; }
 }
 .staircase .spoiler { cursor: help; }
 
@@ -2011,7 +2026,6 @@ h2:hover .zola-anchor .icon, .zola-anchor:hover .icon { opacity: 0.5; }
 }
 
 @media (max-width: 460px) {
-  .online-showcase .icon-list { grid-template-columns: minmax(0, 1fr); }
   .online-showcase .beeper-logo { font-size: var(--font-size-x-small); }
 }
 
@@ -2285,6 +2299,10 @@ body:has(.project-page) {
 .project-btn.download { background-color: var(--fg-color); color: var(--fg-contrast); }
 .project-btn:hover { filter: brightness(1.18); }
 .project-btn:active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55); transform: translateY(3px); }
+@media (max-width: 560px) {
+  .project-hero-actions { justify-content: center; }
+  .project-btn { padding-inline: 0.6rem; font-size: 0.75rem; }
+}
 .project-body { max-width: var(--content-width); font-size: var(--font-size-medium); }
 
 /* ============================================================

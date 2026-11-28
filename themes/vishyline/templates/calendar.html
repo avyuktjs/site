@@ -1,36 +1,35 @@
-{% extends "base.html" %}
-
-{% block head_extra %}
-<script defer src="{{ get_url(path='js/calendar.js', cachebust=true) }}"></script>
-{% endblock head_extra %}
-
-{% block content %}
-<article class="info-page calendar-page">
-  <h1 id="{{ page.slug }}">{{ page.title }}</h1>
-  {% if page.description %}<p class="info-page-intro">{{ page.description }}</p>{% endif %}
-  {{ page.content | safe }}
-
-  <section id="calendar" class="calendar" aria-label="{{ page.title }}">
-    <div class="calendar-toolbar">
-      <button class="cal-btn" id="cal-prev" type="button" aria-label="{{ trans(key='calendar_prev', lang=current_lang) }}">←</button>
-      <h2 id="cal-title" aria-live="polite">…</h2>
-      <div class="calendar-controls">
-        <button class="cal-btn" id="cal-today" type="button">{{ trans(key='calendar_today', lang=current_lang) }}</button>
-        <button class="cal-btn" id="cal-next" type="button" aria-label="{{ trans(key='calendar_next', lang=current_lang) }}">→</button>
+{% set current_lang = lang | default(value=config.default_language) %}
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="{{ current_lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ page.title }} · {{ config.title }}</title>
+  <meta name="description" content="{{ page.description }}" />
+  {% if current_url is defined %}<link rel="canonical" href="{{ current_url }}" />{% endif %}
+  {% for t in page.translations %}<link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink }}" />{% endfor %}
+  <link rel="icon" href="{{ get_url(path='images/avatar-256.png') }}" />
+  <link rel="stylesheet" href="{{ get_url(path='calendar.css', cachebust=true) }}" />
+  <script defer src="{{ get_url(path='js/calendar.js', cachebust=true) }}"></script>
+</head>
+<body>
+  <main class="cal-standalone">
+    <section id="calendar" class="calendar" aria-label="{{ page.title }}">
+      <p class="cal-brand">{{ page.title }}</p>
+      <div class="calendar-toolbar">
+        <button class="cal-btn" id="cal-prev" type="button" aria-label="{{ trans(key='calendar_prev', lang=current_lang) }}">←</button>
+        <h1 id="cal-title" aria-live="polite">…</h1>
+        <div class="calendar-controls">
+          <button class="cal-btn" id="cal-today" type="button">{{ trans(key='calendar_today', lang=current_lang) }}</button>
+          <button class="cal-btn" id="cal-next" type="button" aria-label="{{ trans(key='calendar_next', lang=current_lang) }}">→</button>
+        </div>
       </div>
-    </div>
-
-    <table class="calendar-table">
-      <thead><tr id="cal-weekdays"></tr></thead>
-      <tbody id="cal-body"></tbody>
-    </table>
-
-    <p class="calendar-status" id="cal-status" aria-live="polite"></p>
-  </section>
-
-  <nav class="article-nav"><a class="article-nav-item prev" href="/{{ lang_prefix }}">
-    <span class="nav-arrow">{{ trans(key="back", lang=current_lang) }}</span>
-    <strong class="article-title">{{ trans(key="home_title", lang=current_lang) }}</strong>
-  </a></nav>
-</article>
-{% endblock content %}
+      <table class="calendar-table">
+        <thead><tr id="cal-weekdays"></tr></thead>
+        <tbody id="cal-body"></tbody>
+      </table>
+      <p class="calendar-status" id="cal-status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

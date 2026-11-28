@@ -1,4 +1,23 @@
 {% set current_lang = lang | default(value=config.default_language) %}
+{% set cal_data = load_data(path="data/calendar.toml") %}
+{% set names = cal_data[current_lang] | default(value=cal_data.en) %}
+{% set months = names.months %}
+{% set weekdays_short = names.weekdays_short %}
+{% set weekdays_full = names.weekdays_full %}
+
+{% set year = now() | date(format="%Y") | int %}
+{% set month = now() | date(format="%-m") | int %}
+{% set today_day = now() | date(format="%-d") | int %}
+{% set month_lengths = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] %}
+{% set days = month_lengths[month - 1] %}
+{% set leap = (year % 4 == 0 and year % 100 != 0) or year % 400 == 0 %}
+{% if month == 2 and leap %}{% set_global days = 29 %}{% endif %}
+{% set first_weekday = (now() | date(format="%Y-%m") ~ "-01") | date(format="%u") | int %}
+{% set leading = first_weekday - 1 %}
+{% set total = (((leading + days + 6) / 7) | round(method="floor") | int) * 7 %}
+{% set today_weekday = (first_weekday - 1 + today_day - 1) % 7 %}
+{% set month_name = months[month - 1] %}
+{% set today_label = weekdays_full[today_weekday] ~ " " ~ today_day ~ " " ~ month_name ~ " " ~ year %}
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="{{ current_lang }}">
 <head>
@@ -8,27 +27,46 @@
   <meta name="description" content="{{ page.description }}" />
   {% if current_url is defined %}<link rel="canonical" href="{{ current_url }}" />{% endif %}
   {% for t in page.translations %}<link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink }}" />{% endfor %}
-  <link rel="icon" href="{{ get_url(path='images/avatar-256.png') }}" />
-  <link rel="stylesheet" href="{{ get_url(path='calendar.css', cachebust=true) }}" />
-  <script defer src="{{ get_url(path='js/calendar.js', cachebust=true) }}"></script>
+  <link rel="icon" href="../images/avatar-256.png" />
+  <link rel="stylesheet" href="../calendar.css" />
+  <script defer src="../js/calendar.js"></script>
 </head>
 <body>
   <main class="cal-standalone">
     <section id="calendar" class="calendar" aria-label="{{ page.title }}">
-      <p class="cal-brand">{{ page.title }}</p>
-      <div class="calendar-toolbar">
-        <button class="cal-btn" id="cal-prev" type="button" aria-label="{{ trans(key='calendar_prev', lang=current_lang) }}">←</button>
-        <h1 id="cal-title" aria-live="polite">…</h1>
-        <div class="calendar-controls">
-          <button class="cal-btn" id="cal-today" type="button">{{ trans(key='calendar_today', lang=current_lang) }}</button>
-          <button class="cal-btn" id="cal-next" type="button" aria-label="{{ trans(key='calendar_next', lang=current_lang) }}">→</button>
+      <header class="cal-header">
+        <p class="cal-brand">{{ page.title }}</p>
+        <div class="calendar-toolbar">
+          <button class="cal-btn" id="cal-prev" type="button" aria-label="{{ trans(key='calendar_prev', lang=current_lang) }}">←</button>
+          <h1 id="cal-title" aria-live="polite">{{ month_name }} {{ year }}</h1>
+          <div class="calendar-controls">
+            <button class="cal-btn" id="cal-today" type="button">{{ trans(key='calendar_today', lang=current_lang) }}</button>
+            <button class="cal-btn" id="cal-next" type="button" aria-label="{{ trans(key='calendar_next', lang=current_lang) }}">→</button>
+          </div>
         </div>
-      </div>
+      </header>
+
       <table class="calendar-table">
-        <thead><tr id="cal-weekdays"></tr></thead>
-        <tbody id="cal-body"></tbody>
+        <thead><tr id="cal-weekdays">
+          {% for day in weekdays_short %}<th scope="col" abbr="{{ weekdays_full[loop.index0] }}">{{ day }}</th>{% endfor %}
+        </tr></thead>
+        <tbody id="cal-body">
+          {% for cell in range(end=total) %}
+            {% if loop.index0 < leading or loop.index0 >= leading + days %}
+            <td class="cal-empty" aria-hidden="true"></td>
+            {% else %}
+            {% set day = loop.index0 - leading + 1 %}
+            {% set weekday = loop.index0 % 7 %}
+            <td><button class="cal-day{% if day == today_day %} is-today is-selected{% endif %}" type="button" aria-label="{{ weekdays_full[weekday] }} {{ day }} {{ month_name }} {{ year }}"{% if day == today_day %} aria-current="date"{% endif %}>{{ day }}</button></td>
+            {% endif %}
+          {% endfor %}
+        </tbody>
       </table>
-      <p class="calendar-status" id="cal-status" aria-live="polite"></p>
+
+      <footer class="cal-footer">
+        <p class="calendar-status" id="cal-status" aria-live="polite">{{ today_label }}</p>
+        <p class="cal-hint">{{ trans(key='calendar_hint', lang=current_lang) }}</p>
+      </footer>
     </section>
   </main>
 </body>

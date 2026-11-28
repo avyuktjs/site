@@ -2326,3 +2326,110 @@ body:has(.project-page) {
   pointer-events: none;
   box-shadow: var(--shadow-glass);
 }
+
+/* ============================================================
+   Minimal calendar — monochrome and theme-aware
+   ============================================================ */
+.calendar-page { max-width: 46rem; }
+.calendar {
+  --cal-fg: var(--fg-color);
+  --cal-bg: var(--bg-color);
+  --cal-line: color-mix(in oklch, var(--cal-fg) 18%, transparent);
+  --cal-muted: color-mix(in oklch, var(--cal-fg) 38%, transparent);
+  --cal-hover: color-mix(in oklch, var(--cal-fg) 8%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
+  color: var(--cal-fg);
+  font-family: var(--font-monospace, ui-monospace, monospace);
+}
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.calendar-toolbar h2 {
+  margin: 0;
+  font-size: var(--font-size-large, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.calendar-controls { display: flex; align-items: center; gap: 0.35rem; }
+.cal-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.25rem;
+  min-block-size: 2.25rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--cal-line);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--cal-fg);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.cal-btn:hover { background: var(--cal-fg); color: var(--cal-bg); }
+.cal-btn:focus-visible { outline: 2px solid var(--cal-fg); outline-offset: 2px; }
+#cal-today {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.calendar-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0.25rem;
+  table-layout: fixed;
+}
+.calendar-table th {
+  padding: 0.35rem 0;
+  color: var(--cal-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.calendar-table td { block-size: 2.75rem; padding: 0; }
+.cal-day {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--cal-fg);
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.cal-day:hover { background: var(--cal-hover); }
+.cal-day.is-muted { color: var(--cal-muted); }
+.cal-day.is-today { background: var(--cal-fg); color: var(--cal-bg); font-weight: 700; }
+.cal-day.is-selected:not(.is-today) { border-color: var(--cal-fg); }
+.cal-day:focus-visible { outline: 2px solid var(--cal-fg); outline-offset: 1px; }
+.calendar-status {
+  margin: 0;
+  color: var(--cal-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 480px) {
+  .calendar-table { border-spacing: 0.1rem; }
+  .calendar-table td { block-size: 2.5rem; }
+  .cal-day { font-size: 0.85rem; }
+  .calendar-toolbar { flex-wrap: wrap; justify-content: center; }
+}

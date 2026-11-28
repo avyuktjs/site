@@ -90,9 +90,6 @@
     button.className = "cal-day";
     button.textContent = String(date.getDate());
     button.setAttribute("aria-label", longDate(date));
-    if (date.getMonth() !== state.month || date.getFullYear() !== state.year) {
-      button.classList.add("is-muted");
-    }
     if (sameDay(date, today)) {
       button.classList.add("is-today");
       button.setAttribute("aria-current", "date");
@@ -101,10 +98,7 @@
 
     button.addEventListener("click", function () {
       state.selected = date;
-      state.year = date.getFullYear();
-      state.month = date.getMonth();
       render();
-      writeHash();
     });
     return button;
   }
@@ -123,16 +117,21 @@
     weekdaysEl.replaceChildren(header);
 
     var leading = mondayIndex(new Date(state.year, state.month, 1));
-    var total = Math.ceil((leading + daysInMonth(state.year, state.month)) / 7) * 7;
-    var start = new Date(state.year, state.month, 1 - leading);
+    var monthDays = daysInMonth(state.year, state.month);
+    var total = Math.ceil((leading + monthDays) / 7) * 7;
 
     var rows = document.createDocumentFragment();
     for (var i = 0; i < total; i += 7) {
       var tr = document.createElement("tr");
       for (var j = 0; j < 7; j++) {
+        var cell = i + j;
         var td = document.createElement("td");
-        var date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i + j);
-        td.appendChild(makeDay(date));
+        if (cell < leading || cell >= leading + monthDays) {
+          td.className = "cal-empty";
+          td.setAttribute("aria-hidden", "true");
+        } else {
+          td.appendChild(makeDay(new Date(state.year, state.month, cell - leading + 1)));
+        }
         tr.appendChild(td);
       }
       rows.appendChild(tr);

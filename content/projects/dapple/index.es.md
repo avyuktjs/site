@@ -12,7 +12,7 @@ categories = ["proyectos"]
 status = "live"
 icon = "icon.png"
 url = "https://music.vishaljadhav.me/"
-download = "/downloads/Dapple-Music-2.1.apk"
+download = "/downloads/Dapple-Music-6.7.apk"
 icon_photo = true
 +++
 **Dapple** es el reproductor de música que hice — busca, pon en cola y reproduce tu música en un solo lugar limpio. Está en [music.vishaljadhav.me](https://music.vishaljadhav.me/).
@@ -25,6 +25,6 @@ Qué hay dentro:
 - **Instalable** — trae manifiesto de aplicación web, así que puedes añadirlo a tu pantalla de inicio y se abre como una app nativa.
 - **Autoalojado** — corre en mi propio servidor, así que todo queda bajo mi control.
 
-**App para Android** — [Descarga el APK, 16.3 MB](/downloads/Dapple-Music-2.1.apk) (Android 7.0 o superior).
+**App para Android** — [Descarga el APK, 16.3 MB](/downloads/Dapple-Music-6.7.apk) (Android 7.0 o superior).
 
 Hecho con React y Vite. [Visitar el sitio →](https://music.vishaljadhav.me/)

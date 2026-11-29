@@ -275,6 +275,13 @@
   var KEY = "326187ec09dde7ee978ef857f2783297";
   var USER = "vishalOnTop";
   var STORAGE_KEY = "vishy-lastfm-last-observed";
+  var COVER_STORE_KEY = "vishy-cover-cache";
+  var COVER_STORE_LIMIT = 60;
+  var NO_COVER_HASH = "2a96cbd8b46e442fc41c2b86b821562f";
+  var FALLBACK_COVER = "/images/cd.svg";
+  var failedImages = {};
+  var coverCache = {};
+  var lastIdentity = null;
   var card = document.getElementById("player");
   var titleEl = document.getElementById("player-title");
   var artistEl = document.getElementById("player-artist");
@@ -283,12 +290,19 @@
   var requestNumber = 0;
   if (!card || !titleEl || !artistEl) return;
 
+  // Last.fm returns a transparent 1x1 PNG with this hash when a track has no
+  // album art. It loads "successfully", so onerror never catches it and the
+  // player ends up with a blank cover and an empty blurred background.
+  function isUsableImage(url) {
+    return !!url && url.indexOf(NO_COVER_HASH) === -1 && !failedImages[url];
+  }
+
   function pickImage(images) {
     if (!images || !images.length) return null;
     var want = ["extralarge", "large", "medium", "small"];
     for (var w = 0; w < want.length; w++) {
       for (var i = 0; i < images.length; i++) {
-        if (images[i].size === want[w] && images[i]["#text"]) return images[i]["#text"];
+        if (images[i].size === want[w] && isUsableImage(images[i]["#text"])) return images[i]["#text"];
       }
     }
     return null;
@@ -300,6 +314,7 @@
       artist: (track.artist && (track.artist["#text"] || track.artist.name)) || I18N.unknown_artist || "Unknown artist",
       url: track.url || "https://www.last.fm/user/" + USER,
       image: pickImage(track.image),
+      album: (track.album && (track.album["#text"] || track.album.name)) || "",
       scrobbledAt: Number(track.date && track.date.uts ? track.date.uts : 0) * 1000
     };
   }
@@ -308,10 +323,189 @@
     return (track.artist + "\n" + track.name).toLocaleLowerCase();
   }
 
+  function matchKey(value) {
+    return (value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  }
+
+  function primaryArtist(artist) {
+    return (artist || "").split(/[,/&]|\bfeat\.?\b/i)[0].trim();
+  }
+
+  function artwork(url) {
+    return url ? url.replace("100x100bb", "300x300bb") : null;
+  }
+
+  function artistMatches(wanted, candidate) {
+    return wanted.length > 2 && candidate.length > 2 &&
+      (candidate.indexOf(wanted) !== -1 || wanted.indexOf(candidate) !== -1);
+  }
+
+  // MusicBrainz sometimes answers 503 when it is busy; retry once before
+  // giving up so a temporary hiccup does not leave the CD fallback showing.
+  function fetchJSON(url, retry) {
+    return fetch(url).then(function (r) {
+      if ((r.status === 429 || r.status === 503) && retry !== false) {
+        return new Promise(function (resolve) { setTimeout(resolve, 1200); })
+          .then(function () { return fetchJSON(url, false); });
+      }
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    });
+  }
+
+  // Last.fm often has no art for a scrobble. Only accept an exact title match
+  // with a matching artist, so we never show artwork from a different song.
+  function lookupITunesCover(track) {
+    var wantedName = matchKey(track.name);
+    var wantedArtist = matchKey(primaryArtist(track.artist));
+    var term = track.name + " " + primaryArtist(track.artist);
+
+    return fetchJSON("https://itunes.apple.com/search?term=" + encodeURIComponent(term) + "&entity=song&limit=10")
+      .then(function (data) {
+        var results = (data || {}).results || [];
+        for (var i = 0; i < results.length; i++) {
+          var result = results[i];
+          if (
+            matchKey(result.trackName) === wantedName &&
+            artistMatches(wantedArtist, matchKey(result.artistName))
+          ) {
+            return artwork(result.artworkUrl100);
+          }
+        }
+        return null;
+      })
+      .then(function (url) {
+        if (url || !track.album) return url;
+
+        // The exact song may be absent from iTunes while its album is there.
+        // Using the matching release's cover is still the real album art.
+        var wantedAlbum = matchKey(track.album);
+        var albumTerm = track.album + " " + primaryArtist(track.artist);
+        return fetchJSON("https://itunes.apple.com/search?term=" + encodeURIComponent(albumTerm) + "&entity=song&limit=25")
+          .then(function (data) {
+            var results = (data || {}).results || [];
+            for (var i = 0; i < results.length; i++) {
+              var result = results[i];
+              var collection = matchKey(result.collectionName);
+              if (
+                artistMatches(wantedArtist, matchKey(result.artistName)) &&
+                collection.length > 2 &&
+                (collection.indexOf(wantedAlbum) !== -1 || wantedAlbum.indexOf(collection) !== -1)
+              ) {
+                return artwork(result.artworkUrl100);
+              }
+            }
+            return null;
+          });
+      })
+      .catch(function () { return null; });
+  }
+
+  // iTunes misses a lot of independent releases. MusicBrainz plus the Cover
+  // Art Archive usually has them, and both APIs allow browser requests.
+  function lookupMusicBrainzCover(track) {
+    var wantedName = matchKey(track.name);
+    var wantedArtist = matchKey(primaryArtist(track.artist));
+    var query = 'recording:"' + track.name.replace(/"/g, "") +
+      '" AND artist:"' + primaryArtist(track.artist).replace(/"/g, "") + '"';
+
+    return fetchJSON("https://musicbrainz.org/ws/2/recording?query=" + encodeURIComponent(query) + "&fmt=json&limit=5")
+      .then(function (data) {
+        var recordings = (data || {}).recordings || [];
+        var releaseGroupId = null;
+        for (var i = 0; i < recordings.length; i++) {
+          var recording = recordings[i];
+          var credits = recording["artist-credit"] || [];
+          var recordedArtist = matchKey(credits.length && credits[0].name);
+          if (
+            matchKey(recording.title) !== wantedName ||
+            !artistMatches(wantedArtist, recordedArtist)
+          ) continue;
+
+          var releases = recording.releases || [];
+          for (var j = 0; j < releases.length; j++) {
+            var group = releases[j]["release-group"];
+            if (group && group.id) { releaseGroupId = group.id; break; }
+          }
+          if (releaseGroupId) break;
+        }
+        if (!releaseGroupId) return null;
+
+        return fetchJSON("https://coverartarchive.org/release-group/" + encodeURIComponent(releaseGroupId))
+          .then(function (data) {
+            var images = (data || {}).images || [];
+            for (var i = 0; i < images.length; i++) {
+              if (!images[i].front) continue;
+              var thumbs = images[i].thumbnails || {};
+              return thumbs["250"] || thumbs.small || thumbs["500"] || images[i].image || null;
+            }
+            return null;
+          });
+      })
+      .catch(function () { return null; });
+  }
+
+  function readCoverStore() {
+    try {
+      var value = JSON.parse(localStorage.getItem(COVER_STORE_KEY));
+      return value && typeof value === "object" ? value : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveCover(id, url) {
+    if (!url) return;
+    try {
+      var store = readCoverStore();
+      store[id] = url;
+      var keys = Object.keys(store);
+      while (keys.length > COVER_STORE_LIMIT) delete store[keys.shift()];
+      localStorage.setItem(COVER_STORE_KEY, JSON.stringify(store));
+    } catch (error) { /* optional cache */ }
+  }
+
+  function lookupCover(track) {
+    var id = identity(track);
+    if (Object.prototype.hasOwnProperty.call(coverCache, id)) return Promise.resolve(coverCache[id]);
+
+    var stored = readCoverStore()[id];
+    if (stored && isUsableImage(stored)) {
+      coverCache[id] = stored;
+      return Promise.resolve(stored);
+    }
+
+    // Run both backup sources at once and use whichever finds a cover first.
+    return new Promise(function (resolve) {
+      var pending = 2;
+      var settled = false;
+      function finish(url) {
+        if (settled) return;
+        if (url) {
+          settled = true;
+          coverCache[id] = url;
+          saveCover(id, url);
+          resolve(url);
+          return;
+        }
+        if (--pending === 0) {
+          settled = true;
+          coverCache[id] = null;
+          resolve(null);
+        }
+      }
+      lookupITunesCover(track).then(finish, function () { finish(null); });
+      lookupMusicBrainzCover(track).then(finish, function () { finish(null); });
+    });
+  }
+
   function readRemembered() {
     try {
       var value = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      return value && value.name && value.artist ? value : null;
+      if (!value || !value.name || !value.artist) return null;
+      // Covers cached before the placeholder fix may still hold the blank image.
+      if (!isUsableImage(value.image)) value.image = null;
+      return value;
     } catch (error) {
       return null;
     }
@@ -323,6 +517,7 @@
       artist: track.artist,
       url: track.url,
       image: track.image,
+      album: track.album || "",
       observedAt: observedAt || track.scrobbledAt || Date.now()
     };
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); } catch (error) { /* optional cache */ }
@@ -346,7 +541,44 @@
     });
   }
 
+  function renderCover(track) {
+    if (!coverEl) return;
+
+    var showFallback = function () {
+      coverEl.onerror = null;
+      if (coverEl.getAttribute("src") !== FALLBACK_COVER) coverEl.src = FALLBACK_COVER;
+      card.classList.remove("has-cover");
+      card.style.removeProperty("--blurnail");
+    };
+
+    if (track.image && !failedImages[track.image]) {
+      var requested = track.image;
+      coverEl.onerror = function () {
+        failedImages[requested] = true;
+        showFallback();
+      };
+      if (coverEl.getAttribute("src") !== requested) coverEl.src = requested;
+      card.classList.add("has-cover");
+      card.style.setProperty("--blurnail", 'url("' + requested + '")');
+      return;
+    }
+
+    showFallback();
+    if (!track.image) resolveCover(track);
+  }
+
+  function resolveCover(track) {
+    var id = identity(track);
+    lookupCover(track).then(function (url) {
+      if (!url || lastIdentity !== id || track.image === url) return;
+      track.image = url;
+      remember(track, track.observedAt);
+      renderCover(track);
+    });
+  }
+
   function render(track, playing) {
+    lastIdentity = identity(track);
     titleEl.textContent = track.name;
     artistEl.textContent = track.artist;
     card.classList.toggle("playing", playing);
@@ -354,18 +586,7 @@
 
     updateMarquee(titleEl.parentElement, titleEl);
     updateMarquee(artistEl.parentElement, artistEl);
-
-    if (track.image && coverEl) {
-      coverEl.onerror = function () {
-        coverEl.onerror = null;
-        coverEl.src = "/images/avatar.png";
-        card.classList.remove("has-cover");
-        card.style.removeProperty("--blurnail");
-      };
-      if (coverEl.src !== track.image) coverEl.src = track.image;
-      card.classList.add("has-cover");
-      card.style.setProperty("--blurnail", 'url("' + track.image + '")');
-    }
+    renderCover(track);
   }
 
   function refresh() {
@@ -406,12 +627,15 @@
           return;
         }
 
-        remember(latest, latest.scrobbledAt || Date.now());
-        render(latest, false);
+        remembered = remember(latest, latest.scrobbledAt || Date.now());
+        render(remembered, false);
       })
       .catch(function () { /* retain the last successfully rendered state */ });
   }
 
+  // Paint the last known state immediately instead of waiting for Last.fm.
+  var remembered = readRemembered();
+  if (remembered) render(remembered, false);
   refresh();
   setInterval(refresh, 5000);
   document.addEventListener("visibilitychange", function () {

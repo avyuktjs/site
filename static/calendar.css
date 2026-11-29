@@ -1,0 +1,240 @@
+/* Full-page year strip — twelve horizontal bands, one selected day. */
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 900;
+  src: url("../fonts/golos-text.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Commit Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  src: url("../fonts/commit-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #111;
+  --muted: #737373;
+  --line: #e2e2e2;
+  --wash: #f2f2f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0b0b0b;
+    --ink: #f2f2f2;
+    --muted: #999;
+    --line: #303030;
+    --wash: #1a1a1a;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Golos Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.cal-standalone { inline-size: 100%; }
+.calendar {
+  inline-size: 100%;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding: clamp(1.5rem, 3.5vw, 3rem) clamp(1.25rem, 4vw, 4rem);
+  display: flex;
+  flex-direction: column;
+}
+.cal-icon { inline-size: 1rem; block-size: 1rem; flex: none; }
+
+.cal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--ink);
+}
+.cal-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Commit Mono", monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cal-controls { display: flex; align-items: center; gap: 0.4rem; }
+.cal-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.5rem;
+  min-block-size: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: "Commit Mono", monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cal-btn:hover { background: var(--ink); color: var(--paper); }
+.cal-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.cal-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-block: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2rem);
+}
+#cal-title {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+#cal-month-label {
+  margin: 0;
+  color: var(--muted);
+  font-family: "Commit Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cal-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.cal-strip { display: flex; flex-direction: column; gap: 0.3rem; }
+.cal-row {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+.cal-row.is-current { background: var(--wash); }
+.cal-row-label {
+  color: var(--muted);
+  font-family: "Commit Mono", monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cal-row.is-current .cal-row-label { color: var(--ink); font-weight: 700; }
+.cal-row-days {
+  display: grid;
+  grid-template-columns: repeat(31, minmax(0, 1fr));
+  gap: 2px;
+}
+.cal-day {
+  appearance: none;
+  aspect-ratio: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font-family: "Commit Mono", monospace;
+  font-size: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.cal-day:hover { background: var(--ink); color: var(--paper); }
+.cal-day.has-event { color: var(--ink); font-weight: 600; }
+.cal-day.has-event:hover { color: var(--paper); }
+.cal-day.is-today { background: var(--ink); color: var(--paper); font-weight: 700; }
+.cal-day.is-selected:not(.is-today) { border-color: var(--ink); }
+.cal-day:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+.cal-events {
+  position: sticky;
+  inset-block-start: 2rem;
+  min-inline-size: 0;
+  padding-inline-start: clamp(1.5rem, 3vw, 2.5rem);
+  border-inline-start: 1px solid var(--line);
+}
+.cal-events-date {
+  margin: 0 0 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--ink);
+  font-family: "Commit Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cal-events-list { margin: 0; padding: 0; list-style: none; }
+.cal-event {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 0;
+  border-block-end: 1px solid var(--line);
+}
+.cal-event strong { font-size: 0.9rem; font-weight: 600; line-height: 1.35; }
+.cal-event-kind {
+  color: var(--muted);
+  font-family: "Commit Mono", monospace;
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.cal-event-note { color: var(--muted); font-size: 0.75rem; line-height: 1.45; }
+.cal-events-empty { padding-block: 1rem; color: var(--muted); font-size: 0.75rem; }
+
+.cal-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-block-start: clamp(1.75rem, 3vw, 2.5rem);
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--ink);
+}
+.calendar-status {
+  margin: 0;
+  font-family: "Commit Mono", monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cal-hint {
+  margin: 0;
+  color: var(--muted);
+  font-family: "Commit Mono", monospace;
+  font-size: 0.6875rem;
+}
+
+@media (max-width: 900px) {
+  .cal-layout { grid-template-columns: 1fr; }
+  .cal-events { position: static; padding-inline-start: 0; padding-block-start: 1.5rem; border-inline-start: 0; border-block-start: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .calendar { padding: 1.25rem 0.85rem; }
+  .cal-row { grid-template-columns: 2rem minmax(0, 1fr); gap: 0.4rem; padding-inline: 0; }
+  .cal-row-days { gap: 1px; }
+  .cal-day { font-size: 0; }
+  .cal-footer { flex-direction: column; }
+}

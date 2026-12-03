@@ -272,7 +272,6 @@
 (function () {
   "use strict";
   var I18N = window.__I18N || {};
-  var KEY = "326187ec09dde7ee978ef857f2783297";
   var USER = "vishalOnTop";
   var STORAGE_KEY = "vishy-lastfm-last-observed";
   var COVER_STORE_KEY = "vishy-cover-cache";
@@ -592,18 +591,18 @@
   function refresh() {
     if (document.hidden) return;
     var thisRequest = ++requestNumber;
+    // Last.fm's user.getrecenttracks now requires a Pro API key owner (error 33).
+    // Use the biancarosa proxy, which returns the same track shape with CORS.
     fetch(
-      "https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks" +
-        "&user=" + encodeURIComponent(USER) +
-        "&api_key=" + KEY + "&format=json&limit=2&_=" + Date.now(),
+      "https://lastfm-last-played.biancarosa.com.br/" +
+        encodeURIComponent(USER) + "/latest-song?_=" + Date.now(),
       { cache: "no-store" }
     )
       .then(function (r) { if (!r.ok) throw new Error("fm " + r.status); return r.json(); })
       .then(function (data) {
         if (thisRequest !== requestNumber) return;
-        var tracks = ((data || {}).recenttracks || {}).track || [];
-        var raw = Array.isArray(tracks) ? tracks[0] : tracks;
-        if (!raw) return;
+        var raw = (data || {}).track;
+        if (!raw || !raw.name) return;
 
         var playing = raw["@attr"] && raw["@attr"].nowplaying === "true";
         var latest = normalise(raw);

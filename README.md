@@ -1,6 +1,6 @@
 # Avyukt
 
-The source for [vishaljadhav.me](vishy.dino.icu),[vishy.dino.icu](vishaljadhav.me), built with Zola 0.23.6 and the local `Vishyline` theme.
+The source for [vishaljadhav.me](https://vishy.dino.icu),[vishy.dino.icu](https://vishaljadhav.me), built with Zola 0.23.6 and the local `Vishyline` theme.
 
 ## Run it
 

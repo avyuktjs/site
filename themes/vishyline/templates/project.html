@@ -50,6 +50,7 @@
     </div>
     <div class="project-hero-actions">
       {% if page.extra.url %}<a class="project-btn primary" href="{{ page.extra.url }}" target="_blank" rel="noopener external">{{ trans(key="visit_site", lang=current_lang) }}<span aria-hidden="true">→</span></a>{% endif %}
+      {% if page.extra.mirror %}<a class="project-btn" href="{{ page.extra.mirror }}" target="_blank" rel="noopener external">{{ page.extra.mirror_label | default(value="Mirror") }}<span aria-hidden="true">→</span></a>{% endif %}
       {% if page.extra.source %}<a class="project-btn source" href="{{ page.extra.source }}" target="_blank" rel="noopener external">{{ trans(key="view_source", lang=current_lang) }}</a>{% endif %}
       {% if not page.extra.url and page.extra.source %}<a class="project-btn primary" href="{{ page.extra.source }}" target="_blank" rel="noopener external">{{ trans(key="view_source", lang=current_lang) }}<span aria-hidden="true">→</span></a>{% endif %}
       {% if page.extra.download %}<a class="project-btn download" href="{{ page.extra.download }}" download>{{ trans(key="download_apk", lang=current_lang) }}<span aria-hidden="true">⬇</span></a>{% endif %}

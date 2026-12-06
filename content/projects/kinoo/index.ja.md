@@ -13,6 +13,8 @@ status = "live"
 icon = "icon.png"
 icon_photo = true
 url = "https://kino.vishaljadhav.me/"
+mirror = "https://kino.foo.ng/"
+mirror_label = "kino.foo.ng"
 source = "https://github.com/avyuktjs/Kinoo"
 +++
 **Kinoo** は、アニメ・映画・シリーズをひとつの場所で見つけて視聴できるストリーミングプラットフォームです。[kino.vishaljadhav.me](https://kino.vishaljadhav.me/) と [kino.foo.ng](https://kino.foo.ng/) で公開中。

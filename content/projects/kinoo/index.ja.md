@@ -15,7 +15,7 @@ icon_photo = true
 url = "https://kino.vishaljadhav.me/"
 source = "https://github.com/avyuktjs/Kinoo"
 +++
-**Kinoo** は、アニメ・映画・シリーズをひとつの場所で見つけて視聴できるストリーミングプラットフォームです。[kino.vishaljadhav.me](https://kino.vishaljadhav.me/) で公開中。
+**Kinoo** は、アニメ・映画・シリーズをひとつの場所で見つけて視聴できるストリーミングプラットフォームです。[kino.vishaljadhav.me](https://kino.vishaljadhav.me/) と [kino.foo.ng](https://kino.foo.ng/) で公開中。
 
 > 教育目的のみ。
 
